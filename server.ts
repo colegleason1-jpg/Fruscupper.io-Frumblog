@@ -1,0 +1,1265 @@
+import 'dotenv/config';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import express from 'express';
+import type { Request, Response, NextFunction } from 'express';
+import { SEED_POSTS } from './src/data/seedPosts.ts';
+import type { BlogPost, PostCategory } from './src/types/blog.ts';
+import {
+  FrumChainEngine,
+  deriveWalletAddress,
+  verifyStripeWebhookSignature,
+} from './server/chainEngine.ts';
+import {
+  FRUM_CREDIT_PACKS,
+  type ChainAccountRole,
+  type GovernanceActionType,
+  type SignedGovernanceProposal,
+} from './src/theta0/blockchain.ts';
+
+const PORT = Number(process.env.PORT) || 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+const DATA_DIR = path.resolve(process.cwd(), 'data');
+const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
+const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
+
+const SESSION_SECRET =
+  process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
+
+const VALID_CATEGORIES = new Set<PostCategory>([
+  'Distillation',
+  'Architecture',
+  'Release Notes',
+]);
+
+interface AdminRecord {
+  username: string;
+  salt: string;
+  hash: string;
+}
+
+interface AuthenticatedRequest extends Request {
+  authUser?: string;
+  authRole?: ChainAccountRole;
+  authWallet?: string;
+}
+
+function ensureDataDir(): void {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+}
+
+function getEnvCredentials(): { username: string; passcode: string } | null {
+  const passcode = process.env.ADMIN_PASSCODE?.trim();
+  if (
+    !passcode ||
+    passcode === 'MY_ADMIN_PASSCODE' ||
+    passcode === 'CHANGE_ME_BEFORE_DEPLOY'
+  ) {
+    return null;
+  }
+  const username = process.env.ADMIN_USERNAME?.trim() || 'admin';
+  return { username, passcode };
+}
+
+function getEnvBlueskyCredentials(): {
+  identifier: string;
+  appPassword: string;
+  service: string;
+} | null {
+  const identifier = process.env.BSKY_IDENTIFIER?.trim();
+  const appPassword = process.env.BSKY_APP_PASSWORD?.trim();
+  const service = (process.env.BSKY_SERVICE?.trim() || 'https://bsky.social').replace(
+    /\/+$/,
+    ''
+  );
+  if (!identifier || !appPassword) return null;
+  return { identifier, appPassword, service };
+}
+
+function readClaimedAdmin(): AdminRecord | null {
+  try {
+    if (!fs.existsSync(ADMIN_FILE)) return null;
+    const raw = fs.readFileSync(ADMIN_FILE, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<AdminRecord>;
+    if (parsed.username && parsed.salt && parsed.hash) {
+      return {
+        username: parsed.username,
+        salt: parsed.salt,
+        hash: parsed.hash,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function constantTimeMatch(a: string, b: string): boolean {
+  const ha = crypto.createHash('sha256').update(a).digest();
+  const hb = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+function verifyScryptPasscode(passcode: string, record: AdminRecord): boolean {
+  const derived = crypto.scryptSync(passcode, record.salt, 64);
+  const stored = Buffer.from(record.hash, 'hex');
+  if (derived.length !== stored.length) return false;
+  return crypto.timingSafeEqual(derived, stored);
+}
+
+function signToken(
+  username: string,
+  role: ChainAccountRole,
+  walletAddress: string
+): string {
+  const payload = Buffer.from(
+    JSON.stringify({
+      sub: username,
+      role,
+      wallet: walletAddress,
+      iat: Date.now(),
+      exp: Date.now() + 1000 * 60 * 60 * 24,
+    })
+  ).toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(payload)
+    .digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(
+  token: string
+): { username: string; role: ChainAccountRole; walletAddress: string } | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expectedSig = crypto
+    .createHmac('sha256', SESSION_SECRET)
+    .update(payload)
+    .digest('base64url');
+
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length) return null;
+  if (!crypto.timingSafeEqual(sigBuf, expectedBuf)) return null;
+
+  try {
+    const decoded = JSON.parse(
+      Buffer.from(payload, 'base64url').toString('utf8')
+    ) as {
+      sub?: string;
+      role?: ChainAccountRole;
+      wallet?: string;
+      exp?: number;
+    };
+    if (
+      !decoded.sub ||
+      (decoded.role !== 'admin' && decoded.role !== 'public') ||
+      !decoded.wallet ||
+      !decoded.exp ||
+      decoded.exp <= Date.now()
+    ) {
+      return null;
+    }
+    return {
+      username: decoded.sub,
+      role: decoded.role,
+      walletAddress: decoded.wallet,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function requireAuth(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): void {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) {
+    res.status(401).json({ error: 'Authentication required.' });
+    return;
+  }
+  const token = header.slice('Bearer '.length).trim();
+  const verified = verifyToken(token);
+  if (!verified) {
+    res.status(401).json({ error: 'Invalid or expired session token.' });
+    return;
+  }
+  req.authUser = verified.username;
+  req.authRole = verified.role;
+  req.authWallet = verified.walletAddress;
+  next();
+}
+
+function requireAdmin(
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+): void {
+  requireAuth(req, res, () => {
+    if (req.authRole !== 'admin') {
+      res.status(403).json({
+        error:
+          'Administrator privileges required. Public accounts cannot alter blockchain governance or dispatches.',
+      });
+      return;
+    }
+    next();
+  });
+}
+
+function loadCustomPosts(): BlogPost[] {
+  try {
+    if (!fs.existsSync(POSTS_FILE)) return [];
+    const raw = fs.readFileSync(POSTS_FILE, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as BlogPost[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCustomPosts(posts: BlogPost[]): void {
+  ensureDataDir();
+  fs.writeFileSync(POSTS_FILE, JSON.stringify(posts, null, 2), 'utf8');
+}
+
+function getAllPostsSorted(): BlogPost[] {
+  const custom = loadCustomPosts();
+  return [...custom, ...SEED_POSTS].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function isSafeHttpUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function isAllowedBlueskyService(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && parsed.hostname.endsWith('bsky.social');
+  } catch {
+    return false;
+  }
+}
+
+function slugify(title: string): string {
+  return (
+    title
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '') || 'untitled-dispatch'
+  );
+}
+
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+async function createBlueskySession(
+  service: string,
+  identifier: string,
+  appPassword: string
+): Promise<{ accessJwt: string; did: string; handle: string }> {
+  const res = await fetch(`${service}/xrpc/com.atproto.server.createSession`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ identifier, password: appPassword }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Bluesky login failed (${res.status}): ${errText.slice(0, 120)}`);
+  }
+  return (await res.json()) as { accessJwt: string; did: string; handle: string };
+}
+
+async function startServer(): Promise<void> {
+  const chainEngine = new FrumChainEngine(DATA_DIR);
+  await chainEngine.init();
+
+  const app = express();
+
+  // Stripe Webhook MUST receive raw Buffer body before express.json()
+  app.post(
+    '/api/payments/stripe/webhook',
+    express.raw({ type: 'application/json' }),
+    async (req, res) => {
+      const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+      if (!webhookSecret) {
+        res.status(503).json({
+          error: 'STRIPE_WEBHOOK_SECRET is not configured on the server.',
+        });
+        return;
+      }
+      const rawBody = Buffer.isBuffer(req.body)
+        ? req.body
+        : Buffer.from(String(req.body || ''), 'utf8');
+      const sigHeader = req.headers['stripe-signature'];
+      const valid = verifyStripeWebhookSignature({
+        rawBody,
+        signatureHeader: Array.isArray(sigHeader) ? sigHeader[0] : sigHeader,
+        webhookSecret,
+      });
+      if (!valid) {
+        res.status(400).json({ error: 'Invalid Stripe webhook signature.' });
+        return;
+      }
+
+      try {
+        const event = JSON.parse(rawBody.toString('utf8')) as {
+          type?: string;
+          data?: {
+            object?: {
+              id?: string;
+              payment_status?: string;
+              metadata?: { walletAddress?: string; packId?: string };
+            };
+          };
+        };
+
+        if (event.type === 'checkout.session.completed') {
+          const session = event.data?.object;
+          const sessionId = session?.id;
+          const walletAddress = session?.metadata?.walletAddress;
+          const packId = session?.metadata?.packId;
+          if (
+            sessionId &&
+            walletAddress &&
+            packId &&
+            session?.payment_status === 'paid'
+          ) {
+            await chainEngine.mintFromVerifiedStripe({
+              sessionId,
+              walletAddress,
+              packId,
+              source: 'stripe-webhook',
+            });
+          }
+        }
+        res.json({ received: true });
+      } catch (err) {
+        res.status(400).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Unable to process Stripe webhook event.',
+        });
+      }
+    }
+  );
+
+  app.use(express.json({ limit: '1mb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, runtime: 'express-react', chain: 'frum-chain-v1' });
+  });
+
+  // Machine-readable low-compute syndication endpoints
+  app.get('/rss.xml', (_req, res) => {
+    const posts = getAllPostsSorted();
+    const items = posts
+      .map(
+        (p) => `    <item>
+      <title>${escapeXml(p.title)}</title>
+      <link>https://frumscupper.io/#${escapeXml(p.slug)}</link>
+      <guid isPermaLink="false">${escapeXml(p.id)}</guid>
+      <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <category>${escapeXml(p.category)}</category>
+      <description>${escapeXml(p.summary)}</description>
+    </item>`
+      )
+      .join('\n');
+
+    res.type('application/rss+xml; charset=utf-8').send(`<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>frumscupper.io — Central Distillation &amp; Notes</title>
+    <link>https://frumscupper.io</link>
+    <description>Public technical distillations for www.frumscupper.com and Hugging Face notes.</description>
+${items}
+  </channel>
+</rss>`);
+  });
+
+  app.get('/feed.json', (_req, res) => {
+    const posts = getAllPostsSorted();
+    res.type('application/feed+json; charset=utf-8').json({
+      version: 'https://jsonfeed.org/version/1.1',
+      title: 'frumscupper.io — Central Distillation & Notes',
+      home_page_url: 'https://frumscupper.io',
+      feed_url: 'https://frumscupper.io/feed.json',
+      items: posts.map((p) => ({
+        id: p.id,
+        url: `https://frumscupper.io/#${p.slug}`,
+        title: p.title,
+        summary: p.summary,
+        content_text: p.body,
+        date_published: `${p.date}T12:00:00Z`,
+        tags: [p.category],
+      })),
+    });
+  });
+
+  app.get('/llms.txt', (_req, res) => {
+    const posts = getAllPostsSorted();
+    const lines = [
+      '# frumscupper.io',
+      '',
+      '> Public technical distillation & release log for www.frumscupper.com (Telegram-authenticated AI platform) and Hugging Face organization.',
+      '',
+      '## Feeds',
+      '- [RSS 2.0](https://frumscupper.io/rss.xml)',
+      '- [JSON Feed](https://frumscupper.io/feed.json)',
+      '',
+      '## Dispatches',
+      ...posts.map((p) => `- [${p.title}](https://frumscupper.io/#${p.slug}) (${p.date} · ${p.category}): ${p.summary}`),
+      '',
+    ];
+    res.type('text/plain; charset=utf-8').send(lines.join('\n'));
+  });
+
+  app.get('/api/auth/status', (req: AuthenticatedRequest, res) => {
+    const envCreds = getEnvCredentials();
+    const claimed = readClaimedAdmin();
+    const requiresSetup = !envCreds && !claimed;
+    const authHeader = req.headers.authorization;
+    let authenticated = false;
+    let username: string | null = null;
+    let role: ChainAccountRole | null = null;
+    let walletAddress: string | null = null;
+    if (authHeader?.startsWith('Bearer ')) {
+      const verified = verifyToken(authHeader.slice(7).trim());
+      if (verified) {
+        authenticated = true;
+        username = verified.username;
+        role = verified.role;
+        walletAddress = verified.walletAddress;
+      }
+    }
+    res.json({
+      authenticated,
+      username,
+      role,
+      walletAddress,
+      requiresSetup,
+      envConfigured: Boolean(envCreds),
+    });
+  });
+
+  app.post('/api/auth/setup', async (req, res) => {
+    if (getEnvCredentials()) {
+      res.status(409).json({
+        error: 'Environment credentials are already configured.',
+      });
+      return;
+    }
+
+    const body = req.body as { username?: unknown; passcode?: unknown };
+    const username =
+      typeof body.username === 'string' && body.username.trim().length >= 2
+        ? body.username.trim().slice(0, 40)
+        : '';
+    const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+
+    if (!username) {
+      res.status(400).json({ error: 'Username must be at least 2 characters.' });
+      return;
+    }
+    if (passcode.length < 8) {
+      res.status(400).json({ error: 'Passcode must be at least 8 characters.' });
+      return;
+    }
+
+    ensureDataDir();
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(passcode, salt, 64).toString('hex');
+    const record: AdminRecord = { username, salt, hash };
+
+    try {
+      fs.writeFileSync(ADMIN_FILE, JSON.stringify(record, null, 2), {
+        encoding: 'utf8',
+        flag: 'wx',
+      });
+    } catch {
+      res.status(409).json({ error: 'Admin account has already been claimed.' });
+      return;
+    }
+
+    const wallet = await chainEngine.ensureWallet(username, 'admin');
+    const token = signToken(username, 'admin', wallet.walletAddress);
+    res.status(201).json({
+      token,
+      username,
+      role: 'admin',
+      walletAddress: wallet.walletAddress,
+    });
+  });
+
+  app.post('/api/auth/login', async (req, res) => {
+    const body = req.body as { username?: unknown; passcode?: unknown };
+    const username = typeof body.username === 'string' ? body.username.trim() : '';
+    const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+
+    if (!username || !passcode) {
+      res.status(400).json({ error: 'Username and passcode are required.' });
+      return;
+    }
+
+    const envCreds = getEnvCredentials();
+    if (envCreds) {
+      const userOk = constantTimeMatch(username, envCreds.username);
+      const passOk = constantTimeMatch(passcode, envCreds.passcode);
+      if (!userOk || !passOk) {
+        res.status(401).json({ error: 'Invalid credentials.' });
+        return;
+      }
+      const wallet = await chainEngine.ensureWallet(envCreds.username, 'admin');
+      res.json({
+        token: signToken(envCreds.username, 'admin', wallet.walletAddress),
+        username: envCreds.username,
+        role: 'admin',
+        walletAddress: wallet.walletAddress,
+      });
+      return;
+    }
+
+    const claimed = readClaimedAdmin();
+    if (!claimed) {
+      res.status(409).json({ error: 'Admin setup has not been completed yet.' });
+      return;
+    }
+
+    const userOk = constantTimeMatch(username, claimed.username);
+    const passOk = verifyScryptPasscode(passcode, claimed);
+    if (!userOk || !passOk) {
+      res.status(401).json({ error: 'Invalid credentials.' });
+      return;
+    }
+
+    const wallet = await chainEngine.ensureWallet(claimed.username, 'admin');
+    res.json({
+      token: signToken(claimed.username, 'admin', wallet.walletAddress),
+      username: claimed.username,
+      role: 'admin',
+      walletAddress: wallet.walletAddress,
+    });
+  });
+
+  // Public Member Accounts (Wallet, Stripe Purchases, Ecosystem Utility Spend, Chain Explorer)
+  app.post('/api/auth/public/register', async (req, res) => {
+    const body = req.body as { username?: unknown; passcode?: unknown };
+    const username = typeof body.username === 'string' ? body.username.trim() : '';
+    const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+    const reservedAdminName =
+      getEnvCredentials()?.username || readClaimedAdmin()?.username || 'admin';
+
+    try {
+      const created = await chainEngine.registerPublicUser(
+        username,
+        passcode,
+        reservedAdminName
+      );
+      const token = signToken(created.username, 'public', created.walletAddress);
+      res.status(201).json({
+        token,
+        username: created.username,
+        role: 'public',
+        walletAddress: created.walletAddress,
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Unable to create public account.',
+      });
+    }
+  });
+
+  app.post('/api/auth/public/login', async (req, res) => {
+    const body = req.body as { username?: unknown; passcode?: unknown };
+    const username = typeof body.username === 'string' ? body.username.trim() : '';
+    const passcode = typeof body.passcode === 'string' ? body.passcode : '';
+    if (!username || !passcode) {
+      res.status(400).json({ error: 'Username and passcode are required.' });
+      return;
+    }
+
+    const verified = await chainEngine.verifyPublicUser(username, passcode);
+    if (!verified) {
+      res.status(401).json({ error: 'Invalid public account credentials.' });
+      return;
+    }
+    const token = signToken(verified.username, 'public', verified.walletAddress);
+    res.json({
+      token,
+      username: verified.username,
+      role: 'public',
+      walletAddress: verified.walletAddress,
+    });
+  });
+
+  app.get('/api/posts', (_req, res) => {
+    const custom = loadCustomPosts();
+    const customIds = new Set(custom.map((p) => p.id));
+    res.json({
+      posts: getAllPostsSorted(),
+      customIds: Array.from(customIds),
+    });
+  });
+
+  app.post('/api/posts', requireAdmin, (req: AuthenticatedRequest, res) => {
+    const body = req.body as {
+      title?: unknown;
+      category?: unknown;
+      date?: unknown;
+      summary?: unknown;
+      body?: unknown;
+      externalUrl?: unknown;
+    };
+
+    const title = typeof body.title === 'string' ? body.title.trim() : '';
+    const markdownBody = typeof body.body === 'string' ? body.body.trim() : '';
+    const categoryInput =
+      typeof body.category === 'string' ? body.category.trim() : 'Distillation';
+    const category: PostCategory = VALID_CATEGORIES.has(
+      categoryInput as PostCategory
+    )
+      ? (categoryInput as PostCategory)
+      : 'Distillation';
+
+    const dateInput = typeof body.date === 'string' ? body.date.trim() : '';
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dateInput)
+      ? dateInput
+      : new Date().toISOString().slice(0, 10);
+
+    if (!title || title.length > 200) {
+      res
+        .status(400)
+        .json({ error: 'Title is required and must be under 200 characters.' });
+      return;
+    }
+    if (!markdownBody || markdownBody.length > 100000) {
+      res
+        .status(400)
+        .json({ error: 'Markdown body is required and must be under 100k chars.' });
+      return;
+    }
+
+    const summaryInput =
+      typeof body.summary === 'string' ? body.summary.trim() : '';
+    const summary =
+      summaryInput ||
+      markdownBody.replace(/[#>*`_\-]/g, '').slice(0, 160).trim();
+
+    let externalRef: BlogPost['externalRef'];
+    if (typeof body.externalUrl === 'string' && body.externalUrl.trim()) {
+      let candidate = body.externalUrl.trim();
+      if (!/^https?:\/\//i.test(candidate)) {
+        candidate = `https://${candidate}`;
+      }
+      if (!isSafeHttpUrl(candidate)) {
+        res.status(400).json({ error: 'External reference URL must be http(s).' });
+        return;
+      }
+      externalRef = { label: 'External Reference', url: candidate };
+    }
+
+    const post: BlogPost = {
+      id: `custom-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+      slug: slugify(title),
+      title,
+      date,
+      category,
+      summary: summary.slice(0, 320),
+      body: markdownBody,
+      externalRef,
+    };
+
+    const existing = loadCustomPosts();
+    saveCustomPosts([post, ...existing]);
+    res.status(201).json({ post });
+  });
+
+  app.delete('/api/posts/:id', requireAdmin, (req: AuthenticatedRequest, res) => {
+    const id = String(req.params.id || '').trim();
+    if (!id) {
+      res.status(400).json({ error: 'Post ID is required.' });
+      return;
+    }
+    const existing = loadCustomPosts();
+    const filtered = existing.filter((p) => p.id !== id);
+    if (filtered.length === existing.length) {
+      res.status(404).json({ error: 'Custom post not found.' });
+      return;
+    }
+    saveCustomPosts(filtered);
+    res.json({ ok: true, id });
+  });
+
+  // Native Bluesky AT Protocol Routes (Admin-only)
+  app.get('/api/bluesky/status', requireAdmin, (_req, res) => {
+    const envBsky = getEnvBlueskyCredentials();
+    res.json({
+      envConfigured: Boolean(envBsky),
+      handle: envBsky?.identifier ?? null,
+      service: envBsky?.service ?? 'https://bsky.social',
+    });
+  });
+
+  app.post('/api/bluesky/publish', requireAdmin, async (req, res) => {
+    const body = req.body as {
+      title?: unknown;
+      summary?: unknown;
+      slug?: unknown;
+      identifier?: unknown;
+      appPassword?: unknown;
+    };
+
+    const envBsky = getEnvBlueskyCredentials();
+    const identifier =
+      envBsky?.identifier ||
+      (typeof body.identifier === 'string' ? body.identifier.trim() : '');
+    const appPassword =
+      envBsky?.appPassword ||
+      (typeof body.appPassword === 'string' ? body.appPassword.trim() : '');
+    const service = envBsky?.service || 'https://bsky.social';
+
+    if (!isAllowedBlueskyService(service)) {
+      res.status(400).json({ error: 'Unsupported Bluesky service endpoint.' });
+      return;
+    }
+    if (!identifier || !appPassword) {
+      res.status(400).json({
+        error:
+          'Bluesky handle and App Password are required (set BSKY_IDENTIFIER and BSKY_APP_PASSWORD in .env or enter them for this session).',
+      });
+      return;
+    }
+
+    const title = typeof body.title === 'string' ? body.title.trim() : '';
+    const summary = typeof body.summary === 'string' ? body.summary.trim() : '';
+    const slug = typeof body.slug === 'string' ? body.slug.trim() : '';
+    if (!title) {
+      res.status(400).json({ error: 'Post title is required for Bluesky publish.' });
+      return;
+    }
+
+    const linkUrl = `https://frumscupper.io/#${slug || slugify(title)}`;
+    const prefix = `${title}\n\n`;
+    const suffix = `\n\n${linkUrl}`;
+    const maxSummaryLen = Math.max(0, 290 - prefix.length - suffix.length);
+    const trimmedSummary =
+      summary.length > maxSummaryLen
+        ? `${summary.slice(0, Math.max(0, maxSummaryLen - 1))}…`
+        : summary;
+    const postText = `${prefix}${trimmedSummary}${suffix}`;
+
+    const encoder = new TextEncoder();
+    const byteStart = encoder.encode(`${prefix}${trimmedSummary}\n\n`).length;
+    const byteEnd = byteStart + encoder.encode(linkUrl).length;
+
+    try {
+      const session = await createBlueskySession(service, identifier, appPassword);
+      const recordRes = await fetch(
+        `${service}/xrpc/com.atproto.repo.createRecord`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session.accessJwt}`,
+          },
+          body: JSON.stringify({
+            repo: session.did,
+            collection: 'app.bsky.feed.post',
+            record: {
+              $type: 'app.bsky.feed.post',
+              text: postText,
+              createdAt: new Date().toISOString(),
+              facets: [
+                {
+                  index: { byteStart, byteEnd },
+                  features: [{ $type: 'app.bsky.richtext.facet#link', uri: linkUrl }],
+                },
+              ],
+            },
+          }),
+        }
+      );
+      if (!recordRes.ok) {
+        const err = await recordRes.text();
+        res.status(502).json({ error: `Bluesky publish error: ${err.slice(0, 140)}` });
+        return;
+      }
+      const created = (await recordRes.json()) as { uri: string; cid: string };
+      const rkey = created.uri.split('/').pop() || '';
+      res.status(201).json({
+        uri: created.uri,
+        webUrl: `https://bsky.app/profile/${session.handle}/post/${rkey}`,
+      });
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : 'Bluesky request failed.',
+      });
+    }
+  });
+
+  app.post('/api/bluesky/sync', requireAdmin, async (req, res) => {
+    const body = req.body as { handle?: unknown };
+    const envBsky = getEnvBlueskyCredentials();
+    const actor =
+      (typeof body.handle === 'string' ? body.handle.trim() : '') ||
+      envBsky?.identifier ||
+      '';
+
+    if (!actor || !/^[a-zA-Z0-9._:-]{3,120}$/.test(actor)) {
+      res.status(400).json({ error: 'Valid Bluesky handle (e.g. name.bsky.social) is required.' });
+      return;
+    }
+
+    try {
+      const feedUrl = `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(actor)}&limit=10`;
+      const feedRes = await fetch(feedUrl);
+      if (!feedRes.ok) {
+        res.status(502).json({ error: `Unable to fetch Bluesky feed for ${actor}.` });
+        return;
+      }
+      const data = (await feedRes.json()) as {
+        feed?: Array<{
+          post: {
+            uri: string;
+            record?: { text?: string; createdAt?: string };
+          };
+        }>;
+      };
+
+      const existing = loadCustomPosts();
+      const existingRefs = new Set(
+        existing.map((p) => p.externalRef?.url).filter(Boolean)
+      );
+
+      const imported: BlogPost[] = [];
+      for (const item of data.feed ?? []) {
+        const text = item.post.record?.text?.trim();
+        if (!text) continue;
+        const rkey = item.post.uri.split('/').pop() || '';
+        const webUrl = `https://bsky.app/profile/${actor}/post/${rkey}`;
+        if (existingRefs.has(webUrl)) continue;
+
+        const firstLine = text.split('\n')[0].trim();
+        const title =
+          firstLine.length > 72 ? `${firstLine.slice(0, 69)}…` : firstLine;
+        const date = item.post.record?.createdAt
+          ? item.post.record.createdAt.slice(0, 10)
+          : new Date().toISOString().slice(0, 10);
+
+        imported.push({
+          id: `bsky-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+          slug: slugify(title),
+          title,
+          date,
+          category: 'Distillation',
+          summary: text.slice(0, 180),
+          body: `${text}\n\n---\n\nImported from Bluesky handle **@${actor}**.`,
+          externalRef: { label: `Bluesky (@${actor})`, url: webUrl },
+        });
+      }
+
+      if (imported.length > 0) {
+        saveCustomPosts([...imported, ...existing]);
+      }
+
+      res.json({ importedCount: imported.length, posts: imported });
+    } catch {
+      res.status(502).json({ error: 'Bluesky feed sync failed.' });
+    }
+  });
+
+  // =========================================================================
+  // FRUM-CHAIN: Public Explorer, Wallet, Stripe Credits & Admin Governance
+  // =========================================================================
+
+  app.get('/api/chain/overview', async (_req, res) => {
+    res.json(await chainEngine.getOverview());
+  });
+
+  app.get('/api/chain/blocks', async (_req, res) => {
+    res.json({ blocks: await chainEngine.getAllBlocks() });
+  });
+
+  app.get('/api/chain/verify', async (_req, res) => {
+    res.json(await chainEngine.verifyIntegrity());
+  });
+
+  app.get('/api/chain/wallet', requireAuth, async (req: AuthenticatedRequest, res) => {
+    if (!req.authUser || !req.authRole || !req.authWallet) {
+      res.status(401).json({ error: 'Wallet session required.' });
+      return;
+    }
+    await chainEngine.ensureWallet(req.authUser, req.authRole);
+    const summary = await chainEngine.getWalletSummary(req.authWallet);
+    res.json({
+      ...summary,
+      role: req.authRole,
+      username: req.authUser,
+    });
+  });
+
+  app.post('/api/chain/spend', requireAuth, async (req: AuthenticatedRequest, res) => {
+    if (!req.authWallet) {
+      res.status(401).json({ error: 'Wallet session required.' });
+      return;
+    }
+    const body = req.body as { itemId?: unknown; note?: unknown };
+    const itemId = typeof body.itemId === 'string' ? body.itemId.trim() : '';
+    const note = typeof body.note === 'string' ? body.note : undefined;
+    try {
+      const result = await chainEngine.spendEcosystemCredits({
+        walletAddress: req.authWallet,
+        itemId,
+        note,
+      });
+      res.status(201).json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Ecosystem spend failed.',
+      });
+    }
+  });
+
+  app.post('/api/chain/transfer', requireAuth, async (req: AuthenticatedRequest, res) => {
+    if (!req.authWallet) {
+      res.status(401).json({ error: 'Wallet session required.' });
+      return;
+    }
+    const body = req.body as {
+      toWallet?: unknown;
+      amountFrum?: unknown;
+      memo?: unknown;
+    };
+    const toWallet = typeof body.toWallet === 'string' ? body.toWallet.trim() : '';
+    const amountFrum = Number(body.amountFrum);
+    const memo = typeof body.memo === 'string' ? body.memo : undefined;
+    try {
+      const result = await chainEngine.transferBetweenWallets({
+        fromWallet: req.authWallet,
+        toWallet,
+        amountFrum,
+        memo,
+      });
+      res.status(201).json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Transfer failed.',
+      });
+    }
+  });
+
+  app.post(
+    '/api/payments/stripe/checkout',
+    requireAuth,
+    async (req: AuthenticatedRequest, res) => {
+      if (!req.authUser || !req.authWallet) {
+        res.status(401).json({ error: 'Authentication required.' });
+        return;
+      }
+      const body = req.body as { packId?: unknown };
+      const packId = typeof body.packId === 'string' ? body.packId.trim() : '';
+      const pack = FRUM_CREDIT_PACKS.find((p) => p.id === packId);
+      if (!pack) {
+        res.status(400).json({ error: 'Unknown FRUM credit pack.' });
+        return;
+      }
+
+      const stripeKey = process.env.STRIPE_SECRET_KEY?.trim();
+      if (!stripeKey) {
+        if (IS_PROD) {
+          res.status(503).json({
+            error:
+              'Stripe payments are not configured yet (set STRIPE_SECRET_KEY on server).',
+          });
+          return;
+        }
+        try {
+          const sandbox = await chainEngine.createSandboxCheckout({
+            packId: pack.id,
+            walletAddress: req.authWallet,
+            username: req.authUser,
+          });
+          res.status(201).json({
+            mode: 'preview-sandbox',
+            sessionId: sandbox.sessionId,
+            packId: pack.id,
+            frumAmount: pack.frumAmount,
+            usdCents: pack.usdCents,
+          });
+        } catch (err) {
+          res.status(400).json({
+            error:
+              err instanceof Error ? err.message : 'Unable to start checkout.',
+          });
+        }
+        return;
+      }
+
+      const configuredOrigin =
+        process.env.APP_URL && isSafeHttpUrl(process.env.APP_URL)
+          ? process.env.APP_URL.replace(/\/+$/, '')
+          : `${req.protocol}://${req.get('host') || 'localhost:3000'}`;
+
+      const form = new URLSearchParams();
+      form.set('mode', 'payment');
+      form.set('line_items[0][price_data][currency]', 'usd');
+      form.set(
+        'line_items[0][price_data][product_data][name]',
+        `Frumscupper ${pack.name} (${pack.frumAmount} FRUM Credits)`
+      );
+      form.set(
+        'line_items[0][price_data][product_data][description]',
+        'Closed-loop utility credits redeemable on www.frumscupper.com, frumscupper.io, and ecosystem apps.'
+      );
+      form.set('line_items[0][price_data][unit_amount]', String(pack.usdCents));
+      form.set('line_items[0][quantity]', '1');
+      form.set('metadata[packId]', pack.id);
+      form.set('metadata[walletAddress]', req.authWallet);
+      form.set('metadata[username]', req.authUser);
+      form.set('metadata[frumAmount]', String(pack.frumAmount));
+      form.set(
+        'success_url',
+        `${configuredOrigin}/?stripe_session_id={CHECKOUT_SESSION_ID}&pack_id=${encodeURIComponent(pack.id)}#chain`
+      );
+      form.set('cancel_url', `${configuredOrigin}/#chain`);
+
+      try {
+        const stripeRes = await fetch(
+          'https://api.stripe.com/v1/checkout/sessions',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${stripeKey}`,
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: form.toString(),
+          }
+        );
+        const data = (await stripeRes.json()) as {
+          id?: string;
+          url?: string;
+          error?: { message?: string };
+        };
+        if (!stripeRes.ok || !data.id || !data.url) {
+          res.status(502).json({
+            error: data.error?.message || 'Stripe Checkout session creation failed.',
+          });
+          return;
+        }
+        res.status(201).json({
+          mode: 'stripe',
+          sessionId: data.id,
+          checkoutUrl: data.url,
+          packId: pack.id,
+        });
+      } catch {
+        res.status(502).json({ error: 'Unable to contact Stripe API.' });
+      }
+    }
+  );
+
+  app.post(
+    '/api/payments/stripe/verify-session',
+    requireAuth,
+    async (req: AuthenticatedRequest, res) => {
+      if (!req.authWallet) {
+        res.status(401).json({ error: 'Authentication required.' });
+        return;
+      }
+      const body = req.body as { sessionId?: unknown; packId?: unknown };
+      const sessionId =
+        typeof body.sessionId === 'string' ? body.sessionId.trim() : '';
+      const packId = typeof body.packId === 'string' ? body.packId.trim() : '';
+      if (!sessionId) {
+        res.status(400).json({ error: 'sessionId is required.' });
+        return;
+      }
+
+      const stripeKey = process.env.STRIPE_SECRET_KEY?.trim();
+      if (!stripeKey || sessionId.startsWith('preview_cs_')) {
+        if (IS_PROD && sessionId.startsWith('preview_cs_')) {
+          res.status(403).json({
+            error: 'Preview sandbox sessions are disabled in production.',
+          });
+          return;
+        }
+        try {
+          const minted = await chainEngine.mintFromVerifiedStripe({
+            sessionId,
+            walletAddress: req.authWallet,
+            packId,
+            source: 'preview-sandbox',
+          });
+          res.json(minted);
+        } catch (err) {
+          res.status(400).json({
+            error:
+              err instanceof Error
+                ? err.message
+                : 'Sandbox session verification failed.',
+          });
+        }
+        return;
+      }
+
+      try {
+        const stripeRes = await fetch(
+          `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+          {
+            headers: { Authorization: `Bearer ${stripeKey}` },
+          }
+        );
+        const session = (await stripeRes.json()) as {
+          id?: string;
+          payment_status?: string;
+          metadata?: { walletAddress?: string; packId?: string };
+        };
+        if (!stripeRes.ok || !session.id) {
+          res.status(400).json({ error: 'Stripe session lookup failed.' });
+          return;
+        }
+        if (session.payment_status !== 'paid') {
+          res.status(402).json({ error: 'Stripe payment has not settled yet.' });
+          return;
+        }
+        if (session.metadata?.walletAddress !== req.authWallet) {
+          res.status(403).json({
+            error: 'Stripe session belongs to a different wallet account.',
+          });
+          return;
+        }
+        const minted = await chainEngine.mintFromVerifiedStripe({
+          sessionId: session.id,
+          walletAddress: req.authWallet,
+          packId: session.metadata?.packId || packId,
+          source: 'stripe-live',
+        });
+        res.json(minted);
+      } catch (err) {
+        res.status(502).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Unable to verify Stripe payment status.',
+        });
+      }
+    }
+  );
+
+  // Admin-Only Chain Control Module Routes (Strict 403 for public role)
+  app.get('/api/chain/admin/state', requireAdmin, async (_req, res) => {
+    res.json(await chainEngine.getAdminState());
+  });
+
+  app.post(
+    '/api/chain/admin/governance/propose',
+    requireAdmin,
+    async (req: AuthenticatedRequest, res) => {
+      const body = req.body as {
+        actionType?: unknown;
+        payload?: unknown;
+      };
+      const allowedTypes = new Set<GovernanceActionType>([
+        'UPDATE_POLICY',
+        'REGISTER_APP',
+        'TOGGLE_APP',
+        'TREASURY_GRANT',
+        'SET_WALLET_FREEZE',
+      ]);
+      const actionType = body.actionType as GovernanceActionType;
+      if (!allowedTypes.has(actionType)) {
+        res.status(400).json({ error: 'Unsupported governance action type.' });
+        return;
+      }
+      const payload =
+        body.payload && typeof body.payload === 'object'
+          ? (body.payload as Record<string, unknown>)
+          : {};
+      try {
+        const proposal = await chainEngine.createSignedGovernanceProposal({
+          proposer: req.authUser || 'admin',
+          actionType,
+          payload,
+        });
+        res.status(201).json({ proposal });
+      } catch (err) {
+        res.status(400).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : 'Unable to build governance proposal.',
+        });
+      }
+    }
+  );
+
+  app.post(
+    '/api/chain/admin/governance/commit',
+    requireAdmin,
+    async (req, res) => {
+      const body = req.body as { proposal?: unknown };
+      if (!body.proposal || typeof body.proposal !== 'object') {
+        res.status(400).json({ error: 'Signed governance proposal object required.' });
+        return;
+      }
+      try {
+        const committed = await chainEngine.commitGovernanceProposal(
+          body.proposal as SignedGovernanceProposal
+        );
+        res.status(201).json(committed);
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : 'Governance commit rejected.';
+        const status = /stale/i.test(message) ? 409 : 400;
+        res.status(status).json({ error: message });
+      }
+    }
+  );
+
+  app.post('/api/chain/admin/verify-tamper-probe', requireAdmin, async (_req, res) => {
+    res.json(await chainEngine.runTamperDetectionProbe());
+  });
+
+  if (!IS_PROD) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.resolve(process.cwd(), 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`frumscupper.io listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+void startServer();

@@ -1,0 +1,11 @@
+name = "frumscupper-watchdog"
+main = "watchdog.ts"
+compatibility_date = "2026-06-01"
+
+[triggers]
+# Fires every 10 minutes on Cloudflare's Free Workers plan (zero cost)
+# Keeps Render origin warm before the 15-minute idle threshold and verifies SHA-256 Merkle root.
+crons = ["*/10 * * * *"]
+
+[vars]
+ORIGIN_WATCHDOG_URL = "https://frumscupper.io/api/watchdog"
