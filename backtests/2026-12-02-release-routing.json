@@ -1,0 +1,361 @@
+{
+  "productCommit": "c4fc93b124a93a2d13da236f123a7aad675b22bb",
+  "task": "Classify whether the expected release and its canonical dispatch feed are ready.",
+  "basis": "One known-good Render origin observation from the deployment receipt and five constructed failure fixtures. Read counts are replayed stage invocations.",
+  "units": "A tool call is one planned HTTP read. Tokens are model-inference tokens called by the deterministic verifier. Chat-session token use and hosting egress are unmeasured.",
+  "compareWith": "Allocate Agent Budget / scripts/compare_routes.py",
+  "input": {
+    "routes": {
+      "status-only": [
+        "status"
+      ],
+      "always-read-both": [
+        "both"
+      ],
+      "health-then-feed": [
+        "health",
+        "feed"
+      ]
+    },
+    "limits": {
+      "quality": 1,
+      "group_quality": {
+        "accepted": 1,
+        "health": 1,
+        "feed": 1
+      },
+      "per_case": {
+        "paid_calls": 0,
+        "microusd": 0
+      }
+    },
+    "rank_by": [
+      "tokens",
+      "tool_calls"
+    ],
+    "cases": [
+      {
+        "id": "accepted-origin",
+        "group": "accepted",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "health": {
+            "stop": false,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "unreachable",
+        "group": "health",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "health": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "wrong-revision",
+        "group": "health",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "health": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "disk-storage",
+        "group": "health",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "health": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "missing-dispatch",
+        "group": "feed",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "health": {
+            "stop": false,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      },
+      {
+        "id": "wrong-domain",
+        "group": "feed",
+        "stages": {
+          "status": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": false
+          },
+          "health": {
+            "stop": false,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0
+          },
+          "feed": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 1,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          },
+          "both": {
+            "stop": true,
+            "tokens": 0,
+            "tool_calls": 2,
+            "paid_calls": 0,
+            "microusd": 0,
+            "correct": true
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "rank_by": [
+      "tokens",
+      "tool_calls"
+    ],
+    "best_measured_routes": [
+      "health-then-feed"
+    ],
+    "routes": {
+      "status-only": {
+        "eligible": false,
+        "reasons": [
+          "overall quality below target",
+          "insufficient quality evidence for health",
+          "insufficient quality evidence for feed"
+        ],
+        "quality": 0.3333333333333333,
+        "group_quality": {
+          "accepted": 1.0,
+          "health": 0.3333333333333333,
+          "feed": 0.0
+        },
+        "cases": 6,
+        "abstained": 0,
+        "stage_entries": {
+          "status": 6
+        },
+        "totals": {
+          "tokens": 0,
+          "tool_calls": 6,
+          "paid_calls": 0,
+          "microusd": 0
+        },
+        "per_case_max": {
+          "tokens": 0,
+          "tool_calls": 1,
+          "paid_calls": 0,
+          "microusd": 0
+        }
+      },
+      "always-read-both": {
+        "eligible": true,
+        "reasons": [],
+        "quality": 1.0,
+        "group_quality": {
+          "accepted": 1.0,
+          "health": 1.0,
+          "feed": 1.0
+        },
+        "cases": 6,
+        "abstained": 0,
+        "stage_entries": {
+          "both": 6
+        },
+        "totals": {
+          "tokens": 0,
+          "tool_calls": 12,
+          "paid_calls": 0,
+          "microusd": 0
+        },
+        "per_case_max": {
+          "tokens": 0,
+          "tool_calls": 2,
+          "paid_calls": 0,
+          "microusd": 0
+        }
+      },
+      "health-then-feed": {
+        "eligible": true,
+        "reasons": [],
+        "quality": 1.0,
+        "group_quality": {
+          "accepted": 1.0,
+          "health": 1.0,
+          "feed": 1.0
+        },
+        "cases": 6,
+        "abstained": 0,
+        "stage_entries": {
+          "health": 6,
+          "feed": 3
+        },
+        "totals": {
+          "tokens": 0,
+          "tool_calls": 9,
+          "paid_calls": 0,
+          "microusd": 0
+        },
+        "per_case_max": {
+          "tokens": 0,
+          "tool_calls": 2,
+          "paid_calls": 0,
+          "microusd": 0
+        }
+      }
+    }
+  }
+}
