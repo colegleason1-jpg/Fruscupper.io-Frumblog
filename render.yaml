@@ -4,8 +4,8 @@ services:
     runtime: node
     plan: free
     region: ohio
-    branch: recovery/dispatches-and-sprites
-    autoDeployTrigger: checksPass
+    branch: release/dogfood
+    autoDeployTrigger: commit
     buildCommand: NODE_ENV=development npx --yes bun@1.4.5 install --frozen-lockfile && npm run build
     startCommand: npm start
     healthCheckPath: /api/health

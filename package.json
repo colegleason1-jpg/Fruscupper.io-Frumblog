@@ -12,7 +12,9 @@
     "lint": "tsc --noEmit",
     "test": "node --import tsx --test src/data/*.test.ts src/theta0/*.test.ts src/utils/*.test.ts",
     "backtest": "node --import tsx scripts/backtest.mjs",
-    "gauges": "npm run lint && npm test && npm run build && node --import tsx --test checks/*.test.mjs"
+    "gauges": "npm run lint && npm test && npm run build && node --import tsx --test checks/*.test.mjs",
+    "release:verify": "bash scripts/release.sh",
+    "release:publish": "bash scripts/release.sh --publish"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

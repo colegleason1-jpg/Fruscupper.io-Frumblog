@@ -26,7 +26,7 @@ The build produces the public site in `dist/` and the Express entry point in `bu
 
 ## Stage the service
 
-The free-tier Render Blueprint attaches `frumscupper.io` to one Free web service and one Free Postgres database in Ohio. It tracks `recovery/dispatches-and-sprites` and waits for CI on later deployments. `DATABASE_URL` selects the transactional store for dispatches, accounts, the ledger and validator identity. Node uses a small connection pool; independent writes lock the state until committed. The local disk backend is available when `DATABASE_URL` is unset.
+The free-tier Render Blueprint attaches `frumscupper.io` to one Free web service and one Free Postgres database in Ohio. Render builds pushes to `release/dogfood`. Internal engineers develop on `recovery/dispatches-and-sprites` and promote the verified commit. `DATABASE_URL` selects the transactional store for dispatches, accounts, the ledger and validator identity. Node uses a small connection pool; independent writes lock the state until committed. The local disk backend is available when `DATABASE_URL` is unset.
 
 `FRUM_DOGFOOD_SANDBOX=true` enables test credits on this isolated instance. The server refuses a configuration that combines this setting with a Stripe secret. The passcode generated on Render is available to the owner in the service environment. No external model, payment or social-feed credentials are needed for the core experience.
 
@@ -36,15 +36,17 @@ Render Free spins down after 15 idle minutes. Its free database has 1 GB and exp
 
 ## Reproduce the recovery gauges
 
-Install the Chromium version paired with Playwright, then run the full gate.
+An engineer or agent can verify a committed revision with local CPU, Chromium and PostgreSQL 17. Prepare the machine once with Node 24, Bun 1.4.5, the Postgres server binaries, and the dependencies and browser below. Set `CHROMIUM_PATH` to use an installed Chromium and `FRUM_PG_BIN` to locate Postgres when needed.
 
 ```sh
+bun install --frozen-lockfile
 npx playwright install chromium
-npm run gauges
-npm run --silent backtest
+npm run release:verify
 ```
 
-With an installed Chromium, set `CHROMIUM_PATH` to its executable. The browser test runs isolated loopback origins, registers a test wallet, redeems sandbox credits, and restores a stopped origin into a fresh directory. It supplies its own credentials and data. To replay a previously accepted set of contracts against this checkout, run `bash scripts/check-baseline.sh <accepted-product-commit>` after building.
+Verification checks out the exact commit in a disposable worktree and installs from Bun's offline cache. It runs the candidate tests, the last accepted revision's assertions against the candidate, and a production restart with a disposable PostgreSQL server bound to loopback with a one-run password. The browser visits loopback origins. The resulting JSON receipt records both Git SHAs and every Theta-0 benchmark result, including the PINN zero boundary, ODE residual and state-space contraction. Read it from the path printed by the command. A failing check exits nonzero before promotion.
+
+`npm run release:publish` runs that same internal gate and pushes its exact passing SHA to `release/dogfood`. A Git lease rejects a concurrent release. Fetch the latest release branch before retrying a stale lease. The initial baseline is the recovered product revision `8040e22`. For a historical comparison, use `npm run release:verify -- <accepted-product-SHA>`. Keep direct pushes to the deployment branch limited to the release operator. GitHub stores the commits. The regression commands run on the internal machine.
 
 The four-node solver uses a synthetic USD price book. Its selected funding fractions drive one Monte Carlo policy. That simulation evaluates each policy with a common physical response curve. Andrew-1 routing and FRUM balances have their own units. The ten-credit tail report records a fixed 10,000-draw run in the signed transaction. The wallet reads its actual saved results on subsequent visits.
 
