@@ -26,6 +26,31 @@ The build produces the public site in `dist/` and the Express entry point in `bu
 
 ## Stage the service
 
-Run a single Express instance with a persistent disk. Set `DATA_DIR` to its mount path so published edits, accounts, chain history and the signing identity survive a redeploy. The local default is `./data/`. Set the admin credentials, `SESSION_SECRET` and `APP_URL` in the host environment. See `.env.example` for optional integrations.
+The free-tier Render Blueprint attaches `frumscupper.io` to one Free web service and one Free Postgres database in Ohio. It tracks `recovery/dispatches-and-sprites` and waits for CI on later deployments. `DATABASE_URL` selects the transactional store for dispatches, accounts, the ledger and validator identity. Node uses a small connection pool; independent writes lock the state until committed. The local disk backend is available when `DATABASE_URL` is unset.
 
-Use `/api/health` for the service health check. The included Cloudflare Worker reads `/api/watchdog`. Configure the same optional `WATCHDOG_SECRET` on the origin and the Worker. The in-app **Deploy Guide** covers staging and domain verification. [Render persistent disks](https://render.com/docs/disks) · [Cloudflare DNS on Render](https://render.com/docs/configure-cloudflare-dns)
+`FRUM_DOGFOOD_SANDBOX=true` enables test credits on this isolated instance. The server refuses a configuration that combines this setting with a Stripe secret. The passcode generated on Render is available to the owner in the service environment. No external model, payment or social-feed credentials are needed for the core experience.
+
+Use `/api/health` to verify the live product SHA and storage mode. The app serves versioned assets with a year of immutable caching and sends private, no-store headers for its APIs. There is no scheduled keep-warm request. On Cloudflare, point the apex at the Render-assigned target with DNS only for initial certificate verification. Once issued, the free proxy can cache the versioned assets.
+
+Render Free spins down after 15 idle minutes. Its free database has 1 GB and expires after 30 days; take an owner-controlled database export before expiration to retain the dogfood data. No disk, paid worker, or paid plan is included in the Blueprint. Render can bill bandwidth above the workspace allowance if a payment method is on file. [Free service limits](https://render.com/docs/free) · [Cloudflare DNS setup](https://render.com/docs/configure-cloudflare-dns)
+
+## Reproduce the recovery gauges
+
+Install the Chromium version paired with Playwright, then run the full gate.
+
+```sh
+npx playwright install chromium
+npm run gauges
+npm run --silent backtest
+```
+
+With an installed Chromium, set `CHROMIUM_PATH` to its executable. The browser test runs isolated loopback origins, registers a test wallet, redeems sandbox credits, and restores a stopped origin into a fresh directory. It supplies its own credentials and data. To replay a previously accepted set of contracts against this checkout, run `bash scripts/check-baseline.sh <accepted-product-commit>` after building.
+
+The four-node solver uses a synthetic USD price book. Its selected funding fractions drive one Monte Carlo policy. That simulation evaluates each policy with a common physical response curve. Andrew-1 routing and FRUM balances have their own units. The ten-credit tail report records a fixed 10,000-draw run in the signed transaction. The wallet reads its actual saved results on subsequent visits.
+
+Engineering mail and commit-indexed evidence live on the separate `frumartifacting/mail` branch. From a checkout of any product branch:
+
+```sh
+git fetch origin refs/heads/frumartifacting/mail:refs/remotes/origin/frumartifacting/mail
+git show origin/frumartifacting/mail:README.md
+```

@@ -23,7 +23,7 @@ Imagine writing the same budget twice, first in dollars and then in thousands. S
 
 Theta-0 carries three response curves into a smaller, inspectable allocation problem. A linear intervention earns the same marginal benefit across its funding range. A concave one earns more from the first increment. A bundle can change the price of funding two nodes together. Those differences can change which allocation pays.
 
-Open **Theta-0 → Solvers & Calibration** and inspect the dollar value, funded fraction and modeled benefit of each selected node. The public browser example has four nodes. The Python engine accepts a network as input. The shared question is whether the next intervention earns its cost under the assumptions you used.`,
+Open **Theta-0 → Solvers & Calibration** and inspect the dollar value, funded fraction and modeled benefit of each selected node. The public browser example has four nodes and an illustrative price book. A risk point is assigned $4,200 in that scenario. Router costs would require measurements from the running service. The Python engine accepts a network as input. The shared question is whether the next intervention earns its cost under the assumptions you used.`,
     externalRef: { label: 'The original decision on units and net present value', url: engineSource + '/engine/docs/ADR-001-objective-reformulation.md' },
   },
   {
@@ -103,7 +103,7 @@ A sandbox purchase credits the signed-in wallet. Redeeming an item records a deb
 
 ## Following the work
 
-A valid receipt establishes what the ledger recorded. A compute report records the settings, the completed run and its result. A reader assessing a future paid tail-risk report should be able to trace the receipt to that output and repeat the calculation.
+A valid receipt establishes what the ledger recorded. A compute report records the settings, the completed run and its result. The 10-credit Theta-0 tail run stores its seed, draw count and modeled quantiles in the signed transaction. Open that receipt in your wallet to read or download the result.
 
 Open **Chain & Wallet → Verify Full Chain in Browser** to inspect the history this instance serves. The rail indicator identifies when purchases are running in the preview sandbox.`,
     externalRef: { label: 'FRUM ledger rules and transaction types', url: blogSource + '/src/theta0/blockchain.ts' },

@@ -1,3 +1,5 @@
+import type { TailReport } from './tailReport';
+
 export type ChainAccountRole = 'admin' | 'public';
 
 export type ChainTxType =
@@ -68,6 +70,9 @@ export interface ChainTransaction {
   appScopeDomain: string;
   memo: string;
   stripeSessionId?: string;
+  spendRequestId?: string;
+  catalogItemId?: string;
+  tailReport?: TailReport;
   nonce: number;
   timestamp: string;
   txHash: string;

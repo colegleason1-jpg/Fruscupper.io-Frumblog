@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -81,6 +81,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
   const [auditReport, setAuditReport] = useState<ChainAuditReport | null>(null);
   const [verifyingClient, setVerifyingClient] = useState(false);
 
+  const spendRequests = useRef(new Map<string, string>());
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -291,6 +292,8 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
     setError(null);
     setNotice(null);
     setBusyAction(`spend-${item.id}`);
+    const requestId = spendRequests.current.get(item.id) ?? crypto.randomUUID();
+    spendRequests.current.set(item.id, requestId);
     try {
       const res = await fetch('/api/chain/spend', {
         method: 'POST',
@@ -298,7 +301,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify({ itemId: item.id }),
+        body: JSON.stringify({ itemId: item.id, requestId }),
       });
       const data = (await res.json()) as {
         block?: ChainBlock;
@@ -312,6 +315,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
         triggerHaptic('alert', true);
         return;
       }
+      spendRequests.current.delete(item.id);
       setNotice(
         `Redeemed "${data.itemTitle}" (${data.spentFrum} FRUM; ${data.feeBurnedFrum} FRUM burned) · Block #${data.block?.index}.`
       );
@@ -603,7 +607,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
                   >
                     {busyAction === `buy-${pack.id}`
                       ? 'Opening...'
-                      : `Pay $${(pack.usdCents / 100).toFixed(2)} via Stripe`}
+                      : overview?.paymentMode === 'preview-sandbox' ? `Test $${(pack.usdCents / 100).toFixed(2)} checkout` : `Pay $${(pack.usdCents / 100).toFixed(2)} via Stripe`}
                   </button>
                 </div>
               ))}
@@ -651,7 +655,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
 
         {/* Peer Transfer + Wallet Activity (when authenticated) */}
         {authToken && walletData?.wallet && (
-          <div className="mt-8 grid gap-8 border-t border-zinc-100 pt-6 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-zinc-100 pt-6 lg:grid-cols-12">
             <form onSubmit={(e) => void handleTransfer(e)} className="space-y-3 lg:col-span-5">
               <h3 className="font-serif text-lg font-semibold text-zinc-950">
                 Ecosystem Wallet Transfer
@@ -707,7 +711,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
               </button>
             </form>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <h3 className="font-serif text-lg font-semibold text-zinc-950">
                 Your Wallet Ledger History
               </h3>
@@ -755,6 +759,14 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
                                 [{tx.appScopeDomain}]
                               </span>{' '}
                               {tx.memo}
+                              {tx.tailReport && (
+                                <details className="mt-2" data-testid="tail-report">
+                                  <summary className="cursor-pointer text-[#1E3A8A]">Open tail-risk report</summary>
+                                  <p className="my-2">Modeled residual risk in points. Median {tx.tailReport.p50RiskPts}, P90 {tx.tailReport.p90RiskPts}, P95 {tx.tailReport.p95RiskPts}.</p>
+                                  <p>{tx.tailReport.iterations.toLocaleString()} draws · seed {tx.tailReport.seed} · {tx.tailReport.version}</p>
+                                  <a className="underline" download={tx.txId + '.json'} href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ blockIndex: tx.blockIndex, transactionId: tx.txId, transactionHash: tx.txHash, report: tx.tailReport }, null, 2))}>Download report and receipt reference</a>
+                                </details>
+                              )}
                             </td>
                           </tr>
                         );

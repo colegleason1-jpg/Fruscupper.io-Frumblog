@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { ensureRecordDirectory, hasRecord, readRecord, requestRecords, writeJsonAtomically } from './server/atomicJson.ts';
+import { openPostgresRecords } from './server/postgresRecords.ts';
 import path from 'node:path';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
@@ -23,7 +25,12 @@ import {
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
+const dogfoodSandbox = process.env.FRUM_DOGFOOD_SANDBOX === 'true';
+if (dogfoodSandbox && process.env.STRIPE_SECRET_KEY?.trim()) throw new Error('Dogfood credits require a separate instance from live payments.');
+const allowSandbox = !IS_PROD || dogfoodSandbox;
 const DATA_DIR = path.resolve(process.env.DATA_DIR?.trim() || 'data');
+const PUBLIC_ORIGIN = isSafeHttpUrl(process.env.APP_URL || '')
+  ? new URL(process.env.APP_URL!).origin : 'https://frumscupper.io';
 const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 
@@ -49,9 +56,7 @@ interface AuthenticatedRequest extends Request {
 }
 
 function ensureDataDir(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
+  ensureRecordDirectory(DATA_DIR);
 }
 
 function getEnvCredentials(): { username: string; passcode: string } | null {
@@ -84,9 +89,8 @@ function getEnvBlueskyCredentials(): {
 
 function readClaimedAdmin(): AdminRecord | null {
   try {
-    if (!fs.existsSync(ADMIN_FILE)) return null;
-    const raw = fs.readFileSync(ADMIN_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<AdminRecord>;
+    if (!hasRecord(ADMIN_FILE)) return null;
+    const parsed = readRecord<Partial<AdminRecord>>(ADMIN_FILE);
     if (parsed.username && parsed.salt && parsed.hash) {
       return {
         username: parsed.username,
@@ -218,19 +222,15 @@ function requireAdmin(
 }
 
 function loadCustomPosts(): BlogPost[] {
-  try {
-    if (!fs.existsSync(POSTS_FILE)) return [];
-    const raw = fs.readFileSync(POSTS_FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as BlogPost[]) : [];
-  } catch {
-    return [];
-  }
+  if (!hasRecord(POSTS_FILE)) return [];
+  const posts = readRecord<BlogPost[]>(POSTS_FILE);
+  if (!Array.isArray(posts)) throw new Error('Existing dispatch file is unreadable. Restore the backup.');
+  return posts as BlogPost[];
 }
 
 function saveCustomPosts(posts: BlogPost[]): void {
   ensureDataDir();
-  fs.writeFileSync(POSTS_FILE, JSON.stringify(posts, null, 2), 'utf8');
+  writeJsonAtomically(POSTS_FILE, posts);
 }
 
 function getAllPostsSorted(): BlogPost[] {
@@ -268,6 +268,14 @@ function slugify(title: string): string {
   );
 }
 
+function reserveSlug(title: string, used: Set<string>): string {
+  const base = slugify(title);
+  let slug = base;
+  for (let suffix = 2; used.has(slug); suffix++) slug = base + '-' + suffix;
+  used.add(slug);
+  return slug;
+}
+
 function escapeXml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -295,10 +303,24 @@ async function createBlueskySession(
 }
 
 async function startServer(): Promise<void> {
-  const chainEngine = new FrumChainEngine(DATA_DIR);
-  await chainEngine.init();
-
   const app = express();
+  app.use('/api', (_req, res, next) => {
+    res.set('Cache-Control', 'private, no-store');
+    next();
+  });
+  const localEngine = new FrumChainEngine(DATA_DIR);
+  function getChainEngine() {
+    const records = requestRecords.getStore();
+    if (!records) return localEngine;
+    return (records.engine ??= new FrumChainEngine(DATA_DIR));
+  }
+  async function initializeRecords() {
+    loadCustomPosts();
+    await getChainEngine().init();
+  }
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  if (databaseUrl) app.use(await openPostgresRecords(databaseUrl, initializeRecords));
+  else await initializeRecords();
 
   // Stripe Webhook MUST receive raw Buffer body before express.json()
   app.post(
@@ -349,7 +371,7 @@ async function startServer(): Promise<void> {
             packId &&
             session?.payment_status === 'paid'
           ) {
-            await chainEngine.mintFromVerifiedStripe({
+            await getChainEngine().mintFromVerifiedStripe({
               sessionId,
               walletAddress,
               packId,
@@ -372,7 +394,8 @@ async function startServer(): Promise<void> {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, runtime: 'express-react', chain: 'frum-chain-v1' });
+    res.json({ ok: true, runtime: 'express-react', chain: 'frum-chain-v1',
+      revision: process.env.RENDER_GIT_COMMIT || null, storage: databaseUrl ? 'postgres' : 'disk' });
   });
 
   app.get('/api/watchdog', async (req, res) => {
@@ -385,7 +408,7 @@ async function startServer(): Promise<void> {
     try {
       const posts = getAllPostsSorted().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
       const leaves = await Promise.all(posts.map((post) => sha256Hex(canonicalStringify(post))));
-      const dataWritable = await fs.promises.access(DATA_DIR, fs.constants.W_OK).then(() => true, () => false);
+      const dataWritable = Boolean(requestRecords.getStore()) || await fs.promises.access(DATA_DIR, fs.constants.W_OK).then(() => true, () => false);
       res.status(dataWritable ? 200 : 503).json({
         ok: dataWritable, dataWritable, postCount: posts.length, merkleRoot: await computeMerkleRoot(leaves),
         uptimeSec: Math.floor(process.uptime()), rssMb: Math.round(process.memoryUsage().rss / 1048576),
@@ -403,7 +426,7 @@ async function startServer(): Promise<void> {
       .map(
         (p) => `    <item>
       <title>${escapeXml(p.title)}</title>
-      <link>https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}</link>
+      <link>${escapeXml(PUBLIC_ORIGIN)}/#dispatch/${encodeURIComponent(p.slug)}</link>
       <guid isPermaLink="false">${escapeXml(p.id)}</guid>
       <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
       <category>${escapeXml(p.category)}</category>
@@ -416,7 +439,7 @@ async function startServer(): Promise<void> {
 <rss version="2.0">
   <channel>
     <title>frumscupper.io — Central Distillation &amp; Notes</title>
-    <link>https://frumscupper.io</link>
+    <link>${escapeXml(PUBLIC_ORIGIN)}</link>
     <description>Public technical distillations for www.frumscupper.com and Hugging Face notes.</description>
 ${items}
   </channel>
@@ -428,11 +451,11 @@ ${items}
     res.type('application/feed+json; charset=utf-8').json({
       version: 'https://jsonfeed.org/version/1.1',
       title: 'frumscupper.io — Central Distillation & Notes',
-      home_page_url: 'https://frumscupper.io',
-      feed_url: 'https://frumscupper.io/feed.json',
+      home_page_url: PUBLIC_ORIGIN,
+      feed_url: `${PUBLIC_ORIGIN}/feed.json`,
       items: posts.map((p) => ({
         id: p.id,
-        url: `https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}`,
+        url: `${PUBLIC_ORIGIN}/#dispatch/${encodeURIComponent(p.slug)}`,
         title: p.title,
         summary: p.summary,
         content_text: p.body,
@@ -450,11 +473,11 @@ ${items}
       '> Public technical distillation & release log for www.frumscupper.com (Telegram-authenticated AI platform) and Hugging Face organization.',
       '',
       '## Feeds',
-      '- [RSS 2.0](https://frumscupper.io/rss.xml)',
-      '- [JSON Feed](https://frumscupper.io/feed.json)',
+      `- [RSS 2.0](${PUBLIC_ORIGIN}/rss.xml)`,
+      `- [JSON Feed](${PUBLIC_ORIGIN}/feed.json)`,
       '',
       '## Dispatches',
-      ...posts.map((p) => `- [${p.title}](https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}) (${p.date} · ${p.category}): ${p.summary}`),
+      ...posts.map((p) => `- [${p.title}](${PUBLIC_ORIGIN}/#dispatch/${encodeURIComponent(p.slug)}) (${p.date} · ${p.category}): ${p.summary}`),
       '',
     ];
     res.type('text/plain; charset=utf-8').send(lines.join('\n'));
@@ -463,7 +486,7 @@ ${items}
   app.get('/api/auth/status', (req: AuthenticatedRequest, res) => {
     const envCreds = getEnvCredentials();
     const claimed = readClaimedAdmin();
-    const requiresSetup = !envCreds && !claimed;
+    const requiresSetup = !IS_PROD && !envCreds && !claimed;
     const authHeader = req.headers.authorization;
     let authenticated = false;
     let username: string | null = null;
@@ -489,6 +512,10 @@ ${items}
   });
 
   app.post('/api/auth/setup', async (req, res) => {
+    if (IS_PROD) {
+      res.status(403).json({ error: 'Configure the administrator on the host.' });
+      return;
+    }
     if (getEnvCredentials()) {
       res.status(409).json({
         error: 'Environment credentials are already configured.',
@@ -518,16 +545,13 @@ ${items}
     const record: AdminRecord = { username, salt, hash };
 
     try {
-      fs.writeFileSync(ADMIN_FILE, JSON.stringify(record, null, 2), {
-        encoding: 'utf8',
-        flag: 'wx',
-      });
+      writeJsonAtomically(ADMIN_FILE, record, true);
     } catch {
       res.status(409).json({ error: 'Admin account has already been claimed.' });
       return;
     }
 
-    const wallet = await chainEngine.ensureWallet(username, 'admin');
+    const wallet = await getChainEngine().ensureWallet(username, 'admin');
     const token = signToken(username, 'admin', wallet.walletAddress);
     res.status(201).json({
       token,
@@ -555,7 +579,7 @@ ${items}
         res.status(401).json({ error: 'Invalid credentials.' });
         return;
       }
-      const wallet = await chainEngine.ensureWallet(envCreds.username, 'admin');
+      const wallet = await getChainEngine().ensureWallet(envCreds.username, 'admin');
       res.json({
         token: signToken(envCreds.username, 'admin', wallet.walletAddress),
         username: envCreds.username,
@@ -578,7 +602,7 @@ ${items}
       return;
     }
 
-    const wallet = await chainEngine.ensureWallet(claimed.username, 'admin');
+    const wallet = await getChainEngine().ensureWallet(claimed.username, 'admin');
     res.json({
       token: signToken(claimed.username, 'admin', wallet.walletAddress),
       username: claimed.username,
@@ -596,7 +620,7 @@ ${items}
       getEnvCredentials()?.username || readClaimedAdmin()?.username || 'admin';
 
     try {
-      const created = await chainEngine.registerPublicUser(
+      const created = await getChainEngine().registerPublicUser(
         username,
         passcode,
         reservedAdminName
@@ -624,7 +648,7 @@ ${items}
       return;
     }
 
-    const verified = await chainEngine.verifyPublicUser(username, passcode);
+    const verified = await getChainEngine().verifyPublicUser(username, passcode);
     if (!verified) {
       res.status(401).json({ error: 'Invalid public account credentials.' });
       return;
@@ -704,9 +728,11 @@ ${items}
       externalRef = { label: 'External Reference', url: candidate };
     }
 
+    const existing = loadCustomPosts();
+    const taken = new Set([...SEED_POSTS, ...existing].flatMap((post) => [post.slug, post.id]));
     const post: BlogPost = {
       id: `custom-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-      slug: slugify(title),
+      slug: reserveSlug(title, taken),
       title,
       date,
       category,
@@ -715,7 +741,6 @@ ${items}
       externalRef,
     };
 
-    const existing = loadCustomPosts();
     saveCustomPosts([post, ...existing]);
     res.status(201).json({ post });
   });
@@ -784,7 +809,7 @@ ${items}
       return;
     }
 
-    const linkUrl = `https://frumscupper.io/#dispatch/${encodeURIComponent(slug || slugify(title))}`;
+    const linkUrl = `${PUBLIC_ORIGIN}/#dispatch/${encodeURIComponent(slug || slugify(title))}`;
     const prefix = `${title}\n\n`;
     const suffix = `\n\n${linkUrl}`;
     const maxSummaryLen = Math.max(0, 290 - prefix.length - suffix.length);
@@ -878,6 +903,7 @@ ${items}
       );
 
       const imported: BlogPost[] = [];
+      const taken = new Set([...SEED_POSTS, ...existing].flatMap((post) => [post.slug, post.id]));
       for (const item of data.feed ?? []) {
         const text = item.post.record?.text?.trim();
         if (!text) continue;
@@ -894,7 +920,7 @@ ${items}
 
         imported.push({
           id: `bsky-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-          slug: slugify(title),
+          slug: reserveSlug(title, taken),
           title,
           date,
           category: 'Distillation',
@@ -919,17 +945,17 @@ ${items}
   // =========================================================================
 
   app.get('/api/chain/overview', async (_req, res) => {
-    const overview = await chainEngine.getOverview();
-    const paymentMode = overview.stripeConfigured ? 'stripe' : IS_PROD ? 'unavailable' : 'preview-sandbox';
+    const overview = await getChainEngine().getOverview();
+    const paymentMode = overview.stripeConfigured ? 'stripe' : allowSandbox ? 'preview-sandbox' : 'unavailable';
     res.json({ ...overview, paymentMode });
   });
 
   app.get('/api/chain/blocks', async (_req, res) => {
-    res.json({ blocks: await chainEngine.getAllBlocks() });
+    res.json({ blocks: await getChainEngine().getAllBlocks() });
   });
 
   app.get('/api/chain/verify', async (_req, res) => {
-    res.json(await chainEngine.verifyIntegrity());
+    res.json(await getChainEngine().verifyIntegrity());
   });
 
   app.get('/api/chain/wallet', requireAuth, async (req: AuthenticatedRequest, res) => {
@@ -937,8 +963,8 @@ ${items}
       res.status(401).json({ error: 'Wallet session required.' });
       return;
     }
-    await chainEngine.ensureWallet(req.authUser, req.authRole);
-    const summary = await chainEngine.getWalletSummary(req.authWallet);
+    await getChainEngine().ensureWallet(req.authUser, req.authRole);
+    const summary = await getChainEngine().getWalletSummary(req.authWallet);
     res.json({
       ...summary,
       role: req.authRole,
@@ -951,14 +977,15 @@ ${items}
       res.status(401).json({ error: 'Wallet session required.' });
       return;
     }
-    const body = req.body as { itemId?: unknown; note?: unknown };
+    const body = req.body as { itemId?: unknown; note?: unknown; requestId?: unknown };
     const itemId = typeof body.itemId === 'string' ? body.itemId.trim() : '';
     const note = typeof body.note === 'string' ? body.note : undefined;
     try {
-      const result = await chainEngine.spendEcosystemCredits({
+      const result = await getChainEngine().spendEcosystemCredits({
         walletAddress: req.authWallet,
         itemId,
         note,
+        requestId: typeof body.requestId === 'string' ? body.requestId : undefined,
       });
       res.status(201).json(result);
     } catch (err) {
@@ -982,7 +1009,7 @@ ${items}
     const amountFrum = Number(body.amountFrum);
     const memo = typeof body.memo === 'string' ? body.memo : undefined;
     try {
-      const result = await chainEngine.transferBetweenWallets({
+      const result = await getChainEngine().transferBetweenWallets({
         fromWallet: req.authWallet,
         toWallet,
         amountFrum,
@@ -1014,7 +1041,7 @@ ${items}
 
       const stripeKey = process.env.STRIPE_SECRET_KEY?.trim();
       if (!stripeKey) {
-        if (IS_PROD) {
+        if (!allowSandbox) {
           res.status(503).json({
             error:
               'Stripe payments are not configured yet (set STRIPE_SECRET_KEY on server).',
@@ -1022,7 +1049,7 @@ ${items}
           return;
         }
         try {
-          const sandbox = await chainEngine.createSandboxCheckout({
+          const sandbox = await getChainEngine().createSandboxCheckout({
             packId: pack.id,
             walletAddress: req.authWallet,
             username: req.authUser,
@@ -1125,14 +1152,14 @@ ${items}
 
       const stripeKey = process.env.STRIPE_SECRET_KEY?.trim();
       if (!stripeKey || sessionId.startsWith('preview_cs_')) {
-        if (IS_PROD && sessionId.startsWith('preview_cs_')) {
+        if (!allowSandbox && sessionId.startsWith('preview_cs_')) {
           res.status(403).json({
             error: 'Preview sandbox sessions are disabled in production.',
           });
           return;
         }
         try {
-          const minted = await chainEngine.mintFromVerifiedStripe({
+          const minted = await getChainEngine().mintFromVerifiedStripe({
             sessionId,
             walletAddress: req.authWallet,
             packId,
@@ -1176,7 +1203,7 @@ ${items}
           });
           return;
         }
-        const minted = await chainEngine.mintFromVerifiedStripe({
+        const minted = await getChainEngine().mintFromVerifiedStripe({
           sessionId: session.id,
           walletAddress: req.authWallet,
           packId: session.metadata?.packId || packId,
@@ -1196,7 +1223,7 @@ ${items}
 
   // Admin-Only Chain Control Module Routes (Strict 403 for public role)
   app.get('/api/chain/admin/state', requireAdmin, async (_req, res) => {
-    res.json(await chainEngine.getAdminState());
+    res.json(await getChainEngine().getAdminState());
   });
 
   app.post(
@@ -1224,7 +1251,7 @@ ${items}
           ? (body.payload as Record<string, unknown>)
           : {};
       try {
-        const proposal = await chainEngine.createSignedGovernanceProposal({
+        const proposal = await getChainEngine().createSignedGovernanceProposal({
           proposer: req.authUser || 'admin',
           actionType,
           payload,
@@ -1251,7 +1278,7 @@ ${items}
         return;
       }
       try {
-        const committed = await chainEngine.commitGovernanceProposal(
+        const committed = await getChainEngine().commitGovernanceProposal(
           body.proposal as SignedGovernanceProposal
         );
         res.status(201).json(committed);
@@ -1265,7 +1292,7 @@ ${items}
   );
 
   app.post('/api/chain/admin/verify-tamper-probe', requireAdmin, async (_req, res) => {
-    res.json(await chainEngine.runTamperDetectionProbe());
+    res.json(await getChainEngine().runTamperDetectionProbe());
   });
 
   if (!IS_PROD) {
@@ -1277,7 +1304,8 @@ ${items}
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
+    app.use('/assets', express.static(path.join(distDir, 'assets'), { immutable: true, maxAge: '1y' }));
+    app.use(express.static(distDir, { maxAge: 0 }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });

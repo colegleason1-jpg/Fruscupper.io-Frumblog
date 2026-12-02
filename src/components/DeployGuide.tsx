@@ -30,7 +30,7 @@ export function DeployGuide() {
       <header className="border-b border-slate-300 pb-9">
         <p className="text-xs font-medium tracking-widest text-slate-500 uppercase">Deploy guide</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-slate-950">Hosting Frumscupper on Render and Cloudflare</h1>
-        <p className="mt-4 max-w-2xl text-base">Render runs the application and keeps its ledger. Cloudflare handles DNS and can proxy requests once the origin certificate is ready.</p>
+        <p className="mt-4 max-w-2xl text-base">The free Render service runs Express and stores dogfood state in Postgres. Cloudflare provides DNS and can cache versioned assets once the origin certificate is ready.</p>
       </header>
       <section className={row}>
         <h2 className={heading}>Build the origin</h2>
@@ -46,10 +46,10 @@ export function DeployGuide() {
       <section className={row}>
         <h2 className={heading}>Preserve the ledger</h2>
         <div className="space-y-3 md:col-span-2">
-          <p>Use one service instance with a persistent disk. Mount it at <code>/var/data/frumscupper</code> and set <code>DATA_DIR</code> to that exact path. Custom dispatches, accounts, the ledger and the validator identity all live there. Render offers persistent disks on paid services.</p>
-          <p>Set <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSCODE</code>, a random <code>SESSION_SECRET</code>, and the public <code>APP_URL</code> in the service environment. Configure optional connectors there as needed. For a first staging deployment, leave payment credentials unset. The production build displays purchases as offline.</p>
+          <p>The dogfood Blueprint uses one Free web instance and one Free Postgres database. The internal <code>DATABASE_URL</code> keeps dispatches, accounts, the ledger and validator across restarts. Free Postgres expires after 30 days. Export the database before that date.</p>
+          <p>Set <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSCODE</code>, a random <code>SESSION_SECRET</code>, and the public <code>APP_URL</code> in the service environment. Configure optional connectors there as needed. The deployed dogfood profile uses test credits. Leave Stripe credentials empty.</p>
           <p>Save a staging backup. Restore it into a fresh service and verify that the article, wallet balance, chain head and validator fingerprint still match.</p>
-          <a className={link} href="https://render.com/docs/disks" target="_blank" rel="noreferrer">Render persistent disks</a>
+          <a className={link} href="https://render.com/docs/free" target="_blank" rel="noreferrer">Render Free service limits</a>
         </div>
       </section>
       <section className={row}>

@@ -190,6 +190,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
   const monteCarloOptions = useMemo(
     () =>
       runAllCascadedMonteCarloOptions({
+        solverScenario: { summary: milpSummary, budget: milpBudget },
         taxonomy,
         iterations: mcIterations,
         sigma: mcSigma,
@@ -201,6 +202,8 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
       }),
     [
       taxonomy,
+      milpSummary,
+      milpBudget,
       mcIterations,
       mcSigma,
       mcSeed,
@@ -415,7 +418,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               Theta-0 (θ₀) Engine
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
-              Couples a Frumscupper AI-scale 4-state SSM, multi-term ODE/NPV Physics-Informed Neural Network, exact discrete MILP + concave outer-tangent solvers, Higham PSD covariance repair, and Halton QMC + Student-t copula P50/P90 cascades under a human-in-the-loop gate.
+              Explore how a four-node system responds to funding and correlated shocks. The workbench uses the public corpus, your controls, and synthetic operating assumptions. Andrew-1 evaluates agent routing separately.
             </p>
           </div>
           <div className="hidden sm:flex shrink-0 flex-col items-center">
@@ -733,7 +736,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono">
                     ŷ(x) = x · softplus(MLP(x, K, Q, β, d))
                   </code>{' '}
-                  couples live corpus knowledge density K={pinnArtifact.ssm.knowledgeDensityK} and cluster queue saturation Q={pinnArtifact.ssm.queueLoadQ} into analytical ODE residuals.
+                  uses corpus-derived knowledge density K={pinnArtifact.ssm.knowledgeDensityK} and modeled queue load Q={pinnArtifact.ssm.queueLoadQ} in the ODE residuals.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -885,13 +888,13 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-5">
               <div>
                 <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-                  SCRCAE Full Mathematical Parity · Linear / Power / Concave Tangent MILP
+                  Supply-chain scenario · Four-node allocation
                 </p>
                 <h2 className="mt-1 font-serif text-2xl font-semibold text-zinc-950">
                   Exact Discrete MILP &amp; Response Model Comparison
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600">
-                  Evaluates MonetaryNPVObjective (5-year discounted annuity) with prerequisite cascade caps, $18k upstream+assembly bundle discount, and automatic declining of negative-NPV marginal nodes.
+                  These example dollars price four hypothetical interventions. The model assumes $4,200 per risk point, a five-year horizon, and an $18,000 bundle discount. The selected funding fractions also drive the solver policy in the risk simulation.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -912,7 +915,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   </select>
                 </label>
                 <label className="text-xs text-zinc-600">
-                  Budget:
+                  Scenario budget (USD)
                   <select
                     aria-label="MILP Capital Budget"
                     value={milpBudget}
@@ -922,6 +925,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                     }}
                     className="ml-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 font-mono text-xs text-zinc-900"
                   >
+                    <option value={76000}>$76k</option>
                     <option value={160000}>$160k</option>
                     <option value={240000}>$240k</option>
                     <option value={320000}>$320k</option>
@@ -932,13 +936,13 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
 
             <div className="mt-5 grid gap-3 sm:grid-cols-4">
               <div className="rounded border border-zinc-100 bg-[#FAFAFA] p-3">
-                <p className="text-[11px] text-zinc-500 uppercase">5-Yr Objective NPV</p>
+                <p className="text-[11px] text-zinc-500 uppercase">Modeled five-year NPV</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#1E3A8A] tabular-nums">
                   ${milpSummary.objectiveNPV.toLocaleString()}
                 </p>
               </div>
               <div className="rounded border border-zinc-100 bg-[#FAFAFA] p-3">
-                <p className="text-[11px] text-zinc-500 uppercase">Net Capital / Bundle</p>
+                <p className="text-[11px] text-zinc-500 uppercase">Scenario spend and discount</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-zinc-950 tabular-nums">
                   ${milpSummary.netCapital.toLocaleString()}
                 </p>
@@ -1253,7 +1257,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               {baselineOption?.p90RiskPts} pts (unhedged) down to {decoupledOption?.p90RiskPts} pts
               (CVaR₉₅ = {decoupledOption?.expectedShortfall95Pts} pts), while the discrete{' '}
               <strong>{milpMcOpt?.name}</strong> achieves P90 = {milpMcOpt?.p90RiskPts} pts while preserving{' '}
-              {p90Option?.seReductionFactor}× lower P90 standard error vs naive PRNG.
+              {milpMcOpt?.seReductionFactor}× lower P90 standard error vs naive PRNG.
             </div>
           </section>
         </div>
@@ -1499,7 +1503,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   Theta-0 Hugging Face Model Card (README.md)
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600">
-                  Redacts proprietary partner names, internal PriceBook rates, facility locations, private HF weights, and Telegram-gated endpoints while publishing live SSM, PINN, MILP, PSD, and QMC metrics.
+                  Exports the model settings and results for this synthetic scenario. The dollar figures use the public example price book.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">

@@ -102,6 +102,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
   }
 
   if (kind === 'edge-prism') {
+    const uplinkPort = proj(12, 12, 0);
     const topPts = Array.from({ length: 6 }, (_, i) => {
       const a = (i * 60 * Math.PI) / 180;
       return proj(Math.cos(a) * 18, 12, Math.sin(a) * 18);
@@ -145,6 +146,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
           stroke="#1E3A8A"
           strokeWidth="1.2"
         />
+        <circle cx={uplinkPort.x} cy={uplinkPort.y} r="1.8" fill="#1E3A8A" />
       </svg>
     );
   }
