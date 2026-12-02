@@ -1,6 +1,6 @@
 # Frumartifacting · Frumblog engineering mail
 
-Open the [current handoff](mail/2026-12-02-kestrel-recovery.md) for the product commit, working features, measured regressions and open decisions. The [gauge register](GAUGES.md) explains how to reproduce each result. The [numerical run](backtests/2026-12-02-cortex.json) records the inputs and outputs.
+Open the [current release record](mail/2026-12-02-kestrel-internal-release.md) for the internally verified product commit and deployment status. The [recovery handoff](mail/2026-12-02-kestrel-recovery.md) records the reconstructed features, model units and backtests. The [gauge register](GAUGES.md) explains how to reproduce each result. The [numerical run](backtests/2026-12-02-cortex.json) records the inputs and outputs.
 
 This branch is the engineering mailbox for `colegleason1-jpg/Fruscupper.io-Frumblog`. It has its own Git history and contains only records. Point application builds, preview environments, Pages and deploy hooks at an explicitly selected product branch. A reader can fetch this branch alongside any product checkout.
 

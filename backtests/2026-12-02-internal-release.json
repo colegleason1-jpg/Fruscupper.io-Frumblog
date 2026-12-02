@@ -1,0 +1,121 @@
+{
+  "productCommit": "c4fc93b124a93a2d13da236f123a7aad675b22bb",
+  "baselineCommit": "8040e22a96da78b37053226cc900e95a04e53ecf",
+  "verifiedAt": "2026-12-02T18:53:01.513Z",
+  "node": "v24.22.3",
+  "postgres": "postgres (PostgreSQL) 17.12",
+  "suites": [
+    "candidate product tests",
+    "candidate release checks",
+    "previous contracts",
+    "Postgres wallet and report restart"
+  ],
+  "theta0": {
+    "specification": "THETA0-BENCH-v2.0",
+    "checksum": "fnv1a-82d3c4de",
+    "passed": 20,
+    "total": 20,
+    "cases": [
+      {
+        "id": "FR-01",
+        "passed": true,
+        "detail": "Matched 1 dispatches with Damerau distance 1."
+      },
+      {
+        "id": "FR-02",
+        "passed": true,
+        "detail": "Frumscupper taxonomy expanded kv-cache across 2 dispatches."
+      },
+      {
+        "id": "FR-03",
+        "passed": true,
+        "detail": "Evaluated deterministically to 15000."
+      },
+      {
+        "id": "FR-04",
+        "passed": true,
+        "detail": "Transactional CAS lock blocked stale snapshot overwrite."
+      },
+      {
+        "id": "SP-01",
+        "passed": true,
+        "detail": "ρ(A)=0.82, K=0.6974, Q=0.1111, L=13.19ms."
+      },
+      {
+        "id": "SP-02",
+        "passed": true,
+        "detail": "Boundary residual |y_hat(0)| = 0."
+      },
+      {
+        "id": "SP-03",
+        "passed": true,
+        "detail": "Total 0.003499→0.000369; ODE residual=0.000616."
+      },
+      {
+        "id": "SP-04",
+        "passed": true,
+        "detail": "Mono 100%, Concav 100%, RMSE 0.0129."
+      },
+      {
+        "id": "LN-01",
+        "passed": true,
+        "detail": "Linear=10, ParamPower=2, Concave=8, domain check=true."
+      },
+      {
+        "id": "LN-02",
+        "passed": true,
+        "detail": "7-tangent outer envelope min slack = -4.73e-8."
+      },
+      {
+        "id": "LN-03",
+        "passed": true,
+        "detail": "Day/yr Δ=0.00e+0, MILP bundle discount=$18,000."
+      },
+      {
+        "id": "LN-04",
+        "passed": true,
+        "detail": "Declined [Downstream Customer Fulfillment]; optimal NPV=$661,569."
+      },
+      {
+        "id": "CR-01",
+        "passed": true,
+        "detail": "λ_min -0.940603 → 0.000016, max diag dev 0."
+      },
+      {
+        "id": "CR-02",
+        "passed": true,
+        "detail": "Trace(R) = Σλ_i = 4.000000."
+      },
+      {
+        "id": "CR-03",
+        "passed": true,
+        "detail": "MLE volatility σ_hat = 0.1807 across 36 telemetry periods."
+      },
+      {
+        "id": "CR-04",
+        "passed": true,
+        "detail": "Elasticity β=0.1147, 95% block CI [0.0516, 0.1709]."
+      },
+      {
+        "id": "QM-01",
+        "passed": true,
+        "detail": "E[m]=0.9999, QMC P90 SE=±0.15 vs PRNG ±0.398 (2.66× reduction)."
+      },
+      {
+        "id": "QM-02",
+        "passed": true,
+        "detail": "P10=5.39 <= P50=14.82 <= P90=23.67 <= P95=26.07 <= CVaR95=28.28."
+      },
+      {
+        "id": "QM-03",
+        "passed": true,
+        "detail": "Student-t(ν=4) E[m]=1, CVaR95=28.44 vs Lognormal 28.28."
+      },
+      {
+        "id": "QM-04",
+        "passed": true,
+        "detail": "Bit-identical QMC + P50/P90/P95 replay under fixed seed 9001."
+      }
+    ]
+  }
+}
