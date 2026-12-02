@@ -1,0 +1,193 @@
+{
+  "productCommit": "8040e22a96da78b37053226cc900e95a04e53ecf",
+  "dirty": false,
+  "measuredAt": "2026-12-02T13:52:29.093Z",
+  "node": "v24.22.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "fixture": "frum-cortex-v1",
+  "nodes": [
+    "upstream_source",
+    "sub_assembly",
+    "regional_hub",
+    "final_delivery"
+  ],
+  "priceBook": {
+    "valuePerRiskPoint": 4200,
+    "valuePerLeadTimeDay": 1450,
+    "pricePerCarbonTon": 95,
+    "benefitHorizonYears": 5,
+    "discountRate": 0.1,
+    "lambdaRisk": 1,
+    "lambdaLead": 1
+  },
+  "exponent": 0.85,
+  "baselineRiskPts": 64,
+  "iterations": 10000,
+  "seed": 12345,
+  "sigma": 0.24,
+  "shockFamily": "student-t-copula",
+  "samplingMode": "qmc-antithetic",
+  "cascadeCoupling": 0.15,
+  "correlation": [
+    [
+      1,
+      0.28,
+      0.18,
+      0.14
+    ],
+    [
+      0.28,
+      1,
+      0.22,
+      0.16
+    ],
+    [
+      0.18,
+      0.22,
+      1,
+      0.2
+    ],
+    [
+      0.14,
+      0.16,
+      0.2,
+      1
+    ]
+  ],
+  "solveSamples": 21,
+  "simulationSamples": 5,
+  "cases": [
+    {
+      "budget": 240000,
+      "responseKind": "linear",
+      "scales": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "grossCapital": 226000,
+      "discount": 18000,
+      "netCapital": 208000,
+      "objectiveNPV": 661569,
+      "optimizerResidualPts": 16,
+      "simulatorCenterPts": 16,
+      "p50": 17.14,
+      "p90": 25.54,
+      "p95": 28.33,
+      "expectedShortfall95": 32.33,
+      "solveMedianMs": 0.728,
+      "simulationMedianMs": 16.729
+    },
+    {
+      "budget": 240000,
+      "responseKind": "parameter-power",
+      "scales": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "grossCapital": 226000,
+      "discount": 18000,
+      "netCapital": 208000,
+      "objectiveNPV": 401019,
+      "optimizerResidualPts": 32.36,
+      "simulatorCenterPts": 16,
+      "p50": 17.14,
+      "p90": 25.54,
+      "p95": 28.33,
+      "expectedShortfall95": 32.33,
+      "solveMedianMs": 0.272,
+      "simulationMedianMs": 17.079
+    },
+    {
+      "budget": 240000,
+      "responseKind": "allocation-concave",
+      "scales": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "grossCapital": 226000,
+      "discount": 18000,
+      "netCapital": 208000,
+      "objectiveNPV": 661569,
+      "optimizerResidualPts": 16,
+      "simulatorCenterPts": 16,
+      "p50": 17.14,
+      "p90": 25.54,
+      "p95": 28.33,
+      "expectedShortfall95": 32.33,
+      "solveMedianMs": 0.081,
+      "simulationMedianMs": 20.087
+    },
+    {
+      "budget": 76000,
+      "responseKind": "linear",
+      "scales": [
+        0.85,
+        0.25,
+        0,
+        0
+      ],
+      "grossCapital": 88700,
+      "discount": 18000,
+      "netCapital": 70700,
+      "objectiveNPV": 281601,
+      "optimizerResidualPts": 44.27,
+      "simulatorCenterPts": 42.98,
+      "p50": 43.53,
+      "p90": 48.08,
+      "p95": 49.52,
+      "expectedShortfall95": 51.6,
+      "solveMedianMs": 0.098,
+      "simulationMedianMs": 19.826
+    },
+    {
+      "budget": 76000,
+      "responseKind": "parameter-power",
+      "scales": [
+        0.85,
+        0.25,
+        0,
+        0
+      ],
+      "grossCapital": 88700,
+      "discount": 18000,
+      "netCapital": 70700,
+      "objectiveNPV": 171189,
+      "optimizerResidualPts": 51.21,
+      "simulatorCenterPts": 42.98,
+      "p50": 43.53,
+      "p90": 48.08,
+      "p95": 49.52,
+      "expectedShortfall95": 51.6,
+      "solveMedianMs": 0.06,
+      "simulationMedianMs": 16.791
+    },
+    {
+      "budget": 76000,
+      "responseKind": "allocation-concave",
+      "scales": [
+        0.45,
+        0.45,
+        0.25,
+        0
+      ],
+      "grossCapital": 88100,
+      "discount": 18000,
+      "netCapital": 70100,
+      "objectiveNPV": 316549,
+      "optimizerResidualPts": 42.34,
+      "simulatorCenterPts": 42.95,
+      "p50": 43.47,
+      "p90": 47.34,
+      "p95": 48.67,
+      "expectedShortfall95": 50.47,
+      "solveMedianMs": 0.046,
+      "simulationMedianMs": 16.757
+    }
+  ]
+}
