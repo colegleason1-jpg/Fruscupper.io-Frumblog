@@ -1,12 +1,12 @@
 import React from 'react';
-import type { SpriteDefinition } from '../data/sprites';
+import type { SpriteAnimation, SpriteDefinition } from '../data/sprites';
 
 interface SpriteRendererProps {
   kind: SpriteDefinition['kind'];
   angleDeg?: number;
   pitchDeg?: number;
   rollDeg?: number;
-  activeAnimation?: string | null;
+  activeAnimation?: Pick<SpriteAnimation, 'motion' | 'durationMs'> | null;
   size?: number;
   className?: string;
 }
@@ -48,9 +48,8 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
   size = 64,
   className = '',
 }) => {
-  const animClass = activeAnimation
-    ? 'motion-safe:transition-transform motion-safe:duration-300 motion-safe:scale-105'
-    : 'transition-transform duration-200';
+  const animClass = activeAnimation ? `sprite-motion-${activeAnimation.motion}` : '';
+  const motionStyle = activeAnimation ? { animationDuration: `${activeAnimation.durationMs}ms` } : undefined;
 
   const proj = (x: number, y: number, z: number, defaultPitch = pitchDeg) =>
     projectPoint(x, y, z, angleDeg, defaultPitch, rollDeg);
@@ -85,6 +84,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
         height={size}
         viewBox="0 0 80 80"
         aria-hidden="true"
+        style={motionStyle}
         className={`${animClass} ${className}`}
       >
         {faces.map((f, i) => (
@@ -126,6 +126,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
         height={size}
         viewBox="0 0 80 80"
         aria-hidden="true"
+        style={motionStyle}
         className={`${animClass} ${className}`}
       >
         {sideFaces.map((f) => (
@@ -159,6 +160,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
         height={size}
         viewBox="0 0 80 80"
         aria-hidden="true"
+        style={motionStyle}
         className={`${animClass} ${className}`}
       >
         <g transform={`rotate(${rollDeg} 40 40)`}>
@@ -204,6 +206,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
         height={size}
         viewBox="0 0 80 80"
         aria-hidden="true"
+        style={motionStyle}
         className={`${animClass} ${className}`}
       >
         {fins.map((f, idx) => (
@@ -250,6 +253,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
         height={size}
         viewBox="0 0 80 80"
         aria-hidden="true"
+        style={motionStyle}
         className={`${animClass} ${className}`}
       >
         <polygon
@@ -277,6 +281,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
     height: size,
     viewBox: '0 0 80 80',
     'aria-hidden': true as const,
+    style: motionStyle,
     className: `${animClass} ${className}`,
   };
 
@@ -370,7 +375,7 @@ export const SpriteRenderer: React.FC<SpriteRendererProps> = ({
           <line x1="22" y1="54" x2="58" y2="54" stroke="#64748B" strokeWidth="2" />
         </svg>
       );
-    default:
+    case 'field-notebook':
       return (
         <svg {...commonProps}>
           <rect x="18" y="16" width="22" height="48" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="2.2" />

@@ -14,7 +14,6 @@ interface PostIndexProps {
   taxonomy?: DomainTaxonomy;
   onCategoryChange: (category: string) => void;
   onSearchChange: (query: string) => void;
-  onSelectPost: (post: BlogPost) => void;
   onOpenDeployGuide: () => void;
   onOpenAssistant: () => void;
   onPrimaryCompose: () => void;
@@ -30,7 +29,6 @@ export const PostIndex: React.FC<PostIndexProps> = ({
   taxonomy,
   onCategoryChange,
   onSearchChange,
-  onSelectPost,
   onOpenDeployGuide,
   onOpenAssistant,
   onPrimaryCompose,
@@ -122,13 +120,12 @@ export const PostIndex: React.FC<PostIndexProps> = ({
           </div>
 
           <h2 className="mt-3 max-w-3xl font-serif text-3xl font-semibold tracking-tight text-zinc-950 md:text-4xl">
-            <button
-              type="button"
-              onClick={() => onSelectPost(leadPost)}
+            <a
+              href={`#dispatch/${encodeURIComponent(leadPost.slug)}`}
               className="text-left transition-colors hover:text-[#1E3A8A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
             >
               {leadPost.title}
-            </button>
+            </a>
           </h2>
 
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
@@ -136,14 +133,13 @@ export const PostIndex: React.FC<PostIndexProps> = ({
           </p>
 
           <div className="mt-6 flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => onSelectPost(leadPost)}
+            <a
+              href={`#dispatch/${encodeURIComponent(leadPost.slug)}`}
               className="inline-flex items-center gap-2 text-sm font-medium text-zinc-950 hover:text-[#1E3A8A] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
             >
               Read dispatch
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </section>
       )}
@@ -271,13 +267,12 @@ export const PostIndex: React.FC<PostIndexProps> = ({
 
                     <div className="min-w-0 md:col-span-9">
                       <h3 className="font-serif text-xl font-semibold tracking-tight text-zinc-950 md:text-2xl">
-                        <button
-                          type="button"
-                          onClick={() => onSelectPost(post)}
+                        <a
+                          href={`#dispatch/${encodeURIComponent(post.slug)}`}
                           className="text-left transition-colors hover:text-[#1E3A8A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A8A]"
                         >
                           {post.title}
-                        </button>
+                        </a>
                       </h3>
                       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600">
                         {searchQuery.trim() ? result.snippet : post.summary}
@@ -293,13 +288,12 @@ export const PostIndex: React.FC<PostIndexProps> = ({
                           </>
                         )}
                         <span aria-hidden="true">·</span>
-                        <button
-                          type="button"
-                          onClick={() => onSelectPost(post)}
+                        <a
+                          href={`#dispatch/${encodeURIComponent(post.slug)}`}
                           className="font-medium text-zinc-900 hover:text-[#1E3A8A] hover:underline underline-offset-4"
                         >
                           Read
-                        </button>
+                        </a>
                       </div>
                     </div>
                   </article>

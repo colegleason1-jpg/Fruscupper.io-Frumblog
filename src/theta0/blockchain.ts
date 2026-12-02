@@ -405,7 +405,10 @@ export async function verifyEd25519SignatureHex(
       sigBytes as Uint8Array<ArrayBuffer>,
       data
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === 'NotSupportedError') {
+      throw new Error('This browser cannot verify Ed25519 signatures. Open the explorer in a browser that supports Ed25519 to complete the audit.');
+    }
     return false;
   }
 }

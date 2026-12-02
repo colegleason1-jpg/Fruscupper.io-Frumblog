@@ -424,7 +424,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               angleDeg={telemetry.orientation.azimuthDeg}
               pitchDeg={telemetry.orientation.pitchDeg}
               rollDeg={telemetry.orientation.rollDeg}
-              activeAnimation={isThinking ? 'think-sweep' : 'listen-ring'}
+              activeAnimation={isThinking ? { motion: 'sweep', durationMs: 550 } : { motion: 'pulse', durationMs: 900 }}
               size={72}
             />
             <span className="mt-1 font-mono text-[10px] text-zinc-500 tabular-nums">

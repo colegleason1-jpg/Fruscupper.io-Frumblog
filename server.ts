@@ -13,6 +13,9 @@ import {
 } from './server/chainEngine.ts';
 import {
   FRUM_CREDIT_PACKS,
+  canonicalStringify,
+  computeMerkleRoot,
+  sha256Hex,
   type ChainAccountRole,
   type GovernanceActionType,
   type SignedGovernanceProposal,
@@ -20,7 +23,7 @@ import {
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = path.resolve(process.env.DATA_DIR?.trim() || 'data');
 const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 
@@ -372,6 +375,27 @@ async function startServer(): Promise<void> {
     res.json({ ok: true, runtime: 'express-react', chain: 'frum-chain-v1' });
   });
 
+  app.get('/api/watchdog', async (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const secret = process.env.WATCHDOG_SECRET?.trim();
+    if (secret && !constantTimeMatch(req.get('x-watchdog-secret') || '', secret)) {
+      res.sendStatus(401);
+      return;
+    }
+    try {
+      const posts = getAllPostsSorted().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+      const leaves = await Promise.all(posts.map((post) => sha256Hex(canonicalStringify(post))));
+      const dataWritable = await fs.promises.access(DATA_DIR, fs.constants.W_OK).then(() => true, () => false);
+      res.status(dataWritable ? 200 : 503).json({
+        ok: dataWritable, dataWritable, postCount: posts.length, merkleRoot: await computeMerkleRoot(leaves),
+        uptimeSec: Math.floor(process.uptime()), rssMb: Math.round(process.memoryUsage().rss / 1048576),
+        blueskyConfigured: Boolean(getEnvBlueskyCredentials()), checkedAt: new Date().toISOString(),
+      });
+    } catch {
+      res.status(503).json({ ok: false, error: 'Unable to inspect the origin.' });
+    }
+  });
+
   // Machine-readable low-compute syndication endpoints
   app.get('/rss.xml', (_req, res) => {
     const posts = getAllPostsSorted();
@@ -379,7 +403,7 @@ async function startServer(): Promise<void> {
       .map(
         (p) => `    <item>
       <title>${escapeXml(p.title)}</title>
-      <link>https://frumscupper.io/#${escapeXml(p.slug)}</link>
+      <link>https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}</link>
       <guid isPermaLink="false">${escapeXml(p.id)}</guid>
       <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
       <category>${escapeXml(p.category)}</category>
@@ -408,7 +432,7 @@ ${items}
       feed_url: 'https://frumscupper.io/feed.json',
       items: posts.map((p) => ({
         id: p.id,
-        url: `https://frumscupper.io/#${p.slug}`,
+        url: `https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}`,
         title: p.title,
         summary: p.summary,
         content_text: p.body,
@@ -430,7 +454,7 @@ ${items}
       '- [JSON Feed](https://frumscupper.io/feed.json)',
       '',
       '## Dispatches',
-      ...posts.map((p) => `- [${p.title}](https://frumscupper.io/#${p.slug}) (${p.date} · ${p.category}): ${p.summary}`),
+      ...posts.map((p) => `- [${p.title}](https://frumscupper.io/#dispatch/${encodeURIComponent(p.slug)}) (${p.date} · ${p.category}): ${p.summary}`),
       '',
     ];
     res.type('text/plain; charset=utf-8').send(lines.join('\n'));
@@ -760,7 +784,7 @@ ${items}
       return;
     }
 
-    const linkUrl = `https://frumscupper.io/#${slug || slugify(title)}`;
+    const linkUrl = `https://frumscupper.io/#dispatch/${encodeURIComponent(slug || slugify(title))}`;
     const prefix = `${title}\n\n`;
     const suffix = `\n\n${linkUrl}`;
     const maxSummaryLen = Math.max(0, 290 - prefix.length - suffix.length);
@@ -895,7 +919,9 @@ ${items}
   // =========================================================================
 
   app.get('/api/chain/overview', async (_req, res) => {
-    res.json(await chainEngine.getOverview());
+    const overview = await chainEngine.getOverview();
+    const paymentMode = overview.stripeConfigured ? 'stripe' : IS_PROD ? 'unavailable' : 'preview-sandbox';
+    res.json({ ...overview, paymentMode });
   });
 
   app.get('/api/chain/blocks', async (_req, res) => {
@@ -1257,8 +1283,9 @@ ${items}
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`frumscupper.io listening on http://0.0.0.0:${PORT}`);
+  const host = process.env.BIND_HOST || '0.0.0.0';
+  app.listen(PORT, host, () => {
+    console.log(`frumscupper.io listening on http://${host}:${PORT}`);
   });
 }
 

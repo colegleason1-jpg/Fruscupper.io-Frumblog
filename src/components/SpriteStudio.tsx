@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, RotateCw, Smartphone } from 'lucide-react';
-import { SITE_SPRITES, type SpriteDefinition } from '../data/sprites';
+import { SITE_SPRITES, type SpriteAnimation, type SpriteDefinition } from '../data/sprites';
 import type { Orientation3D } from '../theta0/types';
 import { isHapticsEnabled, setHapticsEnabled, triggerHaptic } from '../utils/haptics';
 import { SpriteRenderer } from './SpriteRenderer';
@@ -31,7 +31,9 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
   );
 
   const [autoOrbit, setAutoOrbit] = useState<boolean>(false);
-  const [activeAnimMap, setActiveAnimMap] = useState<Record<string, string>>({});
+  const [activeAnimMap, setActiveAnimMap] = useState<Record<string, { action: SpriteAnimation; play: number }>>({});
+  const timers = useRef(new Map<string, number>());
+  const playCount = useRef(0);
   const [selectedTag, setSelectedTag] = useState<string>('All');
   const [hapticsOn, setHapticsOn] = useState<boolean>(() => isHapticsEnabled());
 
@@ -66,6 +68,11 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
     return () => window.clearInterval(id);
   }, [autoOrbit, orientation, onOrientationChange]);
 
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach((timer) => window.clearTimeout(timer));
+  }, []);
+
   const handleToggleHaptics = () => {
     const next = !hapticsOn;
     setHapticsOn(next);
@@ -81,23 +88,25 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
 
   const handleTriggerAnimation = (
     sprite: SpriteDefinition,
-    animId: string,
-    durationMs: number
+    action: SpriteAnimation
   ) => {
     triggerHaptic('tap', true);
-    setActiveAnimMap((prev) => ({ ...prev, [sprite.id]: animId }));
-    if (animId === 'turntable-orbit' && sprite.has360StillShots) {
+    const play = ++playCount.current;
+    window.clearTimeout(timers.current.get(sprite.id));
+    setActiveAnimMap((prev) => ({ ...prev, [sprite.id]: { action, play } }));
+    if (action.motion === 'orbit' && sprite.has360StillShots) {
       onActiveSpriteIdChange(sprite.id);
       setAutoOrbit(true);
     }
-    window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      timers.current.delete(sprite.id);
       setActiveAnimMap((prev) => {
-        if (prev[sprite.id] !== animId) return prev;
         const copy = { ...prev };
         delete copy[sprite.id];
         return copy;
       });
-    }, durationMs);
+    }, action.durationMs);
+    timers.current.set(sprite.id, timer);
   };
 
   return (
@@ -106,13 +115,13 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-              15 Sprites · 5 Full 360° 3-Axis Turntables · Web Vibration Haptics
+              15 sprites · 5 turntables
             </p>
             <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-zinc-950">
-              Site Sprite Deck &amp; 360° Still Shots
+              The Frumscupper sprite studio
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
-              Deterministic vector sprites bound directly to Theta-0&apos;s 360° orientation telemetry vector (Azimuth, Pitch, Roll). Five core sprites render all 12 azimuth still shots (0°–330°) with tagged animation triggers and haptic detent feedback.
+              Each drawing belongs to a part of the site. Turn the five core forms through twelve stills, or play an individual gesture from the collection.
             </p>
           </div>
 
@@ -137,10 +146,10 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-serif text-2xl font-semibold text-zinc-950">
-              360° Still-Shot 3-Axis Turntable (5 Sprites)
+              The turntable
             </h2>
             <p className="mt-1 text-sm text-zinc-600">
-              Adjust yaw azimuth (0°–330°), pitch, and roll—live state syncs straight to Theta-0&apos;s SSM and QMC stress envelope.
+              The angles you set here also feed the Theta-0 scenario.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1 rounded-lg bg-zinc-100 p-1">
@@ -148,6 +157,7 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
               <button
                 key={s.id}
                 type="button"
+                aria-pressed={selectedTurntableId === s.id}
                 onClick={() => {
                   onActiveSpriteIdChange(s.id);
                   triggerHaptic('tap', true);
@@ -164,15 +174,16 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-8 rounded-lg border border-zinc-200 bg-white p-6 md:grid-cols-12 md:items-center">
-          <div className="flex flex-col items-center justify-center rounded-lg border border-zinc-100 bg-[#FAFAFA] py-8 md:col-span-4">
+        <div className="mt-6 grid overflow-hidden rounded-xl border border-slate-200 bg-white md:grid-cols-12">
+          <div className="sprite-stage flex flex-col items-center justify-center gap-1 border-b border-slate-200 px-4 py-7 md:col-span-4 md:border-r md:border-b-0">
             <SpriteRenderer
+              key={activeAnimMap[activeTurntable.id]?.play ?? activeTurntable.id}
               kind={activeTurntable.kind}
               angleDeg={orientation.azimuthDeg}
               pitchDeg={orientation.pitchDeg}
               rollDeg={orientation.rollDeg}
-              activeAnimation={activeAnimMap[activeTurntable.id] ?? null}
-              size={140}
+              activeAnimation={activeAnimMap[activeTurntable.id]?.action}
+              size={168}
             />
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-mono text-zinc-600 tabular-nums">
               <span>yaw {orientation.azimuthDeg}°</span>
@@ -181,6 +192,7 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
             </div>
             <button
               type="button"
+              aria-pressed={autoOrbit}
               onClick={() => {
                 setAutoOrbit((v) => !v);
                 triggerHaptic('tap', true);
@@ -201,10 +213,10 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
             </button>
           </div>
 
-          <div className="min-w-0 space-y-5 md:col-span-8">
+          <div className="min-w-0 space-y-5 p-5 sm:p-7 md:col-span-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-xl font-semibold text-zinc-950">
+                <h3 className="font-serif text-2xl font-semibold text-zinc-950">
                   {activeTurntable.name}
                 </h3>
                 <span className="text-xs text-zinc-500">
@@ -238,6 +250,7 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
                   <button
                     key={deg}
                     type="button"
+                    aria-pressed={orientation.azimuthDeg === deg}
                     onClick={() => handleSelectAngle(deg)}
                     className={`rounded border py-1.5 font-mono text-[11px] tabular-nums transition-colors ${
                       orientation.azimuthDeg === deg
@@ -300,7 +313,7 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
                     key={anim.id}
                     type="button"
                     onClick={() =>
-                      handleTriggerAnimation(activeTurntable, anim.id, anim.durationMs)
+                      handleTriggerAnimation(activeTurntable, anim)
                     }
                     className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-[#FAFAFA] px-3 py-1.5 text-xs text-zinc-800 hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
                   >
@@ -323,7 +336,7 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
           </h2>
           <div className="flex items-center gap-2">
             <label htmlFor="sprite-tag-filter" className="text-xs text-zinc-500">
-              Filter by tag:
+              Filter by tag
             </label>
             <select
               id="sprite-tag-filter"
@@ -343,18 +356,19 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="sprite-grid">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2" data-testid="sprite-grid">
           {filteredSprites.map((sprite) => {
             const activeAnim = activeAnimMap[sprite.id] ?? null;
             return (
               <article
                 key={sprite.id}
-                className="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-5"
+                className="sprite-card flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-5 sm:p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-zinc-100 bg-[#FAFAFA]">
                       <SpriteRenderer
+                        key={activeAnim?.play ?? sprite.id}
                         kind={sprite.kind}
                         angleDeg={
                           sprite.id === selectedTurntableId
@@ -363,12 +377,12 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
                         }
                         pitchDeg={orientation.pitchDeg}
                         rollDeg={orientation.rollDeg}
-                        activeAnimation={activeAnim}
+                        activeAnimation={activeAnim?.action}
                         size={52}
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-serif text-base font-semibold text-zinc-950">
+                      <h3 className="font-serif text-lg font-semibold text-zinc-950">
                         {sprite.name}
                       </h3>
                       <p className="mt-0.5 text-xs text-zinc-500">
@@ -394,10 +408,10 @@ export const SpriteStudio: React.FC<SpriteStudioProps> = ({
                         key={anim.id}
                         type="button"
                         onClick={() =>
-                          handleTriggerAnimation(sprite, anim.id, anim.durationMs)
+                          handleTriggerAnimation(sprite, anim)
                         }
-                        className={`rounded border px-2 py-1 text-[11px] transition-colors ${
-                          activeAnim === anim.id
+                        className={`rounded border px-2.5 py-1.5 text-xs transition-colors ${
+                          activeAnim?.action.id === anim.id
                             ? 'border-[#1E3A8A] bg-[#1E3A8A] text-white'
                             : 'border-zinc-200 bg-[#FAFAFA] text-zinc-700 hover:border-[#1E3A8A]'
                         }`}

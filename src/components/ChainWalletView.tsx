@@ -37,6 +37,7 @@ interface ChainOverviewResponse {
   packs: FrumCreditPack[];
   spendCatalog: EcosystemSpendItem[];
   stripeConfigured: boolean;
+  paymentMode: 'stripe' | 'preview-sandbox' | 'unavailable';
   recentBlocks: ChainBlock[];
 }
 
@@ -167,7 +168,9 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
   const handleBrowserVerify = async () => {
     setVerifyingClient(true);
     setError(null);
+    setAuditReport(null);
     try {
+      if (!globalThis.crypto?.subtle) throw new Error('Browser verification requires WebCrypto in a secure context.');
       const res = await fetch('/api/chain/blocks');
       if (!res.ok) throw new Error('Unable to fetch ledger blocks.');
       const data = (await res.json()) as { blocks: ChainBlock[] };
@@ -380,7 +383,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
               {FRUM_TOKEN_SPEC.displayName}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600">
-              {FRUM_TOKEN_SPEC.description} Every block is cryptographically chained via SHA-256 Merkle roots, signed with Ed25519, and gated by live Theta-0 SSM (<span className="font-mono">ρ(A) &lt; {overview?.policy.maxSpectralRadius ?? 0.98}</span>) and PINN ODE convergence invariants.
+              {FRUM_TOKEN_SPEC.description} Every block is cryptographically chained via SHA-256 Merkle roots, signed with Ed25519, and gated by the reference Theta-0 SSM (<span className="font-mono">ρ(A) &lt; {overview?.policy.maxSpectralRadius ?? 0.98}</span>) and PINN ODE convergence invariants.
             </p>
           </div>
           {authRole === 'admin' && (
@@ -443,12 +446,10 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
           <div className="rounded-lg border border-zinc-200 bg-white p-3.5">
             <p className="text-[11px] text-zinc-500 uppercase">Stripe Rail</p>
             <p className="mt-1 font-mono text-sm font-semibold text-zinc-950">
-              {overview?.stripeConfigured ? 'Live Stripe API' : 'Preview Sandbox'}
+              {overview ? { stripe: 'Stripe Checkout', 'preview-sandbox': 'Preview Sandbox', unavailable: 'Purchases offline' }[overview.paymentMode] : '—'}
             </p>
             <p className="text-[11px] text-zinc-500">
-              {overview?.stripeConfigured
-                ? 'Checkout + webhook active'
-                : 'Set STRIPE_SECRET_KEY for live'}
+              {overview?.paymentMode === 'preview-sandbox' ? 'Test credits only' : ''}
             </p>
           </div>
         </div>
@@ -596,7 +597,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
                   </div>
                   <button
                     type="button"
-                    disabled={busyAction === `buy-${pack.id}`}
+                    disabled={overview?.paymentMode === 'unavailable' || busyAction === `buy-${pack.id}`}
                     onClick={() => void handleStartStripePurchase(pack)}
                     className="rounded-md bg-[#1E3A8A] px-3.5 py-2 font-mono text-xs font-medium text-white hover:bg-[#1E3A8A]/90 disabled:opacity-60 whitespace-nowrap"
                   >
