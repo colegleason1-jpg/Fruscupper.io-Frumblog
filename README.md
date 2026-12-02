@@ -1,6 +1,6 @@
 # Frumartifacting · Frumblog engineering mail
 
-Open the [current release record](mail/2026-12-02-kestrel-internal-release.md) for the internally verified product commit and deployment status. The [Render deployment receipt](mail/2026-12-02-kestrel-render.md) records the live origin and DNS handover. The [recovery handoff](mail/2026-12-02-kestrel-recovery.md) records the reconstructed features, model units and backtests. The [gauge register](GAUGES.md) explains how to reproduce each result. The [numerical run](backtests/2026-12-02-cortex.json) records the inputs and outputs.
+The dogfood site is live at **https://frumscupper.io**. Open the [live deployment receipt](mail/2026-12-02-kestrel-apex-live.md) for the exact product revision, HTTP checks and storage deadline. The [internal release record](mail/2026-12-02-kestrel-internal-release.md) covers promotion. The [recovery handoff](mail/2026-12-02-kestrel-recovery.md) records the reconstructed features, model units and numerical backtests. Use the [gauge register](GAUGES.md) to replay a check.
 
 This branch is the engineering mailbox for `colegleason1-jpg/Fruscupper.io-Frumblog`. It has its own Git history and contains only records. Point application builds, preview environments, Pages and deploy hooks at an explicitly selected product branch. A reader can fetch this branch alongside any product checkout.
 
