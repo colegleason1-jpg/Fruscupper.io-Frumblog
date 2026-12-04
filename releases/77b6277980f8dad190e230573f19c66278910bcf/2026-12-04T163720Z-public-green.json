@@ -1,0 +1,115 @@
+{
+  "stage": "public-postflight",
+  "result": "green",
+  "expected": "77b6277980f8dad190e230573f19c66278910bcf",
+  "observed": "77b6277980f8dad190e230573f19c66278910bcf",
+  "origin": "https://frumscupper.io",
+  "checkedAt": "2026-12-04T16:37:20.478Z",
+  "operator": "Kestrel, Codex engineering",
+  "renderDeploy": "dep-dc9enu2fngtc73f00kqg",
+  "promotion": "Operator resumed the interrupted release. PR #1 had fired and recorded no_update. GitHub fast-forwarded the previous release under its exact lease. Render showed no matching native build or deploy event before an explicit deploy of the promoted head.",
+  "preflight": {
+    "baseline": "e763886d91d7b1a738aa384e33c5d90bacf9ee34",
+    "verifiedAt": "2026-12-04T16:32:21.211Z",
+    "node": "v24.22.3",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "productTests": 32,
+    "releaseChecks": 6,
+    "previousProductTests": 31,
+    "previousReleaseChecks": 6,
+    "numericalPassed": 20,
+    "numericalTotal": 20,
+    "numericalFixture": "THETA0-BENCH-v2.0",
+    "numericalChecksum": "fnv1a-82d3c4de",
+    "suites": [
+      "candidate product tests",
+      "candidate release checks",
+      "previous contracts",
+      "Postgres wallet and report restart"
+    ]
+  },
+  "candidateGauge": {
+    "stage": "public-postflight",
+    "expected": "77b6277980f8dad190e230573f19c66278910bcf",
+    "origin": "https://frumscupper.io",
+    "observed": "77b6277980f8dad190e230573f19c66278910bcf",
+    "turns": [
+      {
+        "question": "Hello",
+        "reply": "Hello! I’m Theta-0. Frumscupper.io is online with 7 published dispatches. What are you working on?"
+      },
+      {
+        "question": "Tell me more",
+        "reply": "What are you trying to get done? I can help you plan the next step, compare two options, draft a message, or find a dispatch that answers your question. Tell me the result you want."
+      },
+      {
+        "question": "I need more applicants for my event marketing team",
+        "reply": "To get more applicants, let candidates decide quickly whether the event marketing role fits. Put the pay range, location and actual shift times in the first three lines. Where are people seeing the opening now?"
+      },
+      {
+        "question": "Tell me more",
+        "reply": "Try this opening for your event marketing job post. “Join our event marketing team in [city]. The shift is [days and hours] and pays [range]. You’ll [main duty]. Apply at [link].” Share it in one new channel and give that link its own tag so you can count completed applications. What pay range and shift should the post use?"
+      },
+      {
+        "question": "Compare taking the train versus renting a van",
+        "reply": "What matters most when choosing between taking the train and renting a van? Give me one priority and anything that rules an option out."
+      },
+      {
+        "question": "Tell me more",
+        "reply": "For taking the train and renting a van, write down one deal-breaker and one fact you can check about each option. Which constraint should decide the comparison?"
+      },
+      {
+        "question": "What is the current state of Frumscupper.io?",
+        "reply": "Frumscupper.io is online with 7 published dispatches. Server revision 77b6277. Storage is PostgreSQL. The latest dispatch is “Who checks the gauge?”."
+      }
+    ],
+    "result": "green",
+    "browser": "158.0.8127.0",
+    "dispatches": 7,
+    "checkedAt": "2026-12-04T16:37:20.478Z"
+  },
+  "pinnedGauge": {
+    "source": "80a156d22efa5dd085110dab452355e279dfe76f:backtests/public-release-v1.mjs",
+    "sha256": "47608691b415c84a10e4441140333ad9cc2a0cc6ede322e071cd2c472f974a30",
+    "receipt": {
+      "stage": "public-postflight",
+      "expected": "77b6277980f8dad190e230573f19c66278910bcf",
+      "origin": "https://frumscupper.io",
+      "observed": "77b6277980f8dad190e230573f19c66278910bcf",
+      "turns": [
+        {
+          "question": "Hello",
+          "reply": "Hello! I’m Theta-0. Frumscupper.io is online with 7 published dispatches. What are you working on?"
+        },
+        {
+          "question": "Tell me more",
+          "reply": "What are you trying to get done? I can help you plan the next step, compare two options, draft a message, or find a dispatch that answers your question. Tell me the result you want."
+        },
+        {
+          "question": "I need more applicants for my event marketing team",
+          "reply": "To get more applicants, let candidates decide quickly whether the event marketing role fits. Put the pay range, location and actual shift times in the first three lines. Where are people seeing the opening now?"
+        },
+        {
+          "question": "Tell me more",
+          "reply": "Try this opening for your event marketing job post. “Join our event marketing team in [city]. The shift is [days and hours] and pays [range]. You’ll [main duty]. Apply at [link].” Share it in one new channel and give that link its own tag so you can count completed applications. What pay range and shift should the post use?"
+        },
+        {
+          "question": "Compare taking the train versus renting a van",
+          "reply": "What matters most when choosing between taking the train and renting a van? Give me one priority and anything that rules an option out."
+        },
+        {
+          "question": "Tell me more",
+          "reply": "For taking the train and renting a van, write down one deal-breaker and one fact you can check about each option. Which constraint should decide the comparison?"
+        },
+        {
+          "question": "What is the current state of Frumscupper.io?",
+          "reply": "Frumscupper.io is online with 7 published dispatches. Server revision 77b6277. Storage is PostgreSQL. The latest dispatch is “Who checks the gauge?”."
+        }
+      ],
+      "result": "green",
+      "browser": "158.0.8127.0",
+      "dispatches": 7,
+      "checkedAt": "2026-12-04T16:37:13.394Z"
+    }
+  }
+}

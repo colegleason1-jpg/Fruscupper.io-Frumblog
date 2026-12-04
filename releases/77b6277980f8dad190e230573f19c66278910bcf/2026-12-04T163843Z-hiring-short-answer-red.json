@@ -1,0 +1,38 @@
+{
+  "stage": "additional-hiring-regression",
+  "expected": "77b6277980f8dad190e230573f19c66278910bcf",
+  "origin": "https://frumscupper.io",
+  "observed": "77b6277980f8dad190e230573f19c66278910bcf",
+  "turns": [
+    {
+      "question": "Hello",
+      "reply": "Hello! I’m Theta-0. Frumscupper.io is online with 7 published dispatches. What are you working on?"
+    },
+    {
+      "question": "Tell me more",
+      "reply": "What are you trying to get done? I can help you plan the next step, compare two options, draft a message, or find a dispatch that answers your question. Tell me the result you want."
+    },
+    {
+      "question": "I need more applicants for my event marketing team",
+      "reply": "To get more applicants, let candidates decide quickly whether the event marketing role fits. Put the pay range, location and actual shift times in the first three lines. Where are people seeing the opening now?"
+    },
+    {
+      "question": "Tell me more",
+      "reply": "Try this opening for your event marketing job post. “Join our event marketing team in [city]. The shift is [days and hours] and pays [range]. You’ll [main duty]. Apply at [link].” Share it in one new channel and give that link its own tag so you can count completed applications. What pay range and shift should the post use?"
+    },
+    {
+      "question": "$24 per hour",
+      "reply": "Try this opening for your event marketing job post. “Join our event marketing team in [city]. The shift is [days and hours] and pays $24 per hour. You’ll [main duty]. Apply at [link].” You added “$24 per hour”. Share it in one new channel and give that link its own tag so you can count completed applications. Which shift are you hiring for?"
+    },
+    {
+      "question": "Weekends",
+      "reply": "You asked “Weekends”. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?"
+    }
+  ],
+  "result": "red",
+  "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n  - waiting for getByRole('region', { name: 'Theta-0 Responses' }).locator(':scope > div').first().locator('p').first().filter({ hasText: /shift is weekends and pays \\$24 per hour/i }) to be visible\n",
+  "checkedAt": "2026-12-04T16:38:43.995Z",
+  "renderDeploy": "dep-dc9enu2fngtc73f00kqg",
+  "gaugeSha256": "23099dad0b9ef017865ec97a967b93c1dd623988c9e30cad70f395379b28569f",
+  "nextAction": "Retain the active hiring request and pay when a short shift answer completes it. Keep seven-turn acceptance and this separate red in history."
+}
