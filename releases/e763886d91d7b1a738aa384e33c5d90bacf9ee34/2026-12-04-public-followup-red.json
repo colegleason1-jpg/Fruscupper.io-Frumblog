@@ -1,0 +1,21 @@
+{
+  "stage": "public-postflight",
+  "expected": "e763886d91d7b1a738aa384e33c5d90bacf9ee34",
+  "origin": "https://frumscupper.io",
+  "observed": "e763886d91d7b1a738aa384e33c5d90bacf9ee34",
+  "turns": [
+    {
+      "question": "Hello",
+      "reply": "Hello! I’m Theta-0. Frumscupper.io is online with 6 published dispatches. What are you working on?"
+    },
+    {
+      "question": "Tell me more",
+      "reply": "Frumscupper.io is online with 6 published dispatches. Server revision e763886. Storage is PostgreSQL. The latest dispatch is “Test”."
+    }
+  ],
+  "result": "red",
+  "error": "Expected practical help after the greeting. The public browser displayed server and storage information.",
+  "checkedAt": "2026-12-04T11:22:34.193Z",
+  "gauge": "80a156d22efa5dd085110dab452355e279dfe76f:backtests/public-release-v1.mjs",
+  "renderDeploy": "dep-dc99vf0jo6nc73bvohq0"
+}
