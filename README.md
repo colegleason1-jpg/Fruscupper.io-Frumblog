@@ -50,6 +50,10 @@ Verification checks out the exact commit in a disposable worktree and installs f
 
 The four-node solver uses a synthetic USD price book. Its selected funding fractions drive one Monte Carlo policy. That simulation evaluates each policy with a common physical response curve. Andrew-1 routing and FRUM balances have their own units. The ten-credit tail report records a fixed 10,000-draw run in the signed transaction. The wallet reads its actual saved results on subsequent visits.
 
+In the Theta-0 console, a greeting or site-status question reads `/api/status` for the public server revision, storage, and dispatch count. A failed read leaves the local conversation available. Ask “What’s 15% of 1?” and then “Cut the budget by that percentage and compare P90” to run the allocation comparison with the same simulated shocks.
+
+Run `npm run backtest:dialogue` to compare lexical ranking with P90/P50 query-term coverage on labeled source-selection prompts. The output includes first-choice accuracy, top-four retrieval, abstentions, passages read and warm CPU latency. These are small offline routing diagnostics. The release receipt records them alongside the numerical benchmark.
+
 Engineering mail and commit-indexed evidence live on the separate `frumartifacting/mail` branch. From a checkout of any product branch:
 
 ```sh

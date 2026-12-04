@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -9,7 +9,9 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { BlogPost } from '../types/blog';
-import { runTheta0Query, type Theta0Action, type Theta0Response } from '../theta0/engine';
+import { runTheta0Turn, type Theta0Action } from '../theta0/engine';
+import { chooseAlternative, withSiteStatus, type DialogueTurn } from '../theta0/conversation';
+import { readPublicSiteStatus } from '../theta0/siteStatus';
 import {
   calibrateEmpiricalTelemetry,
   jacobiEigen,
@@ -71,10 +73,9 @@ type HubTab =
   | 'benchmark'
   | 'model-card';
 
-interface Turn {
+interface Turn extends DialogueTurn {
   id: string;
   query: string;
-  response: Theta0Response;
   proposal?: CopilotProposal | null;
   proposalApplied?: boolean;
   previousSnapshot?: CopilotStateSnapshot;
@@ -82,11 +83,12 @@ interface Turn {
 }
 
 const STARTER_PROMPTS = [
-  'Summarize hugging face',
-  'Search cloudfalre hosting',
+  'What’s the current state of Frumscupper.io?',
+  'How can Frumscupper help a software team?',
+  'Which policy has the lowest P90?',
   'filter Architecture',
-  'ssm pinn',
-  'milp solver',
+  'Compare 128 funding levels for 75% of the full response',
+  'Summarize hugging face',
   '15% of 100000',
 ];
 
@@ -106,11 +108,12 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
 
   // Console state
   const [input, setInput] = useState('');
+  const nextTurnId = useRef(0);
   const [turns, setTurns] = useState<Turn[]>(() => [
     {
       id: 'init',
       query: 'help',
-      response: runTheta0Query('help', posts, taxonomy),
+      ...runTheta0Turn('help', posts, taxonomy),
     },
   ]);
 
@@ -187,6 +190,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
     [pinnEpochs, odeWeight, npvWeight, pinnSeed, telemetry]
   );
 
+  const pitchDeg = telemetry.orientation.pitchDeg;
   const monteCarloOptions = useMemo(
     () =>
       runAllCascadedMonteCarloOptions({
@@ -198,7 +202,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
         shockFamily: mcShockFamily,
         samplingMode: mcSamplingMode,
         calibration,
-        telemetry,
+        telemetry: { orientation: { pitchDeg } },
       }),
     [
       taxonomy,
@@ -210,7 +214,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
       mcShockFamily,
       mcSamplingMode,
       calibration,
-      telemetry,
+      pitchDeg,
     ]
   );
 
@@ -253,18 +257,27 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
     });
     window.setTimeout(() => setIsThinking(false), 550);
 
-    const response = runTheta0Query(trimmed, posts, taxonomy);
+    const result = runTheta0Turn(trimmed, posts, taxonomy, turns.at(-1), {
+      options: monteCarloOptions, model: pinnArtifact, orientation: telemetry.orientation, budget: milpBudget,
+      solver: { taxonomy, responseKind, calibration, telemetry },
+    });
     const proposal = buildStateProposal(trimmed, currentState);
+    const id = 'query-' + ++nextTurnId.current;
     setTurns((prev) => [
       ...prev,
       {
-        id: `${Date.now()}-${prev.length}`,
+        id,
         query: trimmed,
-        response,
+        ...result,
         proposal,
       },
     ]);
     setInput('');
+    if (result.readSite) {
+      void readPublicSiteStatus().then(status => {
+        setTurns(history => history.map(turn => turn.id === id ? withSiteStatus(turn, status, posts) : turn));
+      });
+    }
   };
 
   const handleApplyProposal = (turnId: string, proposal: CopilotProposal) => {
@@ -548,7 +561,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder='Try "filter Architecture", "ssm pinn", "milp solver", "qmc p90", "15% of 100000"...'
+                  placeholder="Ask Theta-0 a question"
                   className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#1E3A8A] focus:outline-none"
                 />
               </div>
@@ -568,7 +581,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => submitPrompt(prompt)}
-                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] whitespace-nowrap"
+                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] text-left"
                 >
                   {prompt}
                 </button>
@@ -592,6 +605,43 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                 <p className="mt-4 text-base leading-relaxed text-zinc-900">
                   {turn.response.reply}
                 </p>
+
+                {!!turn.response.sources?.length && (
+                  <div aria-label="Supporting dispatches" className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {turn.response.sources.map(post => (
+                      <button key={post.id} type="button" onClick={() => onSelectPost(post)}
+                        className="text-left text-xs text-[#1E3A8A] hover:underline">
+                        {post.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {turn.alternatives.length > 0 && (
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer font-medium text-[#1E3A8A]">Not what you meant?</summary>
+                    <ul className="mt-2 space-y-2">
+                      {turn.alternatives.map((item, index) => (
+                        <li key={item.label}>
+                          <button type="button" className="text-left text-[#1E3A8A] hover:underline"
+                            onClick={() => setTurns(prev => [...prev, {
+                              ...chooseAlternative(turn, index), id: 'choice-' + Date.now() + '-' + prev.length, query: item.label,
+                            }])}>
+                            {item.label}
+                          </button>
+                          <p className="mt-0.5 text-sm text-zinc-700">{item.response.reply}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+
+                {turn.trace.length > 0 && (
+                  <details className="mt-3 text-xs text-zinc-600">
+                    <summary className="cursor-pointer">How Theta answered</summary>
+                    {turn.trace.map(line => <p key={line} className="mt-1">{line}</p>)}
+                  </details>
+                )}
 
                 {turn.proposal && (
                   <div className="mt-4 rounded-lg border border-zinc-200 bg-[#FAFAFA] p-4">

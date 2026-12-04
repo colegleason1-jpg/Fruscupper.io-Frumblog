@@ -393,9 +393,15 @@ async function startServer(): Promise<void> {
 
   app.use(express.json({ limit: '1mb' }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, runtime: 'express-react', chain: 'frum-chain-v1',
-      revision: process.env.RENDER_GIT_COMMIT || null, storage: databaseUrl ? 'postgres' : 'disk' });
+  const publicRuntime = { ok: true, runtime: 'express-react', chain: 'frum-chain-v1',
+    revision: process.env.RENDER_GIT_COMMIT || null, storage: databaseUrl ? 'postgres' : 'disk' };
+  app.get('/api/health', (_req, res) => res.json(publicRuntime));
+  app.get('/api/status', (_req, res) => {
+    const posts = getAllPostsSorted();
+    const latest = posts[0];
+    res.json({ ...publicRuntime, dispatchCount: posts.length,
+      latestDispatch: latest ? { title: latest.title, slug: latest.slug } : null,
+      checkedAt: new Date().toISOString() });
   });
 
   app.get('/api/watchdog', async (req, res) => {

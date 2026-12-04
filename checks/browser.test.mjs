@@ -53,7 +53,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
   const original = join(temporary, 'source');
   const restored = join(temporary, 'restore');
   const origin = 'http://127.0.0.1:' + await availablePort();
-  const fixture = { ADMIN_USERNAME: 'acceptance_admin', ADMIN_PASSCODE: randomBytes(18).toString('hex'),
+  const fixture = { ADMIN_USERNAME: 'acceptance_admin', ADMIN_PASSCODE: randomBytes(18).toString('hex'), RENDER_GIT_COMMIT: 'abcd1234'.repeat(5),
     SESSION_SECRET: randomBytes(32).toString('hex'), WATCHDOG_SECRET: randomBytes(16).toString('hex') };
   const member = { username: 'acceptance_reader', passcode: randomBytes(16).toString('hex') };
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -150,6 +150,53 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     t.diagnostic('5 feed links and 60 selectable distinct rendered poses passed at 393 × 852 on Chromium ' + browser.version());
 
     await page.goto(origin + '/#assistant');
+    const dialogue = page.getByRole('region', { name: 'Theta-0 Responses' });
+    const latest = dialogue.locator(':scope > div').first();
+    const yaw = page.getByRole('slider', { name: /Yaw/ });
+    async function askTheta(question) {
+      await page.getByLabel('Ask Theta-0 Engine').fill(question);
+      await page.getByRole('button', { name: 'Run Query' }).click();
+      await latest.getByText('> ' + question, { exact: true }).waitFor();
+    }
+    const startYaw = Number(await yaw.inputValue());
+    await askTheta('Hello');
+    await latest.getByText(/Hello! I’m Theta-0.*online with 5 published dispatches/).waitFor();
+    assert.equal(Number(await yaw.inputValue()), (startYaw + 60) % 360);
+    await askTheta('Tell me more');
+    await latest.getByText(/Server revision abcd123.*Storage is/).waitFor();
+    await askTheta('What is the current orientation?');
+    await latest.getByText(new RegExp('yaw ' + ((startYaw + 120) % 360) + '°, pitch 20°')).waitFor();
+    // A late or failed status read must not replace the answer to a newer question.
+    let heldRequest;
+    const pending = new Promise(resolve => { heldRequest = resolve; });
+    await page.route('**/api/status', route => heldRequest(route));
+    await askTheta('Is the site online?');
+    const statusRequest = await pending;
+    await askTheta('What is 2 + 3?');
+    await latest.getByText('Computed on CPU: 5').waitFor();
+    await statusRequest.fulfill({ status: 503, body: '{}' });
+    const earlierStatus = dialogue.locator(':scope > div').filter({ has: page.getByText('> Is the site online?', { exact: true }) });
+    await earlierStatus.getByText(/couldn’t verify Frumscupper.io/).waitFor();
+    assert.equal(await latest.getByText('Computed on CPU: 5').count(), 1);
+    await page.unroute('**/api/status');
+    await askTheta('How can frumscupper help a software buisness');
+    await latest.getByText(/For a software team.*support queue/).waitFor();
+    await latest.getByText('Not what you meant?').click();
+    assert.equal(await latest.locator('li button').count(), 3);
+    await latest.getByRole('button', { name: 'Allocate an engineering budget' }).click();
+    await latest.getByText(/Model which reliability work to fund/).waitFor();
+    await askTheta('Give me an example');
+    await latest.getByText(/queue fix and a fallback/).waitFor();
+    await askTheta('What’s 15% of 1?');
+    await latest.getByText('Computed on CPU: 0.15').waitFor();
+    await askTheta('Cut the budget by that percentage and compare P90');
+    await latest.getByText(/240,000 to 204,000.*at P50.*at P90/).waitFor();
+    await askTheta('Compare 128 funding levels for 75% of the full response');
+    await latest.getByText(/reaching your target of 75%/).waitFor();
+    await latest.getByText('How Theta answered').click();
+    await latest.getByText(/unique local model evaluations/).waitFor();
+    await fitsScreen();
+    t.diagnostic('Mobile chat, three alternatives, follow-up source, common-shock budget replay, 128-level adaptive PINN sweep and sprite yaw passed.');
     await page.getByRole('tab', { name: /Solvers/i }).click();
     await page.getByLabel('MILP Capital Budget').selectOption('76000');
     await page.getByRole('tab', { name: /QMC/i }).click();
@@ -179,6 +226,13 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     const published = await watchdog();
     assert.equal(published.postCount, 7);
     assert.notEqual(published.merkleRoot, before.merkleRoot);
+    const status = await get('/api/status');
+    assert.equal(status.dispatchCount, published.postCount);
+    assert.equal(status.latestDispatch.title, article.title);
+    assert.equal(status.revision, (await get('/api/health')).revision);
+    await page.goto(origin + '/#assistant');
+    await askTheta('What’s the current state of Frumscupper.io?');
+    await latest.getByText(/7 published dispatches.*Recovery fixture/).waitFor();
 
     await signIn(true);
     await page.getByRole('button', { name: /\$20\.00/ }).click();

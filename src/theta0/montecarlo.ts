@@ -13,7 +13,10 @@ import type {
   ShockFamily,
 } from './types';
 
-function mulberry32(seed: number): () => number {
+// Pitch is the only sprite input to the shock distribution. Existing callers may pass their full snapshot.
+type ShockTelemetry = FrumscupperCorpusTelemetry | { orientation: { pitchDeg: number } };
+
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a |= 0;
@@ -506,7 +509,7 @@ export function runCascadedMonteCarloOption(params: {
   shockFamily?: ShockFamily;
   samplingMode?: SamplingMode;
   calibration?: CalibrationFitReport;
-  telemetry?: FrumscupperCorpusTelemetry;
+  telemetry?: ShockTelemetry;
 }): CascadedOptionSummary {
   const t0 = performance.now();
   const iterations = Math.max(1000, Math.min(25_000, params.iterations ?? 2000));
@@ -663,7 +666,7 @@ export function runAllCascadedMonteCarloOptions(params: {
   shockFamily?: ShockFamily;
   samplingMode?: SamplingMode;
   calibration?: CalibrationFitReport;
-  telemetry?: FrumscupperCorpusTelemetry;
+  telemetry?: ShockTelemetry;
 }): CascadedOptionSummary[] {
   const cal = params.calibration ?? calibrateEmpiricalTelemetry();
   const milpTemplate = buildMilpOptimalTemplate(params.taxonomy, params.solverScenario);

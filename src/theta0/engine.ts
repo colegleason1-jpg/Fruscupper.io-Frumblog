@@ -1,3 +1,6 @@
+import { answerTurn, type DialogueTurn } from './conversation';
+import { calculate } from './dialogueMath';
+import type { DialogueScenario } from './scenarioDialogue';
 import type { BlogPost } from '../types/blog';
 import { TAXONOMY_PRESETS } from './taxonomy';
 import type { DomainTaxonomy } from './types';
@@ -29,6 +32,10 @@ export interface SearchMatch {
 
 export interface Theta0Response {
   intent:
+    | 'chat'
+    | 'explain'
+    | 'clarify'
+    | 'scenario'
     | 'math'
     | 'summarize'
     | 'filter'
@@ -43,6 +50,7 @@ export interface Theta0Response {
   corrections: FuzzyCorrection[];
   actions: Theta0Action[];
   taxonomyUsed: string;
+  sources?: BlogPost[];
 }
 
 const STOP_WORDS = new Set([
@@ -322,33 +330,7 @@ export function fuzzySearchPosts(
 }
 
 export function evaluateMathExpression(input: string): number | null {
-  const pctMatch = input
-    .trim()
-    .match(/^(-?\d+(?:\.\d+)?)\s*%\s*of\s*(-?\d+(?:\.\d+)?)$/i);
-  if (pctMatch) {
-    return (Number(pctMatch[1]) / 100) * Number(pctMatch[2]);
-  }
-
-  const expr = input
-    .replace(/^(calc|compute|eval|math)\s+/i, '')
-    .replace(/\s+/g, '')
-    .replace(/\^/g, '**');
-
-  if (!/^[0-9+\-*/().*]+$/.test(expr) || expr.length > 80) {
-    return null;
-  }
-  if (!/[+\-*/]/.test(expr)) return null;
-
-  try {
-    const fn = new Function(`"use strict"; return (${expr});`) as () => unknown;
-    const out = fn();
-    if (typeof out === 'number' && Number.isFinite(out)) {
-      return Math.round(out * 1e8) / 1e8;
-    }
-    return null;
-  } catch {
-    return null;
-  }
+  return calculate(input)?.result ?? null;
 }
 
 export function summarizeMatches(matches: SearchMatch[]): string {
@@ -364,7 +346,7 @@ export function summarizeMatches(matches: SearchMatch[]): string {
     .join(' ');
 }
 
-export function runTheta0Query(
+function runWorkbenchQuery(
   rawQuery: string,
   posts: BlogPost[],
   taxonomy: DomainTaxonomy = TAXONOMY_PRESETS['frumscupper-ai']
@@ -386,6 +368,8 @@ export function runTheta0Query(
     };
   }
 
+  const search = /^(?:search|find)\s+(?:(?:the )?(?:dispatches|posts)\s+(?:for|about)\s+|for\s+)?(.+)$/i.exec(q);
+  if (search) return searchResponse(search[1], posts, taxonomy);
   const mathResult = evaluateMathExpression(q);
   if (mathResult !== null) {
     return {
@@ -395,6 +379,54 @@ export function runTheta0Query(
       corrections: [],
       taxonomyUsed: taxonomy.name,
       actions: [],
+    };
+  }
+
+  if (
+    lower.startsWith('summarize') ||
+    lower.startsWith('summary') ||
+    lower.startsWith('distill')
+  ) {
+    const topic = q.replace(/^(summarize|summary|distill)\s+/i, '').trim();
+    const matches = fuzzySearchPosts(posts, topic, 'All', taxonomy);
+    const corrections = matches.flatMap((m) => m.corrections);
+    return {
+      intent: 'summarize',
+      reply: summarizeMatches(matches),
+      matches,
+      corrections,
+      taxonomyUsed: taxonomy.name,
+      actions: [{ label: 'Browse Dispatches', target: 'dispatches' }],
+    };
+  }
+
+  if (lower.startsWith('filter ')) {
+    const catQuery = q.slice('filter '.length).trim();
+    const categories = ['Distillation', 'Architecture', 'Release Notes'];
+    const bestCat =
+      categories.find((c) => c.toLowerCase() === catQuery.toLowerCase()) ||
+      categories.reduce((best, curr) =>
+        damerauLevenshtein(catQuery.toLowerCase(), curr.toLowerCase()) <
+        damerauLevenshtein(catQuery.toLowerCase(), best.toLowerCase())
+          ? curr
+          : best
+      );
+    const matches = fuzzySearchPosts(posts, '', bestCat, taxonomy);
+    return {
+      intent: 'filter',
+      reply: `Matched category "${bestCat}" (${matches.length} dispatch${matches.length === 1 ? '' : 'es'}). Review and apply the state proposal below to sync Dispatches.`,
+      matches,
+      corrections: [],
+      taxonomyUsed: taxonomy.name,
+      actions: [
+        {
+          label:
+            bestCat === 'Distillation'
+              ? 'Open Distillations'
+              : 'View Dispatches',
+          target: bestCat === 'Distillation' ? 'distillations' : 'dispatches',
+        },
+      ],
     };
   }
 
@@ -465,54 +497,10 @@ export function runTheta0Query(
     };
   }
 
-  if (
-    lower.startsWith('summarize') ||
-    lower.startsWith('summary') ||
-    lower.startsWith('distill')
-  ) {
-    const topic = q.replace(/^(summarize|summary|distill)\s+/i, '').trim();
-    const matches = fuzzySearchPosts(posts, topic, 'All', taxonomy);
-    const corrections = matches.flatMap((m) => m.corrections);
-    return {
-      intent: 'summarize',
-      reply: summarizeMatches(matches),
-      matches,
-      corrections,
-      taxonomyUsed: taxonomy.name,
-      actions: [{ label: 'Browse Dispatches', target: 'dispatches' }],
-    };
-  }
+  return searchResponse(q, posts, taxonomy);
+}
 
-  if (lower.startsWith('filter ')) {
-    const catQuery = q.slice('filter '.length).trim();
-    const categories = ['Distillation', 'Architecture', 'Release Notes'];
-    const bestCat =
-      categories.find((c) => c.toLowerCase() === catQuery.toLowerCase()) ||
-      categories.reduce((best, curr) =>
-        damerauLevenshtein(catQuery.toLowerCase(), curr.toLowerCase()) <
-        damerauLevenshtein(catQuery.toLowerCase(), best.toLowerCase())
-          ? curr
-          : best
-      );
-    const matches = fuzzySearchPosts(posts, '', bestCat, taxonomy);
-    return {
-      intent: 'filter',
-      reply: `Matched category "${bestCat}" (${matches.length} dispatch${matches.length === 1 ? '' : 'es'}). Review and apply the state proposal below to sync Dispatches.`,
-      matches,
-      corrections: [],
-      taxonomyUsed: taxonomy.name,
-      actions: [
-        {
-          label:
-            bestCat === 'Distillation'
-              ? 'Open Distillations'
-              : 'View Dispatches',
-          target: bestCat === 'Distillation' ? 'distillations' : 'dispatches',
-        },
-      ],
-    };
-  }
-
+function searchResponse(q: string, posts: BlogPost[], taxonomy: DomainTaxonomy): Theta0Response {
   const matches = fuzzySearchPosts(posts, q, 'All', taxonomy);
   const uniqueCorrections = new Map<string, FuzzyCorrection>();
   for (const m of matches) {
@@ -547,4 +535,15 @@ export function runTheta0Query(
     taxonomyUsed: taxonomy.name,
     actions: [{ label: 'Open Dispatches Index', target: 'dispatches' }],
   };
+}
+
+export function runTheta0Turn(
+  query: string, posts: BlogPost[], taxonomy: DomainTaxonomy = TAXONOMY_PRESETS['frumscupper-ai'],
+  previous?: DialogueTurn, scenario?: DialogueScenario
+): DialogueTurn {
+  return answerTurn(query, posts, taxonomy.name, q => runWorkbenchQuery(q, posts, taxonomy), previous, scenario);
+}
+
+export function runTheta0Query(query: string, posts: BlogPost[], taxonomy: DomainTaxonomy = TAXONOMY_PRESETS['frumscupper-ai']): Theta0Response {
+  return runTheta0Turn(query, posts, taxonomy).response;
 }
