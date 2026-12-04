@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header, type ActiveRoute } from './components/Header';
 import { PostIndex } from './components/PostIndex';
 import { ArticleView } from './components/ArticleView';
@@ -44,6 +44,7 @@ function currentFragment(): string {
 export default function App() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const catalogRequest = useRef(0);
   const [fragment, setFragment] = useState(currentFragment);
   const editing = fragment.startsWith('edit/');
   const route: ActiveRoute = editing ? 'compose' : screens.find((screen) => screen === fragment) ?? 'article';
@@ -75,15 +76,18 @@ export default function App() {
   } | null>(null);
 
   const fetchPosts = useCallback(async () => {
+    const request = ++catalogRequest.current;
+    setCatalogStatus(status => status === 'error' ? 'loading' : status);
     try {
-      const res = await fetch('/api/posts');
+      const res = await fetch('/api/posts', { signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error();
       const data = (await res.json()) as { posts?: BlogPost[] };
       if (!Array.isArray(data.posts)) throw new Error();
+      if (request !== catalogRequest.current) return;
       setPosts(data.posts);
       setCatalogStatus('ready');
     } catch {
-      setCatalogStatus('error');
+      if (request === catalogRequest.current) setCatalogStatus('error');
     }
   }, []);
 
@@ -405,6 +409,8 @@ export default function App() {
         {route === 'assistant' && (
           <Theta0Hub
             posts={posts}
+            catalogStatus={catalogStatus}
+            onRetryCatalog={fetchPosts}
             taxonomy={activeTaxonomy}
             onTaxonomyChange={setActiveTaxonomy}
             telemetry={corpusTelemetry}

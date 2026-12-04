@@ -12,6 +12,7 @@ import type { BlogPost } from '../types/blog';
 import { runTheta0Turn, type Theta0Action } from '../theta0/engine';
 import { chooseAlternative, withSiteStatus, type DialogueTurn } from '../theta0/conversation';
 import { readPublicSiteStatus } from '../theta0/siteStatus';
+import { calculate } from '../theta0/dialogueMath';
 import {
   calibrateEmpiricalTelemetry,
   jacobiEigen,
@@ -53,6 +54,8 @@ import { Theta0AnalysisView } from './Theta0AnalysisView';
 
 interface Theta0HubProps {
   posts: BlogPost[];
+  catalogStatus: 'loading' | 'ready' | 'error';
+  onRetryCatalog: () => void;
   taxonomy: DomainTaxonomy;
   onTaxonomyChange: (next: DomainTaxonomy) => void;
   telemetry: FrumscupperCorpusTelemetry;
@@ -94,6 +97,8 @@ const STARTER_PROMPTS = [
 
 export const Theta0Hub: React.FC<Theta0HubProps> = ({
   posts,
+  catalogStatus,
+  onRetryCatalog,
   taxonomy,
   onTaxonomyChange,
   telemetry,
@@ -246,9 +251,12 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
     [pinnArtifact, benchmarkReport, monteCarloOptions, taxonomy, calibration, milpSummary]
   );
 
+  const waitingForCatalog = (text: string) => catalogStatus === 'loading'
+    && !/^(?:help|commands|\?)$/i.test(text.trim()) && !calculate(text);
+
   const submitPrompt = (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || waitingForCatalog(trimmed)) return;
     triggerHaptic('tap', true);
     setIsThinking(true);
     onOrientationChange({
@@ -558,6 +566,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                 </label>
                 <input
                   id="theta0-input"
+                  aria-describedby={catalogStatus === 'ready' ? undefined : 'theta-catalog-status'}
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -567,13 +576,23 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 whitespace-nowrap shrink-0"
+                disabled={waitingForCatalog(input)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 Run Query
                 <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
 
+            {catalogStatus !== 'ready' && (
+              <p id="theta-catalog-status" role="status" className="mt-2 text-sm text-zinc-600">
+                {catalogStatus === 'loading' ? 'Loading published dispatches. You can type your question now.' : (
+                  <>Published dispatches are unavailable. Local calculations are available.{' '}
+                    <button type="button" className="underline" onClick={onRetryCatalog}>Retry dispatches</button>
+                  </>
+                )}
+              </p>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-xs text-zinc-500">Try:</span>
               {STARTER_PROMPTS.map((prompt) => (
@@ -581,7 +600,8 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => submitPrompt(prompt)}
-                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] text-left"
+                  disabled={waitingForCatalog(prompt)}
+                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] text-left disabled:opacity-50"
                 >
                   {prompt}
                 </button>

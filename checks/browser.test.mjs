@@ -88,6 +88,31 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
         ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) });
     }
     const watchdog = () => get('/api/watchdog', { headers: { 'x-watchdog-secret': fixture.WATCHDOG_SECRET } });
+    const cold = await context.newPage();
+    let notifyRequest;
+    const waitingRequest = new Promise(resolve => { notifyRequest = resolve; });
+    await cold.route('**/api/posts', route => notifyRequest(route));
+    await cold.goto(origin + '/#assistant', { waitUntil: 'domcontentloaded' });
+    const request = await waitingRequest;
+    const coldInput = cold.getByLabel('Ask Theta-0 Engine');
+    const coldRun = cold.getByRole('button', { name: 'Run Query' });
+    await coldInput.fill('2 + 3');
+    await coldRun.click();
+    await cold.getByText('Computed on CPU: 5', { exact: true }).waitFor();
+    await coldInput.fill('What’s Frumscupper?');
+    assert.equal(await coldRun.isDisabled(), true, 'An arriving reader can type while the article catalog loads.');
+    await coldInput.press('Enter');
+    assert.equal(await cold.getByText('> What’s Frumscupper?', { exact: true }).count(), 0);
+    await request.fulfill({ status: 503, body: '{}' });
+    const retry = cold.getByRole('button', { name: 'Retry dispatches' });
+    await retry.waitFor();
+    assert.equal(await coldRun.isEnabled(), true, 'Local tools are available after a catalog failure.');
+    await cold.unroute('**/api/posts');
+    await retry.click();
+    await coldRun.click();
+    await cold.getByText(/Frumscupper is a workbench for managing AI across scale/).waitFor();
+    assert.ok(await cold.getByLabel('Supporting dispatches').getByRole('button').count() > 0);
+    await cold.close();
     async function fitsScreen() {
       const widths = await page.evaluate(() => ({
         available: document.documentElement.clientWidth, used: document.documentElement.scrollWidth,

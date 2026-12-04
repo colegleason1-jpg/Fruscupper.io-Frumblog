@@ -91,6 +91,7 @@ try {
     .filter(paragraph => /^\p{L}/u.test(paragraph.trim()) && paragraph.length > 25).length >= 2);
   const article = eligible.find(post => post.slug === 'theta-0-ssm-pinn-and-tail-risk') ?? eligible[0];
   if (article) {
+    await page.reload({ waitUntil: 'domcontentloaded' });
     await ask('Summarize ' + article.title, /\S/);
     const supporting = latest.getByLabel('Supporting dispatches').getByRole('button');
     const citedTitles = await supporting.allTextContents();
