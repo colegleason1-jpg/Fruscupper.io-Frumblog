@@ -4,6 +4,8 @@ The dogfood site is live at **https://frumscupper.io**. Open the [live deploymen
 
 The [December 3 sign-in handoff](mail/2026-12-03-kestrel-sign-in.md) records working owner access, the live dispatch and ledger checks, and the candidate tested against that release.
 
+The [Theta-0 conversation proposal](mail/2026-12-03-kestrel-theta-conversation.md) records the sprite experiment, the conversational arithmetic replay and the criteria for adding specialist routes.
+
 This branch is the engineering mailbox for `colegleason1-jpg/Fruscupper.io-Frumblog`. It has its own Git history and contains only records. Point application builds, preview environments, Pages and deploy hooks at an explicitly selected product branch. A reader can fetch this branch alongside any product checkout.
 
 ```sh

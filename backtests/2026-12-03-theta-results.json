@@ -1,0 +1,400 @@
+{
+  "recordCreatedAt": "2026-12-04T03:40:13+00:00",
+  "platform": "Linux x86_64",
+  "dialogue": {
+    "numericalAndRouterSource": "c4fc93b124a93a2d13da236f123a7aad675b22bb",
+    "node": "v24.22.3",
+    "corpus": "Five repository seed dispatches; no live inputs",
+    "method": "Purpose-written diagnostic with nine dialogues. Reference labels are not supplied to either route. No train/test separation or population inference.",
+    "turns": 14,
+    "passed": {
+      "current": 5,
+      "trial": 14
+    },
+    "diagnostics": [
+      {
+        "dialogue": 1,
+        "input": "15% of 1",
+        "expected": 0.15,
+        "current": 0.15,
+        "trial": 0.15
+      },
+      {
+        "dialogue": 1,
+        "input": "And of 200?",
+        "expected": 30,
+        "current": "search",
+        "trial": 30
+      },
+      {
+        "dialogue": 1,
+        "input": "Why?",
+        "expected": "15 / 100 × 200 = 30",
+        "current": "search",
+        "trial": "15 / 100 × 200 = 30"
+      },
+      {
+        "dialogue": 2,
+        "input": "What’s 15% of 1",
+        "expected": 0.15,
+        "current": "search",
+        "trial": 0.15
+      },
+      {
+        "dialogue": 2,
+        "input": "No, use 10% instead",
+        "expected": 0.1,
+        "current": "search",
+        "trial": 0.1
+      },
+      {
+        "dialogue": 3,
+        "input": "What is 12.5 percent of 80?",
+        "expected": 10,
+        "current": "search",
+        "trial": 10
+      },
+      {
+        "dialogue": 4,
+        "input": "Can you calculate 0.04% of 1?",
+        "expected": 0.0004,
+        "current": "search",
+        "trial": 0.0004
+      },
+      {
+        "dialogue": 5,
+        "input": "0.04% of 1",
+        "expected": 0.0004,
+        "current": 0,
+        "trial": 0.0004
+      },
+      {
+        "dialogue": 6,
+        "input": "10% of 1",
+        "expected": 0.1,
+        "current": 0.1,
+        "trial": 0.1
+      },
+      {
+        "dialogue": 7,
+        "input": "And of 200?",
+        "expected": "clarify",
+        "current": "search",
+        "trial": "clarify"
+      },
+      {
+        "dialogue": 8,
+        "input": "Search dispatches about 15% of 1",
+        "expected": "search",
+        "current": "search",
+        "trial": "search"
+      },
+      {
+        "dialogue": 9,
+        "input": "15% of 1",
+        "expected": 0.15,
+        "current": 0.15,
+        "trial": 0.15
+      },
+      {
+        "dialogue": 9,
+        "input": "Filter Architecture",
+        "expected": "filter",
+        "current": "filter",
+        "trial": "filter"
+      },
+      {
+        "dialogue": 9,
+        "input": "And of 200?",
+        "expected": "clarify",
+        "current": "search",
+        "trial": "clarify"
+      }
+    ],
+    "repeatedIdenticalQuery": {
+      "question": "What’s 15% of 1",
+      "callsPerBatch": 128,
+      "warmBatches": 7,
+      "distinctReplies": [
+        "Found 5 matching dispatches. Top match (25%): \"The price of a risk point\"."
+      ],
+      "medianWallMs": 942.2385180000001
+    },
+    "numericalInference": {
+      "inputsPerBatch": 128,
+      "warmBatches": 101,
+      "oneFittedNetwork": true,
+      "parameters": 85,
+      "medianWallMs": 0.04244399999970483
+    },
+    "externalModelCalls": 0,
+    "productionWrites": 0
+  },
+  "pose": {
+    "source": "c4fc93b124a93a2d13da236f123a7aad675b22bb",
+    "inputs": "Frozen default corpus telemetry; allocation scale 0.72; roll zero; seed 42016; UI-default QMC with 5,000 draws per policy; PINN seed 20261201 at 450 epochs, ODE weight 0.65, NPV weight 0.50",
+    "rows": [
+      {
+        "yaw": 0,
+        "pitch": 20,
+        "knowledgeDensity": 0.6974,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.58,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "ad13b1c793619aa1f3300bc4dc54eae8a7fad72f8bbda3af38f31c42dfa06230",
+        "numericPrediction": 0.5102466512578874,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      },
+      {
+        "yaw": 60,
+        "pitch": 20,
+        "knowledgeDensity": 0.6979,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.58,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "9fc60f60f2f64c3d6c5ca61c8165a2712bd7b16a2172d21533975bf3f0a1810e",
+        "numericPrediction": 0.5103808337278576,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      },
+      {
+        "yaw": 120,
+        "pitch": 20,
+        "knowledgeDensity": 0.6985,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.57,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "ce900db158f442521ed08000ae37b35520e3f0f3df28abf86b4c1f6214577bf3",
+        "numericPrediction": 0.5105418411750368,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      },
+      {
+        "yaw": 180,
+        "pitch": 20,
+        "knowledgeDensity": 0.6987,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.57,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "f4fa4932a8335f4a72aedce8ca4993c6a0daa8b8d2ca6c7df36e8ba5c72cb42f",
+        "numericPrediction": 0.5105955075489638,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      },
+      {
+        "yaw": 240,
+        "pitch": 20,
+        "knowledgeDensity": 0.6985,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.57,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "ce900db158f442521ed08000ae37b35520e3f0f3df28abf86b4c1f6214577bf3",
+        "numericPrediction": 0.5105418411750368,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      },
+      {
+        "yaw": 300,
+        "pitch": 20,
+        "knowledgeDensity": 0.6979,
+        "modeledQueue": 0.1245,
+        "modeledLatencyMs": 13.58,
+        "pinnTotalLoss": 0.000344,
+        "weightFingerprint": "9fc60f60f2f64c3d6c5ca61c8165a2712bd7b16a2172d21533975bf3f0a1810e",
+        "numericPrediction": 0.5103808337278576,
+        "policies": [
+          {
+            "name": "Baseline Minimal Maintenance",
+            "p50": 54.99,
+            "p90": 58.06
+          },
+          {
+            "name": "P50 Median-Targeted Cascade Buffer",
+            "p50": 30.33,
+            "p90": 39.73
+          },
+          {
+            "name": "P90 Tail-Hardened Cascade Reserve",
+            "p50": 15.43,
+            "p90": 26.93
+          },
+          {
+            "name": "Dual-Source Correlation Decoupling",
+            "p50": 15.37,
+            "p90": 24.97
+          },
+          {
+            "name": "Exact MILP Optimal Bundle Policy",
+            "p50": 17.24,
+            "p90": 28.02
+          }
+        ]
+      }
+    ],
+    "control": {
+      "yaw": 0,
+      "pitch": 45,
+      "knowledgeDensity": 0.6974,
+      "modeledQueue": 0.1412,
+      "modeledLatencyMs": 14.07,
+      "pinnTotalLoss": 0.000344,
+      "weightFingerprint": "ad13b1c793619aa1f3300bc4dc54eae8a7fad72f8bbda3af38f31c42dfa06230",
+      "numericPrediction": 0.5082265330775454,
+      "policies": [
+        {
+          "name": "Baseline Minimal Maintenance",
+          "p50": 55.02,
+          "p90": 58.16
+        },
+        {
+          "name": "P50 Median-Targeted Cascade Buffer",
+          "p50": 30.39,
+          "p90": 40.05
+        },
+        {
+          "name": "P90 Tail-Hardened Cascade Reserve",
+          "p50": 15.51,
+          "p90": 27.33
+        },
+        {
+          "name": "Dual-Source Correlation Decoupling",
+          "p50": 15.42,
+          "p90": 25.31
+        },
+        {
+          "name": "Exact MILP Optimal Bundle Policy",
+          "p50": 17.29,
+          "p90": 28.4
+        }
+      ]
+    },
+    "allYawsAgreeOnP50AndP90": true,
+    "pitchChangedSomeQuantiles": true
+  }
+}
