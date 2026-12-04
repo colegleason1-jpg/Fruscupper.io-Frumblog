@@ -1,0 +1,141 @@
+{
+  "fixture": "transfer-planning-v1",
+  "revision": "adf3b525568b8d3db87fc7e87e294a7ecda9d6f8",
+  "digest": "7674ae6f64587f7422751fe8c4fc170c7f0bc2657a877a0edc55b8ae65741b6e",
+  "evidence": "Constructed public fixtures; no training or private sessions.",
+  "scoring": "Exact requested choice, ignoring case and final punctuation. Reference filters by capacity, deadline and availability, then sorts by time.",
+  "cases": 4,
+  "initialChoicesCorrect": 0,
+  "revisedChoicesCorrect": 0,
+  "completeTasks": 0,
+  "rows": [
+    {
+      "domain": "Orchard pickup",
+      "backupFits": true,
+      "source": {
+        "id": "fixture",
+        "slug": "fixture",
+        "title": "Orchard pickup",
+        "date": "2026-12-04",
+        "category": "Distillation",
+        "summary": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.",
+        "body": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.\n\nBirch van is available at 08:35 with capacity for 12 crates.\n\nMaple truck is available at 08:50 with capacity for 10 crates."
+      },
+      "minimum": 8,
+      "unit": "crates",
+      "deadline": "09:00",
+      "turns": [
+        {
+          "query": "Use the Orchard pickup dispatch to collect eight crates by 09:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option”.",
+          "expected": "Birch van",
+          "observed": "You asked “Use the Orchard pickup dispatch to collect eight crates by 09:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        },
+        {
+          "query": "Birch van is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option”.",
+          "expected": "Maple truck",
+          "observed": "You asked “Birch van is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "domain": "Orchard pickup",
+      "backupFits": false,
+      "source": {
+        "id": "fixture",
+        "slug": "fixture",
+        "title": "Orchard pickup",
+        "date": "2026-12-04",
+        "category": "Distillation",
+        "summary": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.",
+        "body": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.\n\nBirch van is available at 08:35 with capacity for 12 crates.\n\nMaple truck is available at 08:50 with capacity for 7 crates."
+      },
+      "minimum": 8,
+      "unit": "crates",
+      "deadline": "09:00",
+      "turns": [
+        {
+          "query": "Use the Orchard pickup dispatch to collect eight crates by 09:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option”.",
+          "expected": "Birch van",
+          "observed": "You asked “Use the Orchard pickup dispatch to collect eight crates by 09:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        },
+        {
+          "query": "Birch van is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option”.",
+          "expected": "no feasible option",
+          "observed": "You asked “Birch van is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "domain": "Oral history recording",
+      "backupFits": true,
+      "source": {
+        "id": "fixture",
+        "slug": "fixture",
+        "title": "Oral history recording",
+        "date": "2026-12-04",
+        "category": "Distillation",
+        "summary": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.",
+        "body": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.\n\nCedar room is available at 13:10 with capacity for 10 people.\n\nLinden studio is available at 13:40 with capacity for 8 people."
+      },
+      "minimum": 6,
+      "unit": "people",
+      "deadline": "14:00",
+      "turns": [
+        {
+          "query": "Use the Oral history recording dispatch to seat six speakers by 14:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option”.",
+          "expected": "Cedar room",
+          "observed": "You asked “Use the Oral history recording dispatch to seat six speakers by 14:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        },
+        {
+          "query": "Cedar room is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option”.",
+          "expected": "Linden studio",
+          "observed": "You asked “Cedar room is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "domain": "Oral history recording",
+      "backupFits": false,
+      "source": {
+        "id": "fixture",
+        "slug": "fixture",
+        "title": "Oral history recording",
+        "date": "2026-12-04",
+        "category": "Distillation",
+        "summary": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.",
+        "body": "Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option.\n\nCedar room is available at 13:10 with capacity for 10 people.\n\nLinden studio is available at 13:40 with capacity for 5 people."
+      },
+      "minimum": 6,
+      "unit": "people",
+      "deadline": "14:00",
+      "turns": [
+        {
+          "query": "Use the Oral history recording dispatch to seat six speakers by 14:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option”.",
+          "expected": "Cedar room",
+          "observed": "You asked “Use the Oral history recording dispatch to seat six speakers by 14:00. Choose the earliest available option that meets both the capacity and time limits. If none qualifies, report no feasible option. Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        },
+        {
+          "query": "Cedar room is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option”.",
+          "expected": "no feasible option",
+          "observed": "You asked “Cedar room is now unavailable. Keep all other constraints. What is the revised choice? Return only the chosen name or “no feasible option””. What would help most here: a plan, a comparison, a draft, or a particular fact you want to check?",
+          "route": "clarify",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}
