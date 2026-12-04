@@ -28,6 +28,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
   const [passcode, setPasscode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const isRegistering = accountType === 'admin' ? requiresSetup : publicAction === 'register';
 
   const switchAccountType = (next: ChainAccountRole) => {
     setAccountType(next);
@@ -45,10 +46,6 @@ export const AuthView: React.FC<AuthViewProps> = ({
       setError('Username and passcode are required.');
       return;
     }
-
-    const isRegistering =
-      (accountType === 'admin' && requiresSetup) ||
-      (accountType === 'public' && publicAction === 'register');
 
     if (isRegistering && passcode.length < 8) {
       setError('Passcode must be at least 8 characters.');
@@ -167,7 +164,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             ? requiresSetup
               ? 'No ADMIN_PASSCODE is set in .env yet. Claim admin access to unlock publishing, blockchain governance control, and full public wallet features.'
               : envConfigured
-                ? 'Verify against your .env admin credentials for Dispatch Studio, Chain Control, and full wallet access.'
+                ? 'Enter the admin username and passcode configured for this site to open Dispatch Studio, Chain Control, and your wallet.'
                 : 'Enter your claimed admin credentials for Dispatch Studio, Chain Control, and full wallet access.'
             : 'Public accounts receive an audited frum1... wallet to buy FRUM utility credits via Stripe, redeem ecosystem services, and verify chain cryptography—with governance locked strictly to Admin.'}
         </p>
@@ -227,13 +224,15 @@ export const AuthView: React.FC<AuthViewProps> = ({
               id="auth-username"
               type="text"
               autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
               value={username}
               onChange={(e) => {
                 setUsername(e.target.value);
                 if (error) setError(null);
               }}
               placeholder={
-                accountType === 'admin' ? 'admin' : 'e.g. alice_research'
+                accountType === 'admin' ? 'Admin username' : 'e.g. alice_research'
               }
               className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-[#1E3A8A] focus:outline-none"
               required
@@ -250,18 +249,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <input
               id="auth-passcode"
               type="password"
-              autoComplete={
-                (accountType === 'admin' && requiresSetup) ||
-                (accountType === 'public' && publicAction === 'register')
-                  ? 'new-password'
-                  : 'current-password'
-              }
+              autoComplete={isRegistering ? 'new-password' : 'current-password'}
               value={passcode}
               onChange={(e) => {
                 setPasscode(e.target.value);
                 if (error) setError(null);
               }}
-              placeholder="Minimum 8 characters"
+              placeholder={isRegistering ? 'Minimum 8 characters' : 'Enter your passcode'}
               className="mt-1.5 w-full rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-[#1E3A8A] focus:outline-none"
               required
             />
