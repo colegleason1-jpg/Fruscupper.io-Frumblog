@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: frumblog-dogfood
+    runtime: node
+    plan: free
+    region: ohio
+    branch: release/dogfood
+    autoDeployTrigger: commit
+    buildCommand: NODE_ENV=development npx --yes bun@1.4.5 install --frozen-lockfile && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    domains:
+      - frumscupper.io
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+      - key: APP_URL
+        value: https://frumscupper.io
+      - key: NODE_ENV
+        value: production
+      - key: FRUM_DOGFOOD_SANDBOX
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSCODE
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: WATCHDOG_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: frumblog-dogfood-db
+          property: connectionString
+databases:
+  - name: frumblog-dogfood-db
+    plan: free
+    postgresMajorVersion: "17"
+    region: ohio
+    ipAllowList: []

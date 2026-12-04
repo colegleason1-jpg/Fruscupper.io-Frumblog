@@ -1,3 +1,5 @@
+import type { TailReport } from './tailReport';
+
 export type ChainAccountRole = 'admin' | 'public';
 
 export type ChainTxType =
@@ -68,6 +70,9 @@ export interface ChainTransaction {
   appScopeDomain: string;
   memo: string;
   stripeSessionId?: string;
+  spendRequestId?: string;
+  catalogItemId?: string;
+  tailReport?: TailReport;
   nonce: number;
   timestamp: string;
   txHash: string;
@@ -405,7 +410,10 @@ export async function verifyEd25519SignatureHex(
       sigBytes as Uint8Array<ArrayBuffer>,
       data
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.name === 'NotSupportedError') {
+      throw new Error('This browser cannot verify Ed25519 signatures. Open the explorer in a browser that supports Ed25519 to complete the audit.');
+    }
     return false;
   }
 }

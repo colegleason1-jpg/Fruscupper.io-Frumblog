@@ -73,7 +73,7 @@ model-index:
 1. **Frumscupper AI-Scale Discrete SSM ($\\rho(A) = ${pinn.ssm.spectralRadius} < 1$)**: Couples knowledge/distillation entropy $K(t)$, cluster queue load $Q(t)$, edge latency attenuation $L(t)$, and 5-year unit-invariant operational NPV $V(t)$ across 12 discrete evolution steps.
 2. **5-Input Hard-Boundary Distilled PINN**: Enforces $\\Delta R(0) = 0$ identically via $\\hat{y}(x) = x \\cdot \\operatorname{softplus}(\\operatorname{MLP}(x, K, Q, \\beta, d))$ and trains with explicit multi-term loss functions:
    $$\\mathcal{L} = \\mathcal{L}_{\\text{data}} + \\lambda_{\\text{ode}}\\mathcal{L}_{\\text{ODE}} + \\lambda_{\\text{concav}}(\\mathcal{L}_{\\text{concavity}} + \\mathcal{L}_{\\text{mono}}) + \\lambda_{\\text{npv}}\\mathcal{L}_{\\text{NPV}}$$
-3. **Full Linear, Parameter-Power, Concave Outer-Tangent & Exact MILP Parity**: Exact discrete mixed-integer optimization with prerequisite cascade capping, bundle synergy discounts, and marginal negative-NPV node rejection.
+3. **Four-node allocation model**: Exact discrete mixed-integer optimization with prerequisite cascade capping, bundle synergy discounts, and marginal negative-NPV node rejection.
 4. **Empirical Calibration & Higham PSD Spectral Repair**: Jacobi eigensolver + negative eigenvalue clipping with unit diagonal renormalization so marginal variances remain undisturbed.
 5. **Halton QMC + Antithetic + Student-$t$ ($\\nu=4$) Tail Copula**: Low-discrepancy Sobol/Halton sequences paired with Acklam inverse-normal CDF and antithetic pairing achieving **${p90Opt?.seReductionFactor ?? '-'}× P90 standard-error reduction** over naive PRNG at equal draw counts.
 6. **Hot-Swappable Taxonomy**: Live JSON/UI label, tag, and metric unit swapping between AI-Scale Operations and Industrial Supply-Chain Resilience.
@@ -85,6 +85,7 @@ model-index:
 This public Hugging Face model card and artifact specification intentionally **omits all proprietary operational data**:
 - No private partner rosters, facility coordinates, internal \`PriceBook\` pricing, or private Hugging Face checkpoint weights are included.
 - No authenticated routing secrets or Telegram OAuth session state behind \`www.frumscupper.com\` are exposed.
+- Dollar figures use the four-node example price book. The router has its own evaluation and the ledger accounts in FRUM.
 - All training collocation envelopes, covariance repairs, MILP formulations, and Monte Carlo stress trajectories operate on normalized synthetic parameters ($[0, 1]$ allocation scale, percentage-point exposure).
 
 ---
@@ -108,7 +109,7 @@ ${
     : ''
 }${
     milpSummary
-      ? `| Exact MILP NPV / Bundle Discount | ${milpSummary.objectiveNPV} / ${milpSummary.bundleDiscountEarned} (Declined: ${milpSummary.declinedZeroValueNodes.join(', ') || 'None'}) |\n`
+      ? `| Scenario NPV / bundle discount (example USD) | ${milpSummary.objectiveNPV} / ${milpSummary.bundleDiscountEarned} (Declined: ${milpSummary.declinedZeroValueNodes.join(', ') || 'None'}) |\n`
       : ''
   }
 

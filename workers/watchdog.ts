@@ -1,11 +1,6 @@
 /**
- * Zero-cost Cloudflare Cron Watchdog for frumscupper.io
- * Runs every 10 minutes (Cloudflare Free Workers tier: 100k reqs/day) to:
- *  1. Prevent Render's 15-minute idle spin-down cold starts.
- *  2. Verify origin health, memory RSS, and SHA-256 corpus Merkle root continuity.
- *  3. Trigger an optional Telegram/Webhook alert ONLY when the origin fails or degrades.
- *
- * Deploy: npx wrangler deploy --config workers/wrangler.toml
+ * Optional on-demand watchdog for corpus integrity and origin health.
+ * The free dogfood deployment does not install a Worker or schedule heartbeats.
  */
 
 export interface WatchdogEnv {

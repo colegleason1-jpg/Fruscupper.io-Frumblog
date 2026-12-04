@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
+import { ensureRecordDirectory, hasRecord, readRecord, writeJsonAtomically } from './atomicJson.ts';
+import { runTailReport } from '../src/theta0/tailReport.ts';
 import path from 'node:path';
 import {
   canonicalStringify,
@@ -171,9 +172,7 @@ export class FrumChainEngine {
   }
 
   private ensureDir(): void {
-    if (!fs.existsSync(this.dataDir)) {
-      fs.mkdirSync(this.dataDir, { recursive: true });
-    }
+    ensureRecordDirectory(this.dataDir);
   }
 
   private enqueue<T>(fn: () => Promise<T>): Promise<T> {
@@ -209,11 +208,9 @@ export class FrumChainEngine {
       return;
     }
 
-    if (fs.existsSync(this.validatorFile)) {
+    if (hasRecord(this.validatorFile)) {
       try {
-        const raw = JSON.parse(
-          fs.readFileSync(this.validatorFile, 'utf8')
-        ) as PersistedValidatorKeys;
+        const raw = readRecord<PersistedValidatorKeys>(this.validatorFile);
         const privateKey = crypto.createPrivateKey(raw.privateKeyPem);
         this.validator = {
           fingerprint: raw.fingerprint,
@@ -222,10 +219,11 @@ export class FrumChainEngine {
         };
         return;
       } catch {
-        // Regenerate if file was corrupt
+        throw new Error('Cannot read the existing validator. Restore its backup before starting.');
       }
     }
 
+    if (hasRecord(this.chainFile)) throw new Error('Existing ledger requires its original validator.');
     const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
     const jwk = publicKey.export({ format: 'jwk' }) as Ed25519PublicJwk;
     const privateKeyPem = privateKey.export({
@@ -243,7 +241,7 @@ export class FrumChainEngine {
       publicKeyJwk: jwk,
       privateKeyPem,
     };
-    fs.writeFileSync(this.validatorFile, JSON.stringify(record, null, 2), 'utf8');
+    writeJsonAtomically(this.validatorFile, record);
     this.validator = { fingerprint, publicKeyJwk: jwk, privateKey };
   }
 
@@ -314,21 +312,25 @@ export class FrumChainEngine {
     })();
   }
 
-  private saveState(): void {
+  private saveState(next = this.state): void {
     this.ensureDir();
-    fs.writeFileSync(this.chainFile, JSON.stringify(this.state, null, 2), 'utf8');
+    writeJsonAtomically(this.chainFile, next);
+    this.state = next;
   }
 
   public async init(): Promise<void> {
     if (this.initialized) return;
+    if (!hasRecord(this.chainFile) && hasRecord(this.usersFile)) {
+      throw new Error('Existing accounts require their original ledger. Restore the backup.');
+    }
+    this.loadPublicUsers();
     this.loadOrInitValidator();
 
-    if (fs.existsSync(this.chainFile)) {
+    if (hasRecord(this.chainFile)) {
       try {
-        const parsed = JSON.parse(
-          fs.readFileSync(this.chainFile, 'utf8')
-        ) as PersistedChainState;
-        if (Array.isArray(parsed.blocks) && parsed.blocks.length > 0) {
+        const parsed = readRecord<PersistedChainState>(this.chainFile);
+        if (Array.isArray(parsed.blocks) && parsed.blocks.length > 0 && parsed.wallets &&
+            parsed.blocks.at(-1)?.validatorFingerprint === this.validator.fingerprint) {
           this.state = {
             ...parsed,
             pendingSandboxSessions: parsed.pendingSandboxSessions ?? {},
@@ -338,9 +340,10 @@ export class FrumChainEngine {
           this.initialized = true;
           return;
         }
-      } catch {
-        // Re-bootstrap genesis below if corrupt
+      } catch (error) {
+        throw new Error('Cannot read the existing ledger. Restore its backup.', { cause: error });
       }
+      throw new Error('Existing ledger has invalid state or a different validator. Restore the matching backup.');
     }
 
     const now = new Date().toISOString();
@@ -445,25 +448,21 @@ export class FrumChainEngine {
         frozen: false,
         createdAt: new Date().toISOString(),
       };
-      this.state.wallets[walletAddress] = record;
-      this.saveState();
+      this.saveState({ ...this.state, wallets: { ...this.state.wallets, [walletAddress]: record } });
       return { ...record };
     });
   }
 
   private loadPublicUsers(): PublicUserRecord[] {
-    try {
-      if (!fs.existsSync(this.usersFile)) return [];
-      const raw = JSON.parse(fs.readFileSync(this.usersFile, 'utf8'));
-      return Array.isArray(raw) ? (raw as PublicUserRecord[]) : [];
-    } catch {
-      return [];
-    }
+    if (!hasRecord(this.usersFile)) return [];
+    const users = readRecord<PublicUserRecord[]>(this.usersFile);
+    if (!Array.isArray(users)) throw new Error('Existing account file is unreadable. Restore the backup.');
+    return users as PublicUserRecord[];
   }
 
   private savePublicUsers(users: PublicUserRecord[]): void {
     this.ensureDir();
-    fs.writeFileSync(this.usersFile, JSON.stringify(users, null, 2), 'utf8');
+    writeJsonAtomically(this.usersFile, users);
   }
 
   public async registerPublicUser(
@@ -535,6 +534,7 @@ export class FrumChainEngine {
     nextAppScopes: ChainAppScope[];
     totalSupplyAfter: number;
     totalBurnedAfter: number;
+    bookkeeping?: Partial<Pick<PersistedChainState, 'usedStripeSessionIds' | 'pendingSandboxSessions' | 'governanceNonce' | 'committedProposalIds'>>;
   }): Promise<ChainBlock> {
     const head = this.state.blocks[this.state.blocks.length - 1];
     const seal = await this.computeLivePinnSsmSeal(params.nextPolicy);
@@ -587,11 +587,11 @@ export class FrumChainEngine {
       blockHash,
     };
 
-    this.state.blocks.push(block);
-    this.state.wallets = params.nextWallets;
-    this.state.policy = params.nextPolicy;
-    this.state.appScopes = params.nextAppScopes;
-    this.saveState();
+    const nextState = {
+      ...this.state, ...params.bookkeeping, blocks: [...this.state.blocks, block], wallets: params.nextWallets,
+      policy: params.nextPolicy, appScopes: params.nextAppScopes,
+    };
+    this.saveState(nextState);
     return block;
   }
 
@@ -715,8 +715,7 @@ export class FrumChainEngine {
         createdAt,
         hmac,
       };
-      this.state.pendingSandboxSessions[sessionId] = record;
-      this.saveState();
+      this.saveState({ ...this.state, pendingSandboxSessions: { ...this.state.pendingSandboxSessions, [sessionId]: record } });
       return record;
     });
   }
@@ -797,10 +796,10 @@ export class FrumChainEngine {
         timestamp: new Date().toISOString(),
       };
 
-      this.state.usedStripeSessionIds.push(params.sessionId);
-      delete this.state.pendingSandboxSessions[params.sessionId];
-
+      const pendingSandboxSessions = { ...this.state.pendingSandboxSessions };
+      delete pendingSandboxSessions[params.sessionId];
       const block = await this.appendSealedBlock({
+        bookkeeping: { usedStripeSessionIds: [...this.state.usedStripeSessionIds, params.sessionId], pendingSandboxSessions },
         txs: [txBase],
         nextWallets,
         nextPolicy: this.state.policy,
@@ -817,12 +816,22 @@ export class FrumChainEngine {
     walletAddress: string;
     itemId: string;
     note?: string;
+    requestId?: string;
   }): Promise<{ block: ChainBlock; itemTitle: string; spentFrum: number; feeBurnedFrum: number }> {
     await this.init();
     return this.enqueue(async () => {
       const item = ECOSYSTEM_SPEND_CATALOG.find((c) => c.id === params.itemId);
       if (!item) {
         throw new Error('Unknown ecosystem catalog item.');
+      }
+      if (params.requestId !== undefined) {
+        if (!/^[a-z0-9-]{1,80}$/i.test(params.requestId)) throw new Error('Invalid redemption request ID.');
+        for (const block of this.state.blocks) {
+          const prior = block.transactions.find((tx) => tx.fromWallet === params.walletAddress && tx.spendRequestId === params.requestId);
+          if (!prior) continue;
+          if (prior.catalogItemId !== item.id) throw new Error('Redemption request belongs to a different item.');
+          return { block, itemTitle: item.title, spentFrum: prior.amountFrum + prior.feeBurnedFrum, feeBurnedFrum: prior.feeBurnedFrum };
+        }
       }
       const scope = this.state.appScopes.find((s) => s.domain === item.appDomain);
       if (!scope || !scope.active) {
@@ -870,6 +879,9 @@ export class FrumChainEngine {
         feeBurnedFrum,
         appScopeDomain: item.appDomain,
         memo: cleanNote ? `${item.title} (${cleanNote})` : item.title,
+        catalogItemId: item.id,
+        spendRequestId: params.requestId,
+        tailReport: item.id === 'theta0-qmc-priority' ? runTailReport() : undefined,
         nonce: sender.nonce,
         timestamp: new Date().toISOString(),
       };
@@ -1162,10 +1174,11 @@ export class FrumChainEngine {
         timestamp: new Date().toISOString(),
       };
 
-      this.state.governanceNonce += 1;
-      this.state.committedProposalIds.push(proposal.proposalId);
-
       const block = await this.appendSealedBlock({
+        bookkeeping: {
+          governanceNonce: this.state.governanceNonce + 1,
+          committedProposalIds: [...this.state.committedProposalIds, proposal.proposalId],
+        },
         txs: [txBase],
         nextWallets,
         nextPolicy,

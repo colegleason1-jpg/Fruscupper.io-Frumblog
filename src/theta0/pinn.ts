@@ -212,6 +212,13 @@ function initWeights(seed: number): PINNWeights {
   return { w1, b1, w2, b2: 0.25 };
 }
 
+const curveKnowledge = (ssm: SSMStateSnapshot) => Math.min(0.9, Math.max(0.35, ssm.knowledgeDensityK));
+const curveQueue = (ssm: SSMStateSnapshot) => Math.min(0.85, Math.max(0.15, ssm.queueLoadQ));
+
+export function predictScenarioCurve(weights: PINNWeights, ssm: SSMStateSnapshot, scale: number): number {
+  return predictPINN(weights, scale, curveKnowledge(ssm), curveQueue(ssm), 0.85, 0.35).y;
+}
+
 /**
  * Hard-boundary 5-input PINN trial ansatz:
  *   y_hat(x, K, Q, beta, depth) = x * softplus(MLP([x, K, Q, beta, depth]))
@@ -683,8 +690,8 @@ export function trainTheta0PINN(
     }
   }
 
-  const evalK = Math.min(0.9, Math.max(0.35, ssm.knowledgeDensityK));
-  const evalQ = Math.min(0.85, Math.max(0.15, ssm.queueLoadQ));
+  const evalK = curveKnowledge(ssm);
+  const evalQ = curveQueue(ssm);
 
   let monoPass = 0;
   let concavPass = 0;
@@ -702,7 +709,7 @@ export function trainTheta0PINN(
     const physicsTargetPts =
       physicalFrumscupperResponse(s, evalK, evalQ, 0.85, 0.35) * 100;
     const pinnPredictedPts =
-      predictPINN(weights, s, evalK, evalQ, 0.85, 0.35).y * 100;
+      predictScenarioCurve(weights, ssm, s) * 100;
     const odeSlopeTarget =
       s === 0 ? 0 : analyticalOdeDerivative(s, evalK, evalQ, 0.85, 0.35);
     const xm = Math.max(0, s - 0.015);

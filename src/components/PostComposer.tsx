@@ -19,25 +19,30 @@ import {
 import { MarkdownArticle } from './MarkdownArticle';
 
 interface PostComposerProps {
+  post?: BlogPost;
   authToken: string;
   onCancel: () => void;
+  onConflict: () => void;
   onPublishSuccess: (post: BlogPost) => void;
   onBlueskySynced: (posts: BlogPost[]) => void;
 }
 
 export const PostComposer: React.FC<PostComposerProps> = ({
+  post,
   authToken,
   onCancel,
+  onConflict,
   onPublishSuccess,
   onBlueskySynced,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [title, setTitle] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [category, setCategory] = useState<PostCategory>('Distillation');
-  const [summary, setSummary] = useState('');
-  const [body, setBody] = useState('');
-  const [externalUrl, setExternalUrl] = useState('');
+  const [original] = useState(post);
+  const [title, setTitle] = useState(original?.title ?? '');
+  const [date, setDate] = useState(original?.date ?? new Date().toISOString().slice(0, 10));
+  const [category, setCategory] = useState<PostCategory>(original?.category ?? 'Distillation');
+  const [summary, setSummary] = useState(original?.summary ?? '');
+  const [body, setBody] = useState(original?.body ?? '');
+  const [externalUrl, setExternalUrl] = useState(original?.externalRef?.url ?? '');
   const [error, setError] = useState<string | null>(null);
   const [statusNote, setStatusNote] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -242,11 +247,12 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
     setSubmitting(true);
     try {
-      const res = await fetch('/api/posts', {
-        method: 'POST',
+      const res = await fetch(original ? '/api/posts/' + encodeURIComponent(original.id) : '/api/posts', {
+        method: original ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${authToken}`,
+          ...(original ? { 'If-Match': '"' + original.revision + '"' } : {}),
         },
         body: JSON.stringify({
           title: title.trim(),
@@ -259,6 +265,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
       });
       const data = (await res.json()) as { post?: BlogPost; error?: string };
       if (!res.ok || !data.post) {
+        if (res.status === 412) onConflict();
         setError(data.error || 'Failed to publish dispatch.');
         triggerHaptic('alert', true);
         return;
@@ -334,7 +341,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
           className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-950 whitespace-nowrap"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to Dispatches
+          {original ? 'Cancel edit' : 'Back to Dispatches'}
         </button>
 
         <div className="flex items-center gap-3">
@@ -369,7 +376,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
 
       <div className="mt-8">
         <h1 className="font-serif text-3xl font-semibold tracking-tight text-zinc-950">
-          Admin Studio &amp; Dispatch Composer
+          {original ? 'Edit dispatch' : 'Admin Studio & Dispatch Composer'}
         </h1>
         <p className="mt-2 text-sm text-zinc-600">
           Draft in Markdown, upload a local <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">.md</code> file, load drafts from your Google Drive, or sync directly with Bluesky.
@@ -710,7 +717,7 @@ export const PostComposer: React.FC<PostComposerProps> = ({
               disabled={submitting}
               className="rounded-lg bg-[#1E3A8A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 disabled:opacity-60 whitespace-nowrap"
             >
-              {submitting ? 'Publishing...' : 'Publish Post'}
+              {original ? (submitting ? 'Saving…' : 'Save changes') : (submitting ? 'Publishing...' : 'Publish Post')}
             </button>
             <button
               type="button"

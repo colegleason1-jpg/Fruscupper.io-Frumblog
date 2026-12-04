@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -37,6 +37,7 @@ interface ChainOverviewResponse {
   packs: FrumCreditPack[];
   spendCatalog: EcosystemSpendItem[];
   stripeConfigured: boolean;
+  paymentMode: 'stripe' | 'preview-sandbox' | 'unavailable';
   recentBlocks: ChainBlock[];
 }
 
@@ -80,6 +81,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
   const [auditReport, setAuditReport] = useState<ChainAuditReport | null>(null);
   const [verifyingClient, setVerifyingClient] = useState(false);
 
+  const spendRequests = useRef(new Map<string, string>());
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -167,7 +169,9 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
   const handleBrowserVerify = async () => {
     setVerifyingClient(true);
     setError(null);
+    setAuditReport(null);
     try {
+      if (!globalThis.crypto?.subtle) throw new Error('Browser verification requires WebCrypto in a secure context.');
       const res = await fetch('/api/chain/blocks');
       if (!res.ok) throw new Error('Unable to fetch ledger blocks.');
       const data = (await res.json()) as { blocks: ChainBlock[] };
@@ -288,6 +292,8 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
     setError(null);
     setNotice(null);
     setBusyAction(`spend-${item.id}`);
+    const requestId = spendRequests.current.get(item.id) ?? crypto.randomUUID();
+    spendRequests.current.set(item.id, requestId);
     try {
       const res = await fetch('/api/chain/spend', {
         method: 'POST',
@@ -295,7 +301,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify({ itemId: item.id }),
+        body: JSON.stringify({ itemId: item.id, requestId }),
       });
       const data = (await res.json()) as {
         block?: ChainBlock;
@@ -309,6 +315,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
         triggerHaptic('alert', true);
         return;
       }
+      spendRequests.current.delete(item.id);
       setNotice(
         `Redeemed "${data.itemTitle}" (${data.spentFrum} FRUM; ${data.feeBurnedFrum} FRUM burned) · Block #${data.block?.index}.`
       );
@@ -380,7 +387,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
               {FRUM_TOKEN_SPEC.displayName}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600">
-              {FRUM_TOKEN_SPEC.description} Every block is cryptographically chained via SHA-256 Merkle roots, signed with Ed25519, and gated by live Theta-0 SSM (<span className="font-mono">ρ(A) &lt; {overview?.policy.maxSpectralRadius ?? 0.98}</span>) and PINN ODE convergence invariants.
+              {FRUM_TOKEN_SPEC.description} Every block is cryptographically chained via SHA-256 Merkle roots, signed with Ed25519, and gated by the reference Theta-0 SSM (<span className="font-mono">ρ(A) &lt; {overview?.policy.maxSpectralRadius ?? 0.98}</span>) and PINN ODE convergence invariants.
             </p>
           </div>
           {authRole === 'admin' && (
@@ -443,12 +450,10 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
           <div className="rounded-lg border border-zinc-200 bg-white p-3.5">
             <p className="text-[11px] text-zinc-500 uppercase">Stripe Rail</p>
             <p className="mt-1 font-mono text-sm font-semibold text-zinc-950">
-              {overview?.stripeConfigured ? 'Live Stripe API' : 'Preview Sandbox'}
+              {overview ? { stripe: 'Stripe Checkout', 'preview-sandbox': 'Preview Sandbox', unavailable: 'Purchases offline' }[overview.paymentMode] : '—'}
             </p>
             <p className="text-[11px] text-zinc-500">
-              {overview?.stripeConfigured
-                ? 'Checkout + webhook active'
-                : 'Set STRIPE_SECRET_KEY for live'}
+              {overview?.paymentMode === 'preview-sandbox' ? 'Test credits only' : ''}
             </p>
           </div>
         </div>
@@ -596,13 +601,13 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
                   </div>
                   <button
                     type="button"
-                    disabled={busyAction === `buy-${pack.id}`}
+                    disabled={overview?.paymentMode === 'unavailable' || busyAction === `buy-${pack.id}`}
                     onClick={() => void handleStartStripePurchase(pack)}
                     className="rounded-md bg-[#1E3A8A] px-3.5 py-2 font-mono text-xs font-medium text-white hover:bg-[#1E3A8A]/90 disabled:opacity-60 whitespace-nowrap"
                   >
                     {busyAction === `buy-${pack.id}`
                       ? 'Opening...'
-                      : `Pay $${(pack.usdCents / 100).toFixed(2)} via Stripe`}
+                      : overview?.paymentMode === 'preview-sandbox' ? `Test $${(pack.usdCents / 100).toFixed(2)} checkout` : `Pay $${(pack.usdCents / 100).toFixed(2)} via Stripe`}
                   </button>
                 </div>
               ))}
@@ -650,7 +655,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
 
         {/* Peer Transfer + Wallet Activity (when authenticated) */}
         {authToken && walletData?.wallet && (
-          <div className="mt-8 grid gap-8 border-t border-zinc-100 pt-6 lg:grid-cols-12">
+          <div className="mt-8 grid grid-cols-1 gap-8 border-t border-zinc-100 pt-6 lg:grid-cols-12">
             <form onSubmit={(e) => void handleTransfer(e)} className="space-y-3 lg:col-span-5">
               <h3 className="font-serif text-lg font-semibold text-zinc-950">
                 Ecosystem Wallet Transfer
@@ -706,7 +711,7 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
               </button>
             </form>
 
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <h3 className="font-serif text-lg font-semibold text-zinc-950">
                 Your Wallet Ledger History
               </h3>
@@ -754,6 +759,14 @@ export const ChainWalletView: React.FC<ChainWalletViewProps> = ({
                                 [{tx.appScopeDomain}]
                               </span>{' '}
                               {tx.memo}
+                              {tx.tailReport && (
+                                <details className="mt-2" data-testid="tail-report">
+                                  <summary className="cursor-pointer text-[#1E3A8A]">Open tail-risk report</summary>
+                                  <p className="my-2">Modeled residual risk in points. Median {tx.tailReport.p50RiskPts}, P90 {tx.tailReport.p90RiskPts}, P95 {tx.tailReport.p95RiskPts}.</p>
+                                  <p>{tx.tailReport.iterations.toLocaleString()} draws · seed {tx.tailReport.seed} · {tx.tailReport.version}</p>
+                                  <a className="underline" download={tx.txId + '.json'} href={'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ blockIndex: tx.blockIndex, transactionId: tx.txId, transactionHash: tx.txHash, report: tx.tailReport }, null, 2))}>Download report and receipt reference</a>
+                                </details>
+                              )}
                             </td>
                           </tr>
                         );
