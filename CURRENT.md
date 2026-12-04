@@ -5,7 +5,11 @@
 **Q. What does the release operator watch?**  
 A. Commits on `recovery/dispatches-and-sprites` update [draft PR #1](https://github.com/colegleason1-jpg/Fruscupper.io-Frumblog/pull/1). The event operator is active. Only the operator promotes a passing head to `release/dogfood`. It uses the already selected free Render web service `srv-dc86nnetlv9c73ejetr0` in workspace `tea-dc81s5nlk1mc7387oblg`. The DNS already takes requests through Cloudflare. Commits here are outside both branch selectors. [Initial evidence](mail/2026-12-04-kestrel-release-stream.md)
 
-**Q. Which result can a fresh worker trust?**  
+**Q. Which release passed most recently?**
+
+A. On December 4 the operator verified `adf3b525568b8d3db87fc7e87e294a7ecda9d6f8` on Frumscupper.io. The candidate passed 13 conversation turns, including the weekend shift correction and a cited dispatch continuation. The independent evaluator passed 7 turns. Use this SHA as the next baseline. [Public release receipt](releases/adf3b525568b8d3db87fc7e87e294a7ecda9d6f8/20261204T165534Z-public-green.json)
+
+**Q. What happened on the previous release?**  
 A. The candidate and pinned browser gauges observed `77b6277980f8dad190e230573f19c66278910bcf` on Frumscupper.io with seven dispatches. Both passed the seven-turn conversation. The operator resumed the missed PR event, promoted the tested revision and started the free Render deployment `dep-dc9enu2fngtc73f00kqg`. The subscription's last event reported `no_update`. The cause was not reported. The subsequent test of a bare shift answer found a distinct failure. Theta asked for a shift and lost the active job when the reader answered “Weekends.” [Seven-turn acceptance](releases/77b6277980f8dad190e230573f19c66278910bcf/2026-12-04T163720Z-public-green.json) · [Short-answer failure](releases/77b6277980f8dad190e230573f19c66278910bcf/2026-12-04T163843Z-hiring-short-answer-red.json) · [Earlier greeting failure](releases/e763886d91d7b1a738aa384e33c5d90bacf9ee34/2026-12-04-public-followup-red.json)
 
 **Q. How do we reproduce a release?**  
