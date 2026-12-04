@@ -209,3 +209,55 @@ test('follow-ups answer the user’s goal across unrelated subjects and can swit
   assert.match(ask('tell me more', ask('Help me plan a picnic', hiring)).response.reply, /picnic/i);
   assert.equal(ask('What is 4 + 6?', hiring).response.reply, 'Computed on CPU: 10');
 });
+
+test('a short shift answer completes the hiring draft and a correction replaces the old shift', () => {
+  const goal = ask('I need more applicants for my event marketing team');
+  const pay = ask('$24 per hour', ask('Tell me more', goal));
+  assert.match(pay.response.reply, /which shift/i);
+  const shift = ask('Weekends.', pay);
+  assert.match(shift.response.reply, /event marketing job post.*shift is weekends and pays \$24 per hour/i);
+  assert.match(ask('Tell me more', shift).response.reply, /shift is weekends and pays \$24 per hour/i);
+
+  const corrected = ask('Actually, Saturday mornings.', shift);
+  assert.match(corrected.response.reply, /shift is Saturday mornings and pays \$24 per hour/i);
+  const revisedPay = ask('$28 per hour', corrected);
+  assert.match(revisedPay.response.reply, /shift is Saturday mornings and pays \$28 per hour/i);
+  assert.match(ask('Friday and Saturday evenings', pay).response.reply, /shift is Friday and Saturday evenings and pays \$24 per hour/i);
+  assert.match(ask('Weekends at $22–$24/hr.', goal).response.reply, /shift is weekends and pays \$22–\$24\/hr/i);
+  assert.match(ask('What is the current state of Frumscupper.io?', shift).label, /Public site/);
+  assert.doesNotMatch(ask('Weekends', ask('start over', shift)).response.reply, /event marketing job post/i);
+});
+
+test('a reader can continue a summary using only the current articles, across unfamiliar subjects', () => {
+  for (const [title, introduction, procedure, contingency] of [
+    ['Gallery rotation', 'Gallery rotation starts after closing.', 'Two handlers carry the framed map.', 'If the freight lift closes, use the north ramp.'],
+    ['Choir rehearsal', 'Choir rehearsal begins with a count-in.', 'The alto section enters on the third beat.', 'If the accompanist is absent, use the rehearsal track.'],
+  ]) {
+    const post = { ...posts[0], id: title, slug: title.replace(' ', '-'), title, summary: introduction,
+      body: [introduction, '## Procedure', procedure, contingency].join('\n\n') };
+    const summary = runTheta0Turn('Summarize ' + title, [post]);
+    const first = runTheta0Turn('Continue', [post], taxonomy, summary);
+    assert.equal(first.response.reply, procedure);
+    assert.deepEqual(first.response.sources?.map(p => p.id), [post.id]);
+    const second = runTheta0Turn('Go on', [post], taxonomy, first);
+    assert.equal(second.response.reply, contingency);
+    assert.match(runTheta0Turn('Continue', [post], taxonomy, second).response.reply, /end of the cited/i);
+    for (const corpus of [[], [{ ...post, body: 'A revised procedure is pending.' }]]) {
+      const changed = runTheta0Turn('Continue', corpus, taxonomy, summary);
+      assert.equal(changed.response.intent, 'clarify');
+      assert.doesNotMatch(changed.response.reply, new RegExp(procedure));
+      assert.ok(!changed.response.sources?.length);
+    }
+    assert.equal(runTheta0Turn('2 + 3', [post], taxonomy, first).response.reply, 'Computed on CPU: 5');
+  }
+});
+
+test('the short spoken name and team-help prompts reach their existing tools', () => {
+  assert.equal(ask('Hello theta').readSite, true);
+  for (const prompt of ['How can you help a team', 'How can Frumscupper help a team']) {
+    const reply = ask(prompt).response;
+    assert.ok(reply.sources?.length);
+    assert.match(reply.reply, /route work to specialists/i);
+    assert.doesNotMatch(reply.reply, /For a software team/);
+  }
+});

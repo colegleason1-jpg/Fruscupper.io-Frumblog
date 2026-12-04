@@ -333,11 +333,13 @@ export function evaluateMathExpression(input: string): number | null {
   return calculate(input)?.result ?? null;
 }
 
+const summarySourceCount = 2;
+
 export function summarizeMatches(matches: SearchMatch[]): string {
   if (matches.length === 0) {
     return 'No matching dispatches exist in the current index.';
   }
-  const top = matches.slice(0, 2);
+  const top = matches.slice(0, summarySourceCount);
   return top
     .map(
       (m, idx) =>
@@ -393,6 +395,7 @@ function runWorkbenchQuery(
     return {
       intent: 'summarize',
       reply: summarizeMatches(matches),
+      sources: matches.slice(0, summarySourceCount).map(match => match.post),
       matches,
       corrections,
       taxonomyUsed: taxonomy.name,

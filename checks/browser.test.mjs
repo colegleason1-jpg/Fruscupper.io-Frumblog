@@ -173,6 +173,10 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     await askTheta('I need more applicants for my event marketing team');
     await askTheta('Tell me more');
     await latest.getByText(/event marketing job post.*applications/).waitFor();
+    await askTheta('$24 per hour');
+    await latest.getByText(/Which shift are you hiring for/i).waitFor();
+    await askTheta('Weekends');
+    await latest.getByText(/shift is weekends and pays \$24 per hour/i).waitFor();
     await askTheta('Compare buying a bike versus repairing my scooter');
     await askTheta('Tell me more');
     await latest.getByText(/buying a bike.*repairing my scooter.*constraint/).waitFor();
@@ -199,6 +203,12 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     await latest.getByText(/Model which reliability work to fund/).waitFor();
     await askTheta('Give me an example');
     await latest.getByText(/queue fix and a fallback/).waitFor();
+    await askTheta('Summarize theta-0');
+    await askTheta('Continue');
+    const excerpt = await latest.locator('p').first().innerText();
+    await latest.getByLabel('Supporting dispatches').getByRole('button').first().click();
+    assert.ok((await page.locator('article').innerText()).includes(excerpt));
+    await page.goto(origin + '/#assistant');
     await askTheta('What’s 15% of 1?');
     await latest.getByText('Computed on CPU: 0.15').waitFor();
     await askTheta('Cut the budget by that percentage and compare P90');

@@ -75,6 +75,10 @@ const edge = true;
     assert.equal(blocks[4].language, 'ts');
     assert.equal(blocks[4].code, 'const edge = true;');
   }
+  assert.deepEqual(renderMarkdownToBlocks('#### Rehearsal notes\n#choir meets on Thursdays.'), [
+    { type: 'h3', text: 'Rehearsal notes' },
+    { type: 'p', text: '#choir meets on Thursdays.' },
+  ]);
 });
 
 test('parseInlineFormatting rejects unsafe javascript: links', () => {

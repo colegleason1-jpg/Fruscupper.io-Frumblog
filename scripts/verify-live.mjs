@@ -15,16 +15,18 @@ async function read(path) {
 let browser;
 try {
   const deadline = Date.now() + 15 * 60_000;
+  let ready = false;
   do {
     try {
       const h = await read('/api/health');
       receipt.observed = h.revision;
-      if (h.ok && h.revision === sha) break;
+      ready = h.ok === true && h.revision === sha;
+      if (ready) break;
     } catch (err) { receipt.lastHealthError = err.message; }
     if (Date.now() >= deadline) break;
     await pause(8000);
   } while (Date.now() < deadline);
-  assert.equal(receipt.observed, sha, 'The public origin has not served the promoted commit.');
+  assert.ok(ready, 'The public origin did not report the promoted commit healthy.');
   const [status, catalog] = await Promise.all([read('/api/status'), read('/api/posts')]);
   assert.equal(status.ok, true);
   assert.equal(status.revision, sha);
@@ -65,14 +67,49 @@ try {
     if (prohibited) assert.doesNotMatch(receipt.turns.at(-1).reply, prohibited);
   }
   const telemetry = /server revision|postgres|funding levels|P90/i;
-  await ask('Hello', /Frumscupper\.io is online with [\d,]+ published dispatch/i);
+  const greetingStatus = page.waitForResponse(response => response.url() === origin + '/api/status');
+  const [, greetingResponse] = await Promise.all([ask('Hello', /Frumscupper\.io is online with [\d,]+ published dispatch/i), greetingStatus]);
+  const greetingSnapshot = await greetingResponse.json();
+  assert.equal(greetingSnapshot.ok, true);
+  assert.equal(greetingSnapshot.revision, sha);
+  assert.equal(
+    receipt.turns.at(-1).reply.match(/online with ([\d,]+) published dispatch/i)?.[1],
+    greetingSnapshot.dispatchCount.toLocaleString('en-US'),
+    'The greeting must show the count returned for this turn.',
+  );
   await ask('Tell me more', /plan.*compare.*draft/i, telemetry);
   await ask('I need more applicants for my event marketing team', /event marketing.*role/i, telemetry);
   await ask('Tell me more', /event marketing job post.*applications/i, telemetry);
+  await ask('$24 per hour', /which shift are you hiring for/i, telemetry);
+  await ask('Weekends', /shift is weekends and pays \$24 per hour/i, telemetry);
+  await ask('Actually, Saturday mornings.', /shift is Saturday mornings and pays \$24 per hour/i, telemetry);
   await ask('Compare taking the train versus renting a van', /taking the train.*renting a van/i, telemetry);
   await ask('Tell me more', /train.*van.*constraint/i, telemetry);
   await ask('What is the current state of Frumscupper.io?', new RegExp('Server revision ' + sha.slice(0, 7) + '.*PostgreSQL'));
-  assert.equal((await read('/api/health')).revision, sha, 'The live commit changed during its gauge.');
+  await ask('Hello theta', /Frumscupper\.io is online with [\d,]+ published dispatch/i);
+  const eligible = catalog.posts.filter(post => post.body?.split(/\n\s*\n/)
+    .filter(paragraph => /^\p{L}/u.test(paragraph.trim()) && paragraph.length > 25).length >= 2);
+  const article = eligible.find(post => post.slug === 'theta-0-ssm-pinn-and-tail-risk') ?? eligible[0];
+  if (article) {
+    await ask('Summarize ' + article.title, /\S/);
+    const supporting = latest.getByLabel('Supporting dispatches').getByRole('button');
+    const citedTitles = await supporting.allTextContents();
+    assert.ok(citedTitles.length > 0, 'The summary must identify its sources.');
+    await ask('Continue', /\S/);
+    const excerpt = receipt.turns.at(-1).reply;
+    const sourceTitle = await supporting.first().innerText();
+    assert.ok(citedTitles.includes(sourceTitle), 'The continuation must use a source from this summary.');
+    await supporting.first().click();
+    const reader = page.locator('article');
+    await reader.getByRole('heading', { level: 1, name: sourceTitle, exact: true }).waitFor();
+    assert.ok((await reader.innerText()).replace(/\s+/g, ' ').includes(excerpt), 'The linked dispatch must contain the displayed passage.');
+    receipt.reading = { sourceTitle, url: page.url(), checkedPassage: excerpt };
+  } else {
+    receipt.reading = { checked: false, reason: 'No public dispatch contains two substantive prose paragraphs.' };
+  }
+  const finalHealth = await read('/api/health');
+  assert.equal(finalHealth.ok, true);
+  assert.equal(finalHealth.revision, sha, 'The live commit changed during its gauge.');
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ ...receipt, result: 'green', browser: browser.version(), dispatches: status.dispatchCount, checkedAt: new Date().toISOString() }));
 } catch (error) {

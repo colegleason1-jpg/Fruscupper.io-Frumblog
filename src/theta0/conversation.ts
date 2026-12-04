@@ -6,9 +6,10 @@ import { consultExperts, type EvidenceAnswer } from './experts';
 import { compareBudgetCut, comparePolicies, exploreFunding, pose, type DialogueScenario, type RiskMetric } from './scenarioDialogue';
 import { siteAnswer, siteQuestion, type PublicSiteStatus, type SiteQuestion } from './siteStatus';
 
-import { addsDetail, goalFor, goalReply, type Goal } from './goalDialogue';
+import { addGoalDetail, goalFor, goalReply, type Goal } from './goalDialogue';
+import { nextPassage, startReading, type Reading } from './reading';
 
-type Focus = Goal | Calculation | { kind: 'source'; item: EvidenceAnswer } |
+type Focus = Goal | Calculation | Reading | { kind: 'source'; item: EvidenceAnswer } |
   { kind: 'policy'; id: string; metric: RiskMetric; highest: boolean; detail: string } |
   { kind: 'funding'; target: number; levels?: number; detail: string } |
   { kind: 'budget' | 'pose'; detail: string } | { kind: 'pendingFunding'; levels: number } | { kind: 'overview' } |
@@ -70,12 +71,12 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
   }
   const greeting = /^(?:hello|hi|hey|howdy|good (?:morning|afternoon|evening))\b[\s,!:.—-]*/i;
   if (greeting.test(text)) {
-    text = text.replace(greeting, '').replace(/^(?:there\b[\s,!:.—-]*)?(?:theta[- ]?0\b[\s,!:.—-]*)?/, '').replace(/^👋[🏻-🏿]?\s*/u, '');
+    text = text.replace(greeting, '').replace(/^(?:there\b[\s,!:.—-]*)?(?:theta(?:[- ]?(?:0|zero))?\b[\s,!:.—-]*)?/, '').replace(/^👋[🏻-🏿]?\s*/u, '');
     if (!text) return site('greeting');
   }
   const siteRequest = siteQuestion(text);
   if (siteRequest) return site(siteRequest);
-  if (/^(?:tell me more|go on|show me more|what else can you do)$/.test(text) && (!ctx || ctx.kind === 'site')) return say(voice.capabilities);
+  if (/^(?:tell me more|continue|go on|show me more|what else can you do)$/.test(text) && (!ctx || ctx.kind === 'site')) return say(voice.capabilities);
   if (ctx?.kind === 'site' && /^(?:what about the site|which revision)$/.test(text)) return site('status');
   if (ctx?.kind === 'site' && /^(?:which one|(?:show me |open )?the latest(?: one)?)$/.test(text)) return site('latest');
   const intro = /^(?:my name is|call me) ([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2})$/iu.exec(utterance.replace(greeting, ''));
@@ -97,7 +98,11 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
     if (previous?.alternatives[index]) return chooseAlternative(previous, index);
     return say('Which option do you mean? Give me its name or a few words from it.', 'clarify');
   }
-  if (/^(?:why(?: is that)?|how do you know|where did you get that|how did you (?:get|calculate) that|explain(?: that| it)?|tell me more|(?:give|show) (?:me )?an example|for example|go on)$/.test(text)) {
+  if (/^(?:continue|go on|tell me more|show me more|keep going)$/.test(text) && ctx?.kind === 'reading') {
+    const next = nextPassage(ctx, posts);
+    return turn(choice('Cited passage', next.post ? 'explain' : 'clarify', next.text, next.focus, next.post ? [next.post] : []));
+  }
+  if (/^(?:why(?: is that)?|how do you know|where did you get that|how did you (?:get|calculate) that|explain(?: that| it)?|tell me more|(?:give|show) (?:me )?an example|for example|continue|go on)$/.test(text)) {
     if (ctx?.kind === 'goal') return turn(choice('Your request', 'chat', goalReply(ctx, true), ctx));
     if (ctx?.kind === 'math') return calculation(ctx, true);
     if (ctx?.kind === 'site') return ctx.snapshot ? say('The public status endpoint reported that snapshot at ' + ctx.snapshot.checkedAt + '. Ask for the site status to check again.') : site('status');
@@ -163,9 +168,9 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
   const goal = goalFor(utterance);
   const scenarioTerms = /\b(?:p50|p90|simulated policies|simulation|residual risk)\b/.test(text);
   if (goal && !scenarioTerms) return turn(choice('Your request', 'chat', goalReply(goal, false), goal));
-  if (ctx?.kind === 'goal' && addsDetail(raw)) {
-    const updated = { ...ctx, detail: [ctx.detail, utterance].filter(Boolean).join(' · ').slice(-400) };
-    return turn(choice('Your request', 'chat', goalReply(updated, true), updated));
+  if (ctx?.kind === 'goal') {
+    const updated = addGoalDetail(ctx, raw);
+    if (updated) return turn(choice('Your request', 'chat', goalReply(updated, true), updated));
   }
 
   const quantile = /\bp(50|90)\b/.exec(text);
@@ -186,7 +191,12 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
   }
 
   const explicit = /^(?:search|find|filter|summari[sz]e|summary|distill|stats|taxonomy|tags|labels|inventory|index status|commands)\b/.test(text);
-  if (explicit) return turn({ label: 'Workbench', response: legacy(text) });
+  if (explicit) {
+    const response = legacy(text.replace(/^summarise\b/, 'summarize'));
+    const focus = response.intent === 'summarize' && response.sources?.length
+      ? startReading(response.matches.slice(0, response.sources.length)) : undefined;
+    return turn({ label: 'Workbench', response, focus });
+  }
   if (/^(?:what (?:does (?:the )?(?:p50|p90) mean|is (?:the )?(?:p50|p90))|explain (?:p50|p90))$/.test(text)) {
     const q = text.includes('p90') ? 'P90' : 'P50';
     const result = consultExperts(posts, 'p50 p90', false).answers.find(a => a.post.slug === 'theta-0-ssm-pinn-and-tail-risk');
@@ -195,7 +205,8 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
       : 'P50 is the median residual risk. Half the simulated outcomes have that many risk points or fewer.', { kind: 'source', item: result }, [result.post]));
   }
   const productIntro = /^(?:what(?:'s| is) frumscupper(?:\.io)?|what does frumscupper(?:\.io)? do|tell me about frumscupper(?:\.io)?)$/.test(text);
-  const business = productIntro || /\b(?:business(?:es)?|buisness|compan(?:y|ies)|saas|startup|software (?:team|shop|firm))\b/.test(text);
+  const teamHelp = /^how (?:can|could) (?:you|frumscupper(?:\.io)?|theta(?:[- ]?0)?) help (?:(?:a|my|our|the) team|teams)$/.test(text);
+  const business = productIntro || teamHelp || /\b(?:business(?:es)?|buisness|compan(?:y|ies)|saas|startup|software (?:team|shop|firm))\b/.test(text);
   const technicalCommand = /^(?:ssm|pinn|qmc|p50|p90|milp|pulp|halton|monte carlo|hosting|deploy|cloudflare)(?:\s+(?:ssm|pinn|qmc|p50|p90|solver|hosting|deploy|pde|calibration))*$/.test(text);
   if (technicalCommand) return turn({ label: 'Workbench', response: legacy(text) });
   const consulted = consultExperts(posts, text, business);
@@ -209,7 +220,7 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
       const uses = examples.map(x => x.label.toLowerCase()).join(' or ');
       const reply = productIntro
         ? 'Frumscupper is a workbench for managing AI across scale. Its published examples show how to ' + uses + '. Which would you like to explore?'
-        : 'For a software team, you can ' + uses + '. ' + examples[0].example + ' Which decision is costing your team time?';
+        : (teamHelp ? 'For a team, you can ' : 'For a software team, you can ') + uses + '. ' + examples[0].example + ' Which decision is costing your team time?';
       return turn(choice('Software team use cases', 'explain', reply, { kind: 'overview' }, examples.map(x => x.post)), candidates, trace);
     }
     return turn(candidates[0], candidates.slice(1), trace);
