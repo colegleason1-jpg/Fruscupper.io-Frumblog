@@ -15,7 +15,6 @@ if [[ -n $(git status --porcelain) ]]; then
   exit 1
 fi
 candidate=$(git rev-parse HEAD)
-release_ref=refs/heads/release/dogfood
 expected=$(git rev-parse --verify --quiet refs/remotes/origin/release/dogfood || true)
 bootstrap=8040e22a96da78b37053226cc900e95a04e53ecf
 base=$(git rev-parse --verify "${1:-${expected:-$bootstrap}}^{commit}")
@@ -70,6 +69,7 @@ node --import tsx --test checks/browser.test.mjs
 if git cat-file -e "$base:checks/browser.test.mjs" && ! git diff --quiet "$base" "$candidate" -- checks/browser.test.mjs; then
   previous=$(mktemp -d ./.frum-pg-previous-XXXXXXXX)
   git show "$base:checks/browser.test.mjs" > "$previous/browser.test.mjs"
+  node scripts/previous-contract.mjs "$base" checks/browser.test.mjs "$previous/browser.test.mjs"
   node --import tsx --test "$previous/browser.test.mjs"
 fi
 
@@ -81,6 +81,8 @@ mv "$receipt_tmp" "$receipts/$candidate.json"
 echo "Internal gauges passed. Receipt: $receipts/$candidate.json"
 
 if [[ $publish == true ]]; then
-  # The exact previous tip must still be present; an empty lease permits first publication only.
-  git -C "$repo" push --force-with-lease="$release_ref:$expected" origin "$candidate:$release_ref"
+  # Push only a fast-forward to the watched product stream. The operator promotes the tested commit.
+  product_ref=refs/heads/recovery/dispatches-and-sprites
+  git -C "$repo" push origin "$candidate:$product_ref"
+  node scripts/verify-live.mjs "$candidate"
 fi

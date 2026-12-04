@@ -21,11 +21,13 @@ while IFS= read -r -d '' file; do
       copy="$directory/$(basename "$suite")-$(basename "$file")"
       previous_units+=("$copy")
       git show "$base:$file" > "$copy"
+      node scripts/previous-contract.mjs "$base" "$file" "$copy"
       ;;
   esac
 done < <(git ls-tree -r -z --name-only "$base" -- src)
 if (( ${#previous_units[@]} )); then node --import tsx --test "${previous_units[@]}"; fi
 if git cat-file -e "${base}:checks" 2>/dev/null; then
   git archive "$base" checks | tar -x --strip-components=1 -C "$suite"
+  if [[ -f "$suite/browser.test.mjs" ]]; then node scripts/previous-contract.mjs "$base" checks/browser.test.mjs "$suite/browser.test.mjs"; fi
   node --import tsx --test "$suite"/*.test.mjs
 fi

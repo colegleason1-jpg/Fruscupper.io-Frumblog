@@ -6,6 +6,7 @@ import { openPostgresRecords } from './server/postgresRecords.ts';
 import path from 'node:path';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import { parseFrontmatterMarkdown } from './src/utils/markdown.ts';
 import { SEED_POSTS } from './src/data/seedPosts.ts';
 import type { BlogPost, PostCategory } from './src/types/blog.ts';
 import {
@@ -32,6 +33,7 @@ const DATA_DIR = path.resolve(process.env.DATA_DIR?.trim() || 'data');
 const PUBLIC_ORIGIN = isSafeHttpUrl(process.env.APP_URL || '')
   ? new URL(process.env.APP_URL!).origin : 'https://frumscupper.io';
 const POSTS_FILE = path.join(DATA_DIR, 'posts.json');
+const SEED_EDITS_FILE = path.join(DATA_DIR, 'seed-edits.json');
 const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 
 const SESSION_SECRET =
@@ -42,6 +44,25 @@ const VALID_CATEGORIES = new Set<PostCategory>([
   'Architecture',
   'Release Notes',
 ]);
+
+// Normal start and dev commands mount the published Markdown edition. A bare server can serve a frozen corpus for replay.
+const editionIndex = process.argv.indexOf('--dispatch-edition');
+function loadEdition(): BlogPost[] {
+  if (editionIndex < 0) return SEED_POSTS;
+  const directory = path.resolve(process.argv[editionIndex + 1]);
+  const reserved = new Set(SEED_POSTS.flatMap(post => [post.slug, post.id]));
+  const edition = fs.readdirSync(directory).filter(name => name.endsWith('.md')).sort().map(name => {
+    const slug = name.slice(0, -3);
+    const id = 'edition-' + slug;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || reserved.has(slug) || reserved.has(id)) throw new Error('Invalid or duplicate dispatch filename: ' + name);
+    reserved.add(slug);
+    reserved.add(id);
+    const record = parseFrontmatterMarkdown(fs.readFileSync(path.join(directory, name), 'utf8'));
+    return { ...record, id, slug };
+  });
+  return [...SEED_POSTS, ...edition];
+}
+const publishedSeeds = loadEdition();
 
 interface AdminRecord {
   username: string;
@@ -233,9 +254,31 @@ function saveCustomPosts(posts: BlogPost[]): void {
   writeJsonAtomically(POSTS_FILE, posts);
 }
 
-function getAllPostsSorted(): BlogPost[] {
-  const custom = loadCustomPosts();
-  return [...custom, ...SEED_POSTS].sort((a, b) => b.date.localeCompare(a.date));
+function loadSeedEdits(): Record<string, BlogPost | null> {
+  return hasRecord(SEED_EDITS_FILE) ? readRecord(SEED_EDITS_FILE) : {};
+}
+
+function getAllPostsSorted(custom = loadCustomPosts()): BlogPost[] {
+  const edits = loadSeedEdits();
+  const seeds = publishedSeeds.flatMap(seed => Object.hasOwn(edits, seed.id) ? edits[seed.id] ?? [] : seed);
+  return [...custom, ...seeds].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function postRevision(post: BlogPost): string {
+  return crypto.createHash('sha256').update(canonicalStringify(post)).digest('hex');
+}
+
+function versionedPost(post: BlogPost): BlogPost {
+  return { ...post, revision: postRevision(post) };
+}
+
+function changeExistingPost(custom: BlogPost[], id: string, replacement: BlogPost | null) {
+  if (publishedSeeds.some(seed => seed.id === id)) {
+    ensureDataDir();
+    writeJsonAtomically(SEED_EDITS_FILE, { ...loadSeedEdits(), [id]: replacement });
+  } else {
+    saveCustomPosts(custom.flatMap(post => post.id === id ? replacement ?? [] : post));
+  }
 }
 
 function isSafeHttpUrl(url: string): boolean {
@@ -672,12 +715,22 @@ ${items}
     const custom = loadCustomPosts();
     const customIds = new Set(custom.map((p) => p.id));
     res.json({
-      posts: getAllPostsSorted(),
+      posts: getAllPostsSorted(custom).map(versionedPost),
       customIds: Array.from(customIds),
     });
   });
 
-  app.post('/api/posts', requireAdmin, (req: AuthenticatedRequest, res) => {
+  function saveDispatch(req: Request, res: Response) {
+    const existing = loadCustomPosts();
+    const current = req.method === 'PUT' ? getAllPostsSorted(existing).find(p => p.id === req.params.id) : undefined;
+    if (req.method === 'PUT' && !current) {
+      res.status(404).json({ error: 'This dispatch no longer exists.' });
+      return;
+    }
+    if (current && req.get('If-Match') !== '"' + postRevision(current) + '"') {
+      res.status(412).json({ error: 'The published version changed. Your draft is still here. Reopen the article before saving again.' });
+      return;
+    }
     const body = req.body as {
       title?: unknown;
       category?: unknown;
@@ -731,14 +784,14 @@ ${items}
         res.status(400).json({ error: 'External reference URL must be http(s).' });
         return;
       }
-      externalRef = { label: 'External Reference', url: candidate };
+      externalRef = current?.externalRef?.url === candidate ? current.externalRef : { label: 'External Reference', url: candidate };
     }
 
-    const existing = loadCustomPosts();
-    const taken = new Set([...SEED_POSTS, ...existing].flatMap((post) => [post.slug, post.id]));
+    const taken = new Set([...publishedSeeds, ...existing].flatMap((post) => [post.slug, post.id]));
     const post: BlogPost = {
-      id: `custom-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
-      slug: reserveSlug(title, taken),
+      ...current,
+      id: current?.id ?? `custom-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+      slug: current?.slug ?? reserveSlug(title, taken),
       title,
       date,
       category,
@@ -747,9 +800,12 @@ ${items}
       externalRef,
     };
 
-    saveCustomPosts([post, ...existing]);
-    res.status(201).json({ post });
-  });
+    if (current) changeExistingPost(existing, post.id, post);
+    else saveCustomPosts([post, ...existing]);
+    res.status(current ? 200 : 201).json({ post: versionedPost(post) });
+  }
+  app.post('/api/posts', requireAdmin, saveDispatch);
+  app.put('/api/posts/:id', requireAdmin, saveDispatch);
 
   app.delete('/api/posts/:id', requireAdmin, (req: AuthenticatedRequest, res) => {
     const id = String(req.params.id || '').trim();
@@ -758,12 +814,16 @@ ${items}
       return;
     }
     const existing = loadCustomPosts();
-    const filtered = existing.filter((p) => p.id !== id);
-    if (filtered.length === existing.length) {
-      res.status(404).json({ error: 'Custom post not found.' });
+    const current = getAllPostsSorted(existing).find(p => p.id === id);
+    if (!current) {
+      res.status(404).json({ error: 'This dispatch no longer exists.' });
       return;
     }
-    saveCustomPosts(filtered);
+    if (req.get('If-Match') && req.get('If-Match') !== '"' + postRevision(current) + '"') {
+      res.status(412).json({ error: 'The dispatch changed. Reopen the article to review its current version before deleting.' });
+      return;
+    }
+    changeExistingPost(existing, id, null);
     res.json({ ok: true, id });
   });
 
@@ -909,7 +969,7 @@ ${items}
       );
 
       const imported: BlogPost[] = [];
-      const taken = new Set([...SEED_POSTS, ...existing].flatMap((post) => [post.slug, post.id]));
+      const taken = new Set([...publishedSeeds, ...existing].flatMap((post) => [post.slug, post.id]));
       for (const item of data.feed ?? []) {
         const text = item.post.record?.text?.trim();
         if (!text) continue;
@@ -940,7 +1000,7 @@ ${items}
         saveCustomPosts([...imported, ...existing]);
       }
 
-      res.json({ importedCount: imported.length, posts: imported });
+      res.json({ importedCount: imported.length, posts: imported.map(versionedPost) });
     } catch {
       res.status(502).json({ error: 'Bluesky feed sync failed.' });
     }

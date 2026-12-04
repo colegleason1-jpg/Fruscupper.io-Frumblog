@@ -21,6 +21,7 @@ async function availablePort() {
 
 async function startOrigin(mode, dataDir, origin, environment) {
   const args = mode === 'production' ? ['build/server.mjs'] : ['--import', 'tsx', 'server.ts'];
+  args.push('--dispatch-edition', 'editions');
   const processHandle = spawn(process.execPath, args, {
     env: { PATH: process.env.PATH, ...environment, NODE_ENV: mode, DATA_DIR: dataDir, APP_URL: origin,
       PORT: new URL(origin).port, BIND_HOST: '127.0.0.1', DISABLE_HMR: 'true', DOTENV_CONFIG_PATH: join(dataDir, 'no-env') },
@@ -114,7 +115,9 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     }
 
     const feed = await get('/feed.json');
-    assert.equal(feed.items.length, 5);
+    assert.equal(feed.items.length, 6);
+    const paperSlug = 'gauging-theta-zero';
+    assert.ok(feed.items.some(item => item.url.endsWith('/' + paperSlug)));
     const rss = await (await fetch(origin + '/rss.xml')).text();
     const textFeed = await (await fetch(origin + '/llms.txt')).text();
     for (const item of feed.items) {
@@ -147,7 +150,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
       assert.equal(poses.size, 12, name);
     }
     await fitsScreen();
-    t.diagnostic('5 feed links and 60 selectable distinct rendered poses passed at 393 × 852 on Chromium ' + browser.version());
+    t.diagnostic('6 feed links and 60 selectable distinct rendered poses passed at 393 × 852 on Chromium ' + browser.version());
 
     await page.goto(origin + '/#assistant');
     const dialogue = page.getByRole('region', { name: 'Theta-0 Responses' });
@@ -160,12 +163,21 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     }
     const startYaw = Number(await yaw.inputValue());
     await askTheta('Hello');
-    await latest.getByText(/Hello! I’m Theta-0.*online with 5 published dispatches/).waitFor();
+    await latest.getByText(/Hello! I’m Theta-0.*online with 6 published dispatches/).waitFor();
     assert.equal(Number(await yaw.inputValue()), (startYaw + 60) % 360);
     await askTheta('Tell me more');
-    await latest.getByText(/Server revision abcd123.*Storage is/).waitFor();
+    await latest.getByText(/plan.*compare.*draft/).waitFor();
+    assert.doesNotMatch(await latest.locator('p').first().innerText(), /PostgreSQL|server revision/i);
     await askTheta('What is the current orientation?');
     await latest.getByText(new RegExp('yaw ' + ((startYaw + 120) % 360) + '°, pitch 20°')).waitFor();
+    await askTheta('I need more applicants for my event marketing team');
+    await askTheta('Tell me more');
+    await latest.getByText(/event marketing job post.*applications/).waitFor();
+    await askTheta('Compare buying a bike versus repairing my scooter');
+    await askTheta('Tell me more');
+    await latest.getByText(/buying a bike.*repairing my scooter.*constraint/).waitFor();
+    await askTheta('What is the site status?');
+    await latest.getByText(/Server revision abcd123.*Storage is/).waitFor();
     // A late or failed status read must not replace the answer to a newer question.
     let heldRequest;
     const pending = new Promise(resolve => { heldRequest = resolve; });
@@ -202,7 +214,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     await page.getByRole('tab', { name: /QMC/i }).click();
     await page.getByRole('row').filter({ hasText: 'Exact MILP Optimal Bundle Policy' }).getByText(/316,549/).waitFor();
     const before = await watchdog();
-    assert.equal(before.postCount, 5);
+    assert.equal(before.postCount, 6);
     assert.equal(before.dataWritable, true);
     assert.equal((await fetch(origin + '/api/watchdog')).status, 401);
     await page.getByRole('button', { name: 'Author / Admin Sign In' }).click();
@@ -218,6 +230,51 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     const admin = await (await signedIn).json();
     assert.equal(admin.role, 'admin');
     await page.getByRole('tablist', { name: 'Admin Studio Modules' }).waitFor();
+    const openHash = async hash => { await page.evaluate(value => { location.hash = value; }, hash); };
+    const openArticle = async slug => {
+      await openHash('dispatch/' + slug);
+      await page.getByRole('button', { name: 'Edit', exact: true }).waitFor();
+    };
+    const postsBefore = (await get('/api/posts')).posts;
+    const paper = postsBefore.find(p => p.slug === paperSlug);
+    const removedSeed = postsBefore.find(p => p.slug === 'cloudflare-at-the-edge');
+    const paperTitle = 'Owner revised the gauge paper';
+    await openArticle(paperSlug);
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
+    assert.equal(await page.getByLabel('Title', { exact: true }).inputValue(), paper.title);
+    await page.getByLabel('Title', { exact: true }).fill(paperTitle);
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await page.getByRole('heading', { level: 1, name: paperTitle }).waitFor();
+    assert.equal(new URL(page.url()).hash, '#dispatch/' + paperSlug);
+    const stale = { Authorization: 'Bearer ' + admin.token, 'If-Match': '"' + paper.revision + '"', 'Content-Type': 'application/json' };
+    for (const method of ['PUT', 'DELETE']) {
+      assert.equal((await fetch(origin + '/api/posts/' + paper.id, { method, headers: stale, ...(method === 'PUT' ? { body: JSON.stringify(paper) } : {}) })).status, 412);
+      assert.equal((await fetch(origin + '/api/posts/' + paper.id, { method })).status, 401);
+    }
+    const removeOpenArticle = async title => {
+      const remove = page.getByRole('button', { name: "Delete '" + title + "'" });
+      await remove.click();
+      await page.getByRole('group', { name: 'Confirm deletion' }).getByRole('button', { name: 'Cancel' }).click();
+      await page.getByRole('heading', { level: 1, name: title }).waitFor();
+      await remove.click();
+      await page.getByRole('button', { name: 'Confirm delete' }).click();
+      await page.getByTestId('post-list').waitFor();
+    };
+    await openArticle(removedSeed.slug);
+    await removeOpenArticle(removedSeed.title);
+    await openHash('compose');
+    await page.getByLabel('Title', { exact: true }).fill('Disposable owner dispatch');
+    await page.getByLabel('Markdown Body').fill('A temporary test of authored article controls.');
+    await page.getByRole('button', { name: 'Publish Post' }).click();
+    await page.getByRole('button', { name: 'Edit', exact: true }).click();
+    await page.getByLabel('Title', { exact: true }).fill('Revised owner dispatch');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await removeOpenArticle('Revised owner dispatch');
+    for (const path of ['/feed.json', '/rss.xml', '/llms.txt']) {
+      const text = await (await fetch(origin + path)).text();
+      assert.ok(text.includes(paperTitle) && !text.includes(removedSeed.slug), path);
+    }
+    await openHash('compose');
     await page.getByRole('button', { name: /Sign Out \(/ }).click();
     const draft = { title: 'Recovery fixture', summary: 'Recovery rehearsal record', category: 'Distillation', body: 'A dispatch written during the recovery rehearsal.' };
     const { post: article } = await post('/api/posts', draft, admin.token);
@@ -279,6 +336,13 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     assert.equal(after.paymentMode, testPool ? 'preview-sandbox' : 'unavailable');
     assert.equal((await get('/api/health')).storage, testPool ? 'postgres' : 'disk');
     assert.equal((await watchdog()).merkleRoot, published.merkleRoot);
+    const restoredPosts = (await get('/api/posts')).posts;
+    assert.equal(restoredPosts.find(p => p.id === paper.id).title, paperTitle);
+    assert.ok(!restoredPosts.some(p => p.id === removedSeed.id || p.title === 'Revised owner dispatch'));
+    await page.goto(origin + '/#dispatch/' + paperSlug);
+    await page.getByRole('heading', { level: 1, name: paperTitle }).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Edit', exact: true }).count(), 0);
+    t.diagnostic('Owner edited the bundled paper, deleted an original dispatch, edited and deleted an authored dispatch, rejected stale requests, and recovered those changes on restart.');
     assert.deepEqual(pageErrors, []);
     t.diagnostic('Cold restore recovered the article, corpus root, 465 FRUM, four verified blocks, validator and downloadable tail report.');
   } finally {

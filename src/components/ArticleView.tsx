@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Download, Send, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Download, Pencil, Send, Trash2 } from 'lucide-react';
 import type { BlogPost } from '../types/blog';
 import { estimateReadingTime, serializePostToMarkdown } from '../utils/markdown';
 import { analyzePostMetrics, findRelatedPosts } from '../utils/lowCompute';
@@ -9,24 +9,40 @@ import { MarkdownArticle } from './MarkdownArticle';
 interface ArticleViewProps {
   post: BlogPost;
   allPosts: BlogPost[];
-  isCustomPost: boolean;
   authToken: string | null;
   onBack: () => void;
   onSelectPost: (post: BlogPost) => void;
-  onDeletePost: (id: string) => void;
+  onEditPost: () => void;
+  onDeletePost: () => Promise<void>;
 }
 
 export const ArticleView: React.FC<ArticleViewProps> = ({
   post,
   allPosts,
-  isCustomPost,
   authToken,
   onBack,
   onSelectPost,
+  onEditPost,
   onDeletePost,
 }) => {
   const [bskyNotice, setBskyNotice] = useState<string | null>(null);
   const [bskyBusy, setBskyBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
+  async function deletePost() {
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      await onDeletePost();
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : 'Unable to delete this dispatch.');
+      setConfirmDelete(false);
+    } finally {
+      setDeleting(false);
+    }
+  }
 
   const metrics = useMemo(() => analyzePostMetrics(post), [post]);
   const related = useMemo(
@@ -115,12 +131,17 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             Export .md
           </button>
 
-          {isCustomPost && (
+          {authToken && <>
+            <button type="button" onClick={onEditPost}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">
+              <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Edit
+            </button>
             <button
               type="button"
               onClick={() => {
                 triggerHaptic('alert', true);
-                onDeletePost(post.id);
+                setDeleteError('');
+                setConfirmDelete(true);
               }}
               aria-label={`Delete '${post.title}'`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 whitespace-nowrap"
@@ -128,10 +149,20 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               Delete
             </button>
-          )}
+          </>}
         </div>
       </div>
 
+      {authToken && confirmDelete && (
+        <div className="mt-4 rounded-lg border border-red-200 p-4 text-sm" aria-label="Confirm deletion" role="group">
+          <p>Delete “{post.title}” from the published dispatches?</p>
+          <button type="button" disabled={deleting} onClick={() => void deletePost()} className="mt-2 mr-5 font-medium text-red-700">
+            {deleting ? 'Deleting…' : 'Confirm delete'}
+          </button>
+          <button type="button" disabled={deleting} onClick={() => setConfirmDelete(false)}>Cancel</button>
+        </div>
+      )}
+      {deleteError && <p role="alert" className="mt-4 text-sm text-red-700">{deleteError}</p>}
       {bskyNotice && (
         <div
           role="status"

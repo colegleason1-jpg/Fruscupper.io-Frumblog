@@ -14,7 +14,6 @@ import { Theta0Hub } from './components/Theta0Hub';
 import { SpriteStudio } from './components/SpriteStudio';
 import { ChainWalletView } from './components/ChainWalletView';
 import { AdminChainControl } from './components/AdminChainControl';
-import { SEED_POSTS } from './data/seedPosts';
 import type { BlogPost } from './types/blog';
 import type { Theta0Action } from './theta0/engine';
 import type { ChainAccountRole } from './theta0/blockchain';
@@ -43,10 +42,11 @@ function currentFragment(): string {
 }
 
 export default function App() {
-  const [posts, setPosts] = useState<BlogPost[]>(SEED_POSTS);
-  const [customIds, setCustomIds] = useState<Set<string>>(new Set());
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [fragment, setFragment] = useState(currentFragment);
-  const route: ActiveRoute = screens.find((screen) => screen === fragment) ?? 'article';
+  const editing = fragment.startsWith('edit/');
+  const route: ActiveRoute = editing ? 'compose' : screens.find((screen) => screen === fragment) ?? 'article';
   const [selectedCategory, setSelectedCategory] = useState<string>(() =>
     currentFragment() === 'distillations' ? 'Distillation' : 'All'
   );
@@ -77,19 +77,13 @@ export default function App() {
   const fetchPosts = useCallback(async () => {
     try {
       const res = await fetch('/api/posts');
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        posts?: BlogPost[];
-        customIds?: string[];
-      };
-      if (Array.isArray(data.posts)) {
-        setPosts(data.posts);
-      }
-      if (Array.isArray(data.customIds)) {
-        setCustomIds(new Set(data.customIds));
-      }
+      if (!res.ok) throw new Error();
+      const data = (await res.json()) as { posts?: BlogPost[] };
+      if (!Array.isArray(data.posts)) throw new Error();
+      setPosts(data.posts);
+      setCatalogStatus('ready');
     } catch {
-      // Fallback to seed posts already loaded in state
+      setCatalogStatus('error');
     }
   }, []);
 
@@ -154,7 +148,7 @@ export default function App() {
   }, [fragment]);
 
   const activePost = useMemo(() => {
-    const slug = fragment.replace(/^dispatch\//, '');
+    const slug = fragment.replace(/^(?:dispatch|edit)\//, '');
     return posts.find((post) => encodeURIComponent(post.slug) === slug || post.id === slug) ?? null;
   }, [posts, fragment]);
 
@@ -186,7 +180,7 @@ export default function App() {
     };
   }, [posts, selectedCategory, searchQuery, activeSpriteId, orientation]);
 
-  function navigate(next: Screen | `dispatch/${string}`) {
+  function navigate(next: Screen | `dispatch/${string}` | `edit/${string}`) {
     if (currentFragment() === next) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
@@ -242,7 +236,6 @@ export default function App() {
         b.date.localeCompare(a.date)
       )
     );
-    setCustomIds((prev) => new Set(prev).add(post.id));
     setSelectedCategory('All');
     setSearchQuery('');
     navigate(`dispatch/${encodeURIComponent(post.slug)}`);
@@ -258,36 +251,19 @@ export default function App() {
         b.date.localeCompare(a.date)
       );
     });
-    setCustomIds((prev) => {
-      const next = new Set(prev);
-      for (const p of imported) next.add(p.id);
-      return next;
-    });
   };
 
-  const handleDeletePost = async (id: string) => {
-    if (!authToken) {
-      navigate('login');
-      return;
+  const handleDeletePost = async (post: BlogPost) => {
+    const res = await fetch(`/api/posts/${encodeURIComponent(post.id)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${authToken}`, 'If-Match': '"' + post.revision + '"' },
+    });
+    if (!res.ok) {
+      if (res.status === 412 || res.status === 404) await fetchPosts();
+      throw new Error((await res.json()).error || 'Unable to delete this dispatch.');
     }
-    try {
-      const res = await fetch(`/api/posts/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      if (res.ok) {
-        setPosts((prev) => prev.filter((p) => p.id !== id));
-        setCustomIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-
-        navigate('dispatches');
-      }
-    } catch {
-      // Ignore transient network errors
-    }
+    setPosts(prev => prev.filter(p => p.id !== post.id));
+    navigate('dispatches');
   };
 
   const handleTheta0Action = (target: Theta0Action['target']) => {
@@ -334,7 +310,13 @@ export default function App() {
           />
         )}
 
-        {route === 'compose' && authToken && authRole === 'admin' && (
+        {(route === 'dispatches' || route === 'distillations' || route === 'article' || editing) && catalogStatus !== 'ready' && (
+          <p role="status" className="mx-auto max-w-5xl px-6 py-8">
+            {catalogStatus === 'loading' ? 'Loading dispatches…' : <>Unable to load the published dispatches. <button className="underline" onClick={() => void fetchPosts()}>Retry</button></>}
+          </p>
+        )}
+        {editing && catalogStatus === 'ready' && !activePost && <p role="status" className="mx-auto max-w-5xl px-6 py-8">This dispatch no longer exists.</p>}
+        {route === 'compose' && authToken && authRole === 'admin' && (!editing || activePost) && (
           <div>
             <div className="border-b border-zinc-200 bg-white">
               <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-3">
@@ -379,8 +361,11 @@ export default function App() {
             {adminSection === 'dispatches' ? (
               <Suspense fallback={<p role="status" className="p-6 text-sm">Opening the dispatch studio…</p>}>
                 <PostComposer
+                  key={editing ? activePost?.id : 'new'}
+                  post={editing ? activePost ?? undefined : undefined}
                   authToken={authToken}
-                  onCancel={() => navigate('dispatches')}
+                  onCancel={() => editing && activePost ? handleSelectPost(activePost) : navigate('dispatches')}
+                  onConflict={() => void fetchPosts()}
                   onPublishSuccess={handlePublishSuccess}
                   onBlueskySynced={handleBlueskySynced}
                 />
@@ -442,15 +427,14 @@ export default function App() {
 
         {route === 'article' && activePost && (
           <ArticleView
+            key={activePost.id}
             post={activePost}
             allPosts={posts}
-            isCustomPost={
-              Boolean(authToken && authRole === 'admin') && customIds.has(activePost.id)
-            }
-            authToken={authToken}
+            authToken={authRole === 'admin' ? authToken : null}
+            onEditPost={() => { setAdminSection('dispatches'); navigate(`edit/${encodeURIComponent(activePost.slug)}`); }}
             onBack={() => navigate('dispatches')}
             onSelectPost={handleSelectPost}
-            onDeletePost={(id) => void handleDeletePost(id)}
+            onDeletePost={() => handleDeletePost(activePost)}
           />
         )}
 
@@ -467,7 +451,7 @@ export default function App() {
         {(route === 'dispatches' ||
           route === 'distillations' ||
           (route === 'article' && !activePost) ||
-          (route === 'compose' && (!authToken || authRole !== 'admin'))) && (
+          (route === 'compose' && (!authToken || authRole !== 'admin'))) && catalogStatus === 'ready' && (
           <PostIndex
             posts={posts}
             allPostCount={posts.length}

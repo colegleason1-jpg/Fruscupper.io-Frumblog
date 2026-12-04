@@ -6,7 +6,9 @@ import { consultExperts, type EvidenceAnswer } from './experts';
 import { compareBudgetCut, comparePolicies, exploreFunding, pose, type DialogueScenario, type RiskMetric } from './scenarioDialogue';
 import { siteAnswer, siteQuestion, type PublicSiteStatus, type SiteQuestion } from './siteStatus';
 
-type Focus = Calculation | { kind: 'source'; item: EvidenceAnswer } |
+import { addsDetail, goalFor, goalReply, type Goal } from './goalDialogue';
+
+type Focus = Goal | Calculation | { kind: 'source'; item: EvidenceAnswer } |
   { kind: 'policy'; id: string; metric: RiskMetric; highest: boolean; detail: string } |
   { kind: 'funding'; target: number; levels?: number; detail: string } |
   { kind: 'budget' | 'pose'; detail: string } | { kind: 'pendingFunding'; levels: number } | { kind: 'overview' } |
@@ -73,7 +75,8 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
   }
   const siteRequest = siteQuestion(text);
   if (siteRequest) return site(siteRequest);
-  if (ctx?.kind === 'site' && /^(?:tell me more|go on|show me more|what about the site|which revision)$/.test(text)) return site('status');
+  if (/^(?:tell me more|go on|show me more|what else can you do)$/.test(text) && (!ctx || ctx.kind === 'site')) return say(voice.capabilities);
+  if (ctx?.kind === 'site' && /^(?:what about the site|which revision)$/.test(text)) return site('status');
   if (ctx?.kind === 'site' && /^(?:which one|(?:show me |open )?the latest(?: one)?)$/.test(text)) return site('latest');
   const intro = /^(?:my name is|call me) ([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*){0,2})$/iu.exec(utterance.replace(greeting, ''));
   if (intro) return { ...say('Good to meet you, ' + intro[1] + '. What are you working on?'), name: intro[1], focus: ctx, alternatives: previous?.alternatives ?? [] };
@@ -95,6 +98,7 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
     return say('Which option do you mean? Give me its name or a few words from it.', 'clarify');
   }
   if (/^(?:why(?: is that)?|how do you know|where did you get that|how did you (?:get|calculate) that|explain(?: that| it)?|tell me more|(?:give|show) (?:me )?an example|for example|go on)$/.test(text)) {
+    if (ctx?.kind === 'goal') return turn(choice('Your request', 'chat', goalReply(ctx, true), ctx));
     if (ctx?.kind === 'math') return calculation(ctx, true);
     if (ctx?.kind === 'site') return ctx.snapshot ? say('The public status endpoint reported that snapshot at ' + ctx.snapshot.checkedAt + '. Ask for the site status to check again.') : site('status');
     if (ctx?.kind === 'policy' || ctx?.kind === 'funding' || ctx?.kind === 'budget' || ctx?.kind === 'pose') {
@@ -156,6 +160,14 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
         result.refinements + ' feedback-directed midpoint checks. Each uses the current ' + scenario.model.metrics.parameterCount + '-parameter fit.', pose(scenario)]);
   }
 
+  const goal = goalFor(utterance);
+  const scenarioTerms = /\b(?:p50|p90|simulated policies|simulation|residual risk)\b/.test(text);
+  if (goal && !scenarioTerms) return turn(choice('Your request', 'chat', goalReply(goal, false), goal));
+  if (ctx?.kind === 'goal' && addsDetail(raw)) {
+    const updated = { ...ctx, detail: [ctx.detail, utterance].filter(Boolean).join(' · ').slice(-400) };
+    return turn(choice('Your request', 'chat', goalReply(updated, true), updated));
+  }
+
   const quantile = /\bp(50|90)\b/.exec(text);
   const policyFollowup = ctx?.kind === 'policy' && !!quantile && /^(?:(?:and|what about|how about|show|use|now)\s+)?p(?:50|90)$/.test(text);
   const policyQuestion = /\b(?:polic(?:y|ies)|strategy|strategies|allocation|option|bundle)\b/.test(text) && /\b(?:which|compare|rank|lowest|highest|best|worst|minimum|maximum|safest)\b/.test(text);
@@ -206,6 +218,6 @@ export function answerTurn(raw: string, posts: BlogPost[], taxonomy: string, leg
   if (!business && /\b(?:taxonomy|tags|labels|ssm|pinn|qmc|milp|cloudflare|deploy|dns|hosting)\b/.test(text)) {
     return turn({ label: 'Workbench', response: legacy(text) });
   }
-  if (business) return say('Which part of the business are you trying to improve? I can help with request routing, reliability budgets, or comparing downside under stress.', 'clarify');
-  return say('I don’t have enough grounded context to answer that yet. What are you trying to calculate, compare, or understand?', 'clarify');
+  const open: Goal = { kind: 'goal', task: 'open', request: utterance.slice(0, 420) };
+  return turn(choice('Your request', 'clarify', goalReply(open, false), open));
 }

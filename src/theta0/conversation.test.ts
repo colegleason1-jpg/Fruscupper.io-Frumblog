@@ -51,7 +51,7 @@ test('site questions use the supplied public snapshot and never substitute corpu
   assert.match(hello.response.reply, /Hello!.*17 published dispatches/);
   assert.equal(ask('thanks', hello).readSite, undefined);
   assert.match(ask('How do you know?', hello).response.reply, /10:00:00/);
-  for (const prompt of ['Hello, give me the current state of Frumscupper.io', 'Is the site up?', 'Which version is deployed?', 'What’s the site status?', 'tell me more']) {
+  for (const prompt of ['Hello, give me the current state of Frumscupper.io', 'Is the site up?', 'Which version is deployed?', 'What’s the site status?']) {
     const status = withSiteStatus(ask(prompt, hello), snapshot, posts);
     assert.match(status.response.reply, /17 published dispatches.*1234567.*PostgreSQL/);
     assert.equal(status.response.sources?.[0].slug, snapshot.latestDispatch.slug);
@@ -183,4 +183,29 @@ test('a percentage from chat drives a second solver and a common-shock Monte Car
   assert.match(scenarioAsk('Why?', comparison).response.reply, /funded fractions/);
   assert.equal(scenarioAsk('Cut the budget by that percentage').response.intent, 'clarify');
   assert.equal(scenarioAsk('Cut the budget by 120%').response.intent, 'clarify');
+});
+
+test('follow-ups answer the user’s goal across unrelated subjects and can switch topics', () => {
+  const more = ask('tell me more', ask('hello'));
+  assert.match(more.response.reply, /plan.*compare.*draft/);
+  assert.equal(more.readSite, undefined);
+  for (const [q, expected] of [
+    ['I need more applicants for my event marketing team', /event marketing job post.*pay/i],
+    ['Help me plan my aquarium move', /aquarium move.*owner.*due date/i],
+    ['Compare leasing a van versus buying a trailer', /leasing a van and buying a trailer.*constraint/i],
+    ['Draft an invitation to the neighborhood picnic', /neighborhood picnic.*Hi \[name/i],
+    ['My ceramic glaze is crawling', /ceramic glaze is crawling.*tried/i],
+  ] as const) {
+    const first = ask(q, more);
+    const next = ask('Tell me more', first);
+    assert.match(next.response.reply, expected);
+    assert.doesNotMatch(next.response.reply, /server revision|postgres|funding levels|P90/i);
+  }
+  const hiring = ask('I need applicants for my event marketing team');
+  assert.match(ask('Our shifts are weekends', hiring).response.reply, /event marketing.*Our shifts are weekends/i);
+  const shift = ask('Our shifts are weekends and pay $24 per hour', hiring);
+  assert.match(shift.response.reply, /shift is weekends and pays \$24 per hour/i);
+  assert.doesNotMatch(shift.response.reply, /what pay range/i);
+  assert.match(ask('tell me more', ask('Help me plan a picnic', hiring)).response.reply, /picnic/i);
+  assert.equal(ask('What is 4 + 6?', hiring).response.reply, 'Computed on CPU: 10');
 });

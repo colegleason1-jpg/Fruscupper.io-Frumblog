@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node --import tsx server.ts",
-    "start": "node build/server.mjs",
+    "dev": "node --import tsx server.ts --dispatch-edition editions",
+    "start": "node build/server.mjs --dispatch-edition editions",
     "build": "vite build && node scripts/build-server.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist build",
@@ -15,7 +15,9 @@
     "backtest:dialogue": "node --import tsx scripts/dialogue-backtest.mjs",
     "gauges": "npm run lint && npm test && npm run build && node --import tsx --test checks/*.test.mjs",
     "release:verify": "bash scripts/release.sh",
-    "release:publish": "bash scripts/release.sh --publish"
+    "release:publish": "bash scripts/release.sh --publish",
+    "release:live": "node scripts/verify-live.mjs",
+    "backtest:memory": "node --import tsx scripts/memory-probe.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
