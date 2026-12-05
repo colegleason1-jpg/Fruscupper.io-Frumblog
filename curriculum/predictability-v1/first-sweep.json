@@ -1,0 +1,4189 @@
+{
+  "corpus_sha256": "916448fff56522d5d68854dccea454bf02fd7576bb08603b038ce8ddfdba14cf",
+  "data_sha256": "4ba80529af0e3b640551c3a98e2817ab993819713796d0f30f1eebd4c6f04ede",
+  "dispatches_revision": "adf3b525568b8d3db87fc7e87e294a7ecda9d6f8",
+  "dispatches_sha256": "fda6b53b798fe5ab133b067188ac93acc7e2c1e7ef2e9bad95006454bad9ce26",
+  "pipeline": "theta-predictability-v1",
+  "probes_sha256": "edfcbb77a81f6fe00901a5bb3f2cb6ef2ba49ed9aaf574c8e60e377c8f31f215",
+  "record": {
+    "fuzzy": {
+      "grid": [
+        {
+          "bits_per_event": 3.900517731316023,
+          "events": 25,
+          "nats": 67.59082170464438,
+          "perplexity": 14.933886137230283,
+          "temperature": 0.02
+        },
+        {
+          "bits_per_event": 3.286208281907435,
+          "events": 25,
+          "nats": 56.94565013342201,
+          "perplexity": 9.755449045293897,
+          "temperature": 0.04
+        },
+        {
+          "bits_per_event": 4.462905091669562,
+          "events": 25,
+          "nats": 77.33625203493452,
+          "perplexity": 22.05303163146361,
+          "temperature": 0.08
+        },
+        {
+          "bits_per_event": 5.70794338758074,
+          "events": 25,
+          "nats": 98.91112164743431,
+          "perplexity": 52.27116423169431,
+          "temperature": 0.16
+        },
+        {
+          "bits_per_event": 6.441537377821883,
+          "events": 25,
+          "nats": 111.62333679771854,
+          "perplexity": 86.9152470419183,
+          "temperature": 0.32
+        },
+        {
+          "bits_per_event": 6.825583289349226,
+          "events": 25,
+          "nats": 118.27834531723732,
+          "perplexity": 113.42409114493516,
+          "temperature": 0.64
+        },
+        {
+          "bits_per_event": 7.021239207967322,
+          "events": 25,
+          "nats": 121.66880402598733,
+          "perplexity": 129.8983421440251,
+          "temperature": 1.28
+        }
+      ],
+      "temperature": 0.04
+    },
+    "study": {
+      "grid": [
+        {
+          "bits_per_event": 14.159374734172216,
+          "events": 25,
+          "nats": 245.3632668870799,
+          "perplexity": 18297.70050524654,
+          "temperature": 0.02
+        },
+        {
+          "bits_per_event": 7.201559727214449,
+          "events": 25,
+          "nats": 124.7935205138186,
+          "perplexity": 147.19243621310997,
+          "temperature": 0.04
+        },
+        {
+          "bits_per_event": 4.006105400926484,
+          "events": 25,
+          "nats": 69.42051659195404,
+          "perplexity": 16.067854539964742,
+          "temperature": 0.08
+        },
+        {
+          "bits_per_event": 3.5011386722940205,
+          "events": 25,
+          "nats": 60.67010998624977,
+          "perplexity": 11.322641566122412,
+          "temperature": 0.16
+        },
+        {
+          "bits_per_event": 4.750678052969313,
+          "events": 25,
+          "nats": 82.32297745409224,
+          "perplexity": 26.921335087087886,
+          "temperature": 0.32
+        },
+        {
+          "bits_per_event": 5.879156409344421,
+          "events": 25,
+          "nats": 101.87801723020043,
+          "perplexity": 58.85758363486293,
+          "temperature": 0.64
+        },
+        {
+          "bits_per_event": 6.535210726723841,
+          "events": 25,
+          "nats": 113.24657223984354,
+          "perplexity": 92.74584378997427,
+          "temperature": 1.28
+        }
+      ],
+      "temperature": 0.16
+    }
+  },
+  "routes_sha256": "d4ff5e80c6b60b2ae6e7f62333f4dd4f1559d866dd28b5f1c454c0e91e9ef6f1",
+  "text": {
+    "curriculum": {
+      "configurations": 200,
+      "grid": [
+        {
+          "bits_per_event": 3.53534559692484,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7895.558791324999,
+          "order": 1,
+          "perplexity": 11.59431431639392,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.5054271658428267,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7828.741354365593,
+          "order": 1,
+          "perplexity": 11.356348839550307,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.4880462898606024,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7789.924292666802,
+          "order": 1,
+          "perplexity": 11.22035401212338,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.472661829646655,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7755.565866662373,
+          "order": 1,
+          "perplexity": 11.101339272916322,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.4811623307181994,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7774.550207549578,
+          "order": 1,
+          "perplexity": 11.16694253638677,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.535635326788383,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7896.20585088636,
+          "order": 1,
+          "perplexity": 11.596642983465236,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.509692134109785,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7838.266394215782,
+          "order": 1,
+          "perplexity": 11.389970726969066,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.495413202356763,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7806.376967272243,
+          "order": 1,
+          "perplexity": 11.277795652618352,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.48498273278156,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7783.082388710029,
+          "order": 1,
+          "perplexity": 11.196552915510498,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.4967049342861323,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7809.261818303452,
+          "order": 1,
+          "perplexity": 11.287897865508908,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.5386562016232816,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7902.952431724432,
+          "order": 1,
+          "perplexity": 11.620950760595623,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.5195527108414537,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7860.288219569713,
+          "order": 1,
+          "perplexity": 11.468085899434664,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.510912489366655,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7840.991838281364,
+          "order": 1,
+          "perplexity": 11.399609417574048,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.5103060104811648,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7839.637376725966,
+          "order": 1,
+          "perplexity": 11.39481826681037,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.5300642144524437,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7883.763773082213,
+          "order": 1,
+          "perplexity": 11.551947730700665,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.5462331163103853,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7919.8741084682615,
+          "order": 1,
+          "perplexity": 11.682143579212832,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.538087723693623,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7901.682838471909,
+          "order": 1,
+          "perplexity": 11.616372556295794,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.5390352111745407,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7903.798881417228,
+          "order": 1,
+          "perplexity": 11.624004094671212,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.556384331095396,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7942.54502166219,
+          "order": 1,
+          "perplexity": 11.764632348400633,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.592965181324169,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 8024.241773987949,
+          "order": 1,
+          "perplexity": 12.066749385413692,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.892085294758185,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6458.952554497658,
+          "order": 2,
+          "perplexity": 7.423426685301461,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.791875579049251,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6235.152170588917,
+          "order": 2,
+          "perplexity": 6.925295246873585,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.745178961478952,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6130.863670561362,
+          "order": 2,
+          "perplexity": 6.704728724862015,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.709605412312218,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6051.416544060814,
+          "order": 2,
+          "perplexity": 6.541427095424007,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.741073509608597,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6121.694881904451,
+          "order": 2,
+          "perplexity": 6.685676317814236,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.874960134162787,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6420.706587141747,
+          "order": 2,
+          "perplexity": 7.335829632643763,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.7889102250893325,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6228.529585643335,
+          "order": 2,
+          "perplexity": 6.911075428767222,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.749276886548887,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6140.015649462734,
+          "order": 2,
+          "perplexity": 6.723800346853047,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.720891801886485,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6076.622666060014,
+          "order": 2,
+          "perplexity": 6.592802219263762,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.7499433885565696,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6141.504161870339,
+          "order": 2,
+          "perplexity": 6.726907352586379,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.867913593139236,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6404.96940462264,
+          "order": 2,
+          "perplexity": 7.300086673558042,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.8025055145728808,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6258.892220486108,
+          "order": 2,
+          "perplexity": 6.97651002928245,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7747925018970028,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6197.000189037342,
+          "order": 2,
+          "perplexity": 6.8437758168090115,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7622513517672966,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6168.991784923737,
+          "order": 2,
+          "perplexity": 6.784541642517186,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7977830789057188,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6248.34550944299,
+          "order": 2,
+          "perplexity": 6.953710854353233,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.877110842693697,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6425.509807982045,
+          "order": 2,
+          "perplexity": 7.346773731558724,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.8390263748570703,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6340.454996055887,
+          "order": 2,
+          "perplexity": 7.155370025091468,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.829093681618044,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6318.2721114481865,
+          "order": 2,
+          "perplexity": 7.106275798838296,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.844226309035896,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6352.0681141781015,
+          "order": 2,
+          "perplexity": 7.181206800370642,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.900126188572128,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6476.910445205148,
+          "order": 2,
+          "perplexity": 7.464916839509788,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.3920960650835514,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5342.316500200956,
+          "order": 3,
+          "perplexity": 5.2491945361169075,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.2403760367604115,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 5003.477093810579,
+          "order": 3,
+          "perplexity": 4.725202103575946,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.197980385695158,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4908.794029226066,
+          "order": 3,
+          "perplexity": 4.58836571489523,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1888024849412053,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4888.296837933987,
+          "order": 3,
+          "perplexity": 4.559268852194844,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.27288590533739,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5076.082040515381,
+          "order": 3,
+          "perplexity": 4.832889152337645,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.3449659730422683,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5237.059912874333,
+          "order": 3,
+          "perplexity": 5.080484102019909,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.218265990306872,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4954.098280094406,
+          "order": 3,
+          "perplexity": 4.653338025045568,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.1826404979136544,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4874.535147736081,
+          "order": 3,
+          "perplexity": 4.539836995368367,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.177364734176855,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4862.752677929091,
+          "order": 3,
+          "perplexity": 4.523265670954657,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.2519327426616966,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5029.28691872756,
+          "order": 3,
+          "perplexity": 4.763205335297627,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.320615070071574,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5182.6765489977715,
+          "order": 3,
+          "perplexity": 4.995451472920104,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.2246929958541095,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4968.451841509879,
+          "order": 3,
+          "perplexity": 4.674114241299284,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.200996553789505,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4915.530098405314,
+          "order": 3,
+          "perplexity": 4.5979684088155075,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.2092177881591657,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4933.890747321612,
+          "order": 3,
+          "perplexity": 4.624244846058366,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.284693309355183,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5102.451754604013,
+          "order": 3,
+          "perplexity": 4.872605117642978,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.329734383931453,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5203.042896994937,
+          "order": 3,
+          "perplexity": 5.0271278631962,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2708226706208916,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 5071.474176713158,
+          "order": 3,
+          "perplexity": 4.825982455058877,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2651148444094753,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 5058.726773047134,
+          "order": 3,
+          "perplexity": 4.806926833859173,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2999533122173546,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 5136.532227488719,
+          "order": 3,
+          "perplexity": 4.924418289214414,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.392591019211122,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5343.421891259935,
+          "order": 3,
+          "perplexity": 5.250995718039732,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.249435297389069,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5023.709323712436,
+          "order": 4,
+          "perplexity": 4.75496689694596,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.05219661932706,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4583.212196665956,
+          "order": 4,
+          "perplexity": 4.147369594525021,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.015509113561908,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4501.2772483746785,
+          "order": 4,
+          "perplexity": 4.043232353033557,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0296463153879,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4532.850147007003,
+          "order": 4,
+          "perplexity": 4.083047398628108,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1528380455943736,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4807.9767284920845,
+          "order": 4,
+          "perplexity": 4.447017387703329,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.147291982723022,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4795.590594163596,
+          "order": 4,
+          "perplexity": 4.429954812486788,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9909282238386874,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4446.38025043434,
+          "order": 4,
+          "perplexity": 3.974926610032728,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.960956948848419,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4379.444796106349,
+          "order": 4,
+          "perplexity": 3.8932013187186048,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9768073685343501,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4414.843858819284,
+          "order": 4,
+          "perplexity": 3.9362104825180566,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.086587190020298,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4660.01735342683,
+          "order": 4,
+          "perplexity": 4.247421223159806,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.0814532534513988,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4648.551629101057,
+          "order": 4,
+          "perplexity": 4.232333323504237,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9672014522481864,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4393.390771786457,
+          "order": 4,
+          "perplexity": 3.9100890169412508,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9486530705085714,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4351.9662958776635,
+          "order": 4,
+          "perplexity": 3.860139727718955,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.975114590530513,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4411.063343482514,
+          "order": 4,
+          "perplexity": 3.931594660885709,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.0806892797592402,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4646.8454312100475,
+          "order": 4,
+          "perplexity": 4.2300927007391875,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.0640891926040954,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4609.772120983015,
+          "order": 4,
+          "perplexity": 4.181698920519246,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.9949122465558369,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4455.277848908614,
+          "order": 4,
+          "perplexity": 3.985918596244332,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.9938415818054507,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4452.886711677271,
+          "order": 4,
+          "perplexity": 3.982961630799195,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.0441408321443175,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4565.2210442968435,
+          "order": 4,
+          "perplexity": 4.124275856630896,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.162124269957981,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4828.715841091449,
+          "order": 4,
+          "perplexity": 4.475733915491927,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.322876107884699,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5187.72617045443,
+          "order": 5,
+          "perplexity": 5.003286642409891,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0596141147668563,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4599.777839181991,
+          "order": 5,
+          "perplexity": 4.168747857306061,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0181780785484746,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4507.2379018343445,
+          "order": 5,
+          "perplexity": 4.050719197625903,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.035818490078701,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4546.634589519198,
+          "order": 5,
+          "perplexity": 4.100553015852903,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.171639149245864,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4849.965613355635,
+          "order": 5,
+          "perplexity": 4.505349882847171,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.145160102244616,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4790.829422393578,
+          "order": 5,
+          "perplexity": 4.423413471786252,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9490122610715044,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4352.768483423174,
+          "order": 5,
+          "perplexity": 3.8611009137907293,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9166886179090519,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4280.579437701322,
+          "order": 5,
+          "perplexity": 3.7755546970223754,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.937780111125157,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4327.683495881502,
+          "order": 5,
+          "perplexity": 3.8311569012548623,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.0615276603064676,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4604.051399119391,
+          "order": 5,
+          "perplexity": 4.174280822528845,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.022049913646632,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4515.884949431164,
+          "order": 5,
+          "perplexity": 4.061604922437155,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.885835441498678,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4211.674415103496,
+          "order": 5,
+          "perplexity": 3.6956687257179883,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.8667154428002772,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4168.973335484974,
+          "order": 5,
+          "perplexity": 3.6470132541636624,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.8988534010518787,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4240.74768734166,
+          "order": 5,
+          "perplexity": 3.7291669885046113,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.01748803079807,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4505.696804243524,
+          "order": 5,
+          "perplexity": 4.048782183065589,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9658025317755494,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4390.26653441467,
+          "order": 5,
+          "perplexity": 3.9062994063095124,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.885536620445938,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4211.007052005517,
+          "order": 5,
+          "perplexity": 3.6949033323215166,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.8847430570361496,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4209.234770799945,
+          "order": 5,
+          "perplexity": 3.692871486552994,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.9401440371281597,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4332.962899612578,
+          "order": 5,
+          "perplexity": 3.8374395840355024,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.0690501732952913,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4620.851579450678,
+          "order": 5,
+          "perplexity": 4.196103237651024,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.5403817889299556,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7906.806220740493,
+          "order": 1,
+          "perplexity": 11.634858732740302,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.5095439760514715,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7837.935509829023,
+          "order": 1,
+          "perplexity": 11.3888010901073,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.4916360926257624,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7797.94147175284,
+          "order": 1,
+          "perplexity": 11.248307952820955,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.4752074946208427,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7761.251151711789,
+          "order": 1,
+          "perplexity": 11.120945105995622,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.482604369286943,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7777.770741437065,
+          "order": 1,
+          "perplexity": 11.178109977859199,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 3.541196506085721,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7908.625745034594,
+          "order": 1,
+          "perplexity": 11.641431012930129,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.5143156773542525,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7848.592246812112,
+          "order": 1,
+          "perplexity": 11.42653181330466,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.4994635795745577,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7815.422756594215,
+          "order": 1,
+          "perplexity": 11.309502637018548,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.487890705914989,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7789.576823895814,
+          "order": 1,
+          "perplexity": 11.21914404551815,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.4983766218108907,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7812.995231846934,
+          "order": 1,
+          "perplexity": 11.300985021291945,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.5447084023960826,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7916.4689340601935,
+          "order": 1,
+          "perplexity": 11.669803814122666,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.524683149302767,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7871.746131501097,
+          "order": 1,
+          "perplexity": 11.50894072097663,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.515435033443966,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7851.092127395908,
+          "order": 1,
+          "perplexity": 11.435400854073771,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.513596673736958,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7846.986481498401,
+          "order": 1,
+          "perplexity": 11.420838530553523,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.531981439858846,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 7888.045551340509,
+          "order": 1,
+          "perplexity": 11.567309543018178,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.5527941061359023,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 7934.526899681012,
+          "order": 1,
+          "perplexity": 11.73539182029646,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.5437901808240326,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 7914.418251260783,
+          "order": 1,
+          "perplexity": 11.662378782479529,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.5441128877365893,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 7915.138959132361,
+          "order": 1,
+          "perplexity": 11.664987754642224,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.5601457928486804,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 7950.945570236623,
+          "order": 1,
+          "perplexity": 11.795345667397982,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.595191607441887,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 8029.214096445554,
+          "order": 1,
+          "perplexity": 12.085385664071579,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.8817584830353535,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6435.889477112668,
+          "order": 2,
+          "perplexity": 7.370479517891465,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.787153148978045,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6224.60547204336,
+          "order": 2,
+          "perplexity": 6.902663468188141,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.740707728578563,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6120.877975735532,
+          "order": 2,
+          "perplexity": 6.6839814457092,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.7044628668427912,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6039.931593303458,
+          "order": 2,
+          "perplexity": 6.518151419238317,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.7352407788058217,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6108.668526289503,
+          "order": 2,
+          "perplexity": 6.658701089881478,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.865624691725368,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6399.8575548231565,
+          "order": 2,
+          "perplexity": 7.288513936211835,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.784855919598169,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6219.475023229035,
+          "order": 2,
+          "perplexity": 6.891680978560893,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.7454910973618176,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6131.56076993863,
+          "order": 2,
+          "perplexity": 6.706179490803865,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.7164864099993964,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6066.784015300216,
+          "order": 2,
+          "perplexity": 6.572701243162848,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.744892611759401,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6130.224159943909,
+          "order": 2,
+          "perplexity": 6.703398085596453,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.859117690505649,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6385.325337455157,
+          "order": 2,
+          "perplexity": 7.255714505600253,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7986841724924143,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6250.357939966452,
+          "order": 2,
+          "perplexity": 6.958055432596712,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7713861824650032,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6189.392786988507,
+          "order": 2,
+          "perplexity": 6.827636170743107,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7584710979058564,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6160.549267554261,
+          "order": 2,
+          "perplexity": 6.766787566358426,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.7935961490522825,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6238.994754359325,
+          "order": 2,
+          "perplexity": 6.93355933802697,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.868123523389575,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 6405.438246094622,
+          "order": 2,
+          "perplexity": 7.301149005155852,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.8346008948239043,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 6330.571482033356,
+          "order": 2,
+          "perplexity": 7.133454493316972,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.825409748644213,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 6310.044709464209,
+          "order": 2,
+          "perplexity": 7.088153016662324,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.8407585560375455,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 6344.323511303608,
+          "order": 2,
+          "perplexity": 7.163966326202207,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.896804983034989,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 6469.493129738348,
+          "order": 2,
+          "perplexity": 7.447751737331569,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.371232604475352,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5295.721711853866,
+          "order": 3,
+          "perplexity": 5.173829832422256,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.2336701747502645,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4988.500756619193,
+          "order": 3,
+          "perplexity": 4.7032896242010285,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.191889421216952,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4895.1909551233875,
+          "order": 3,
+          "perplexity": 4.569034769466428,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1832208865789657,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4875.831341475321,
+          "order": 3,
+          "perplexity": 4.541663715449917,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.2680313977263227,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5065.240370530003,
+          "order": 3,
+          "perplexity": 4.816654349815984,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.326774839304843,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5196.433286150873,
+          "order": 3,
+          "perplexity": 5.016825783484921,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.2130455127866564,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4942.439282112566,
+          "order": 3,
+          "perplexity": 4.636530074201956,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.177993177029458,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4864.156192056262,
+          "order": 3,
+          "perplexity": 4.525236450029102,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.1731585579688235,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4853.3589395726285,
+          "order": 3,
+          "perplexity": 4.510097299118555,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.248369987117821,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5021.330144747597,
+          "order": 3,
+          "perplexity": 4.751457045479951,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.3041644392373453,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5145.937022593615,
+          "order": 3,
+          "perplexity": 4.938813324368968,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.2203850318011327,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4958.830778301581,
+          "order": 3,
+          "perplexity": 4.660177905480013,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.197309760573499,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4907.296308584666,
+          "order": 3,
+          "perplexity": 4.586233345847679,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.206044998257971,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4926.804891494901,
+          "order": 3,
+          "perplexity": 4.614086333266269,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.282144365208252,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5096.759146111817,
+          "order": 3,
+          "perplexity": 4.864003831427812,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.313824031961066,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5167.509986299549,
+          "order": 3,
+          "perplexity": 4.971992196040408,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.266356265267801,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 5061.499263346304,
+          "order": 3,
+          "perplexity": 4.811064913805252,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2615653306269925,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 5050.799572160582,
+          "order": 3,
+          "perplexity": 4.795114718106993,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2971958048183265,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 5130.373830469351,
+          "order": 3,
+          "perplexity": 4.915014950001964,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.3905071529557684,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 5338.767950624906,
+          "order": 3,
+          "perplexity": 5.243416518310382,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.2160748661465584,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4949.2047982119275,
+          "order": 4,
+          "perplexity": 4.646276031849741,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0382356922314346,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4552.032975952486,
+          "order": 4,
+          "perplexity": 4.107429156330456,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0031288557185607,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4473.628168256759,
+          "order": 4,
+          "perplexity": 4.008684443901358,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.019133174967624,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4509.3709379752345,
+          "order": 4,
+          "perplexity": 4.053401752288374,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1445157187059367,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4789.3903076099405,
+          "order": 4,
+          "perplexity": 4.421438183678733,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1192003103291595,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4732.852894311759,
+          "order": 4,
+          "perplexity": 4.344530597766507,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9801549701772738,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4422.320125242751,
+          "order": 4,
+          "perplexity": 3.9453545939251073,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.951731422107733,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4358.841240735302,
+          "order": 4,
+          "perplexity": 3.8683850973409357,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9694036505191659,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4398.308985704156,
+          "order": 4,
+          "perplexity": 3.916062120288768,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.0810724601505206,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4647.7011957241775,
+          "order": 4,
+          "perplexity": 4.2312163643019405,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.0569909176875965,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4593.919400114946,
+          "order": 4,
+          "perplexity": 4.161174869831615,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9585171770044272,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4373.996004325309,
+          "order": 4,
+          "perplexity": 3.886623008236306,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9414523393043455,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4335.884757310982,
+          "order": 4,
+          "perplexity": 3.8409211290111456,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9695476406563583,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4398.630561788418,
+          "order": 4,
+          "perplexity": 3.9164529876904224,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.076613960615053,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4637.743938579642,
+          "order": 4,
+          "perplexity": 4.218160412979296,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.041368867260631,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4559.030359084719,
+          "order": 4,
+          "perplexity": 4.1163591648755,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.9867117305986546,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4436.9634708417425,
+          "order": 4,
+          "perplexity": 3.96332624933809,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.987124125602493,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4437.884480940695,
+          "order": 4,
+          "perplexity": 3.9644593298053468,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.0390010820692535,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4553.742336550228,
+          "order": 4,
+          "perplexity": 4.109608839857983,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.1583227081525433,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4820.225736259889,
+          "order": 4,
+          "perplexity": 4.463955694195957,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.285369231064771,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 5103.96130422231,
+          "order": 5,
+          "perplexity": 4.87488853245516,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0438177390172876,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4564.4994738846735,
+          "order": 5,
+          "perplexity": 4.123352323974032,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0039149989879017,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4475.3838779126645,
+          "order": 5,
+          "perplexity": 4.010869423388084,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.0235103536108454,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4519.1465795271515,
+          "order": 5,
+          "perplexity": 4.065718566233985,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1618175081880207,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4828.030743829174,
+          "order": 5,
+          "perplexity": 4.4747823366345125,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 2.1145347232726173,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4722.433144419975,
+          "order": 5,
+          "perplexity": 4.330503346800314,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9372151661324752,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4326.421792808551,
+          "order": 5,
+          "perplexity": 3.8296569521151067,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.9061920302772997,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4257.13719634679,
+          "order": 5,
+          "perplexity": 3.748184657326084,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.929057878315998,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4308.203957022206,
+          "order": 5,
+          "perplexity": 3.8080644035828612,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 2.055033025728029,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4589.546800421363,
+          "order": 5,
+          "perplexity": 4.155531539242755,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 1.99594678438637,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4457.588303159517,
+          "order": 5,
+          "perplexity": 3.9887778716267515,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.8765240298223422,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4190.879051169434,
+          "order": 5,
+          "perplexity": 3.6718930279952904,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.8585716840541444,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4150.78571444493,
+          "order": 5,
+          "perplexity": 3.626484503452276,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.89226065163481,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4226.023966791053,
+          "order": 5,
+          "perplexity": 3.71216452186611,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 2.0127279684885826,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4495.066060859448,
+          "order": 5,
+          "perplexity": 4.035445548597978,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 1.9417196256870077,
+          "events": 3222,
+          "mix": 0.0,
+          "nats": 4336.4816933927805,
+          "order": 5,
+          "perplexity": 3.8416327977923603,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.876709393160311,
+          "events": 3222,
+          "mix": 0.125,
+          "nats": 4191.293026859381,
+          "order": 5,
+          "perplexity": 3.672364838084222,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.8771944805419096,
+          "events": 3222,
+          "mix": 0.25,
+          "nats": 4192.376382315118,
+          "order": 5,
+          "perplexity": 3.673599830453299,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 1.9341086515351495,
+          "events": 3222,
+          "mix": 0.5,
+          "nats": 4319.483950957778,
+          "order": 5,
+          "perplexity": 3.821419531549936,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 2.0646095223010343,
+          "events": 3222,
+          "mix": 0.75,
+          "nats": 4610.934183814052,
+          "order": 5,
+          "perplexity": 4.183207385230239,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        }
+      ],
+      "next_best_nats_gap": 18.187621040044178,
+      "selected": {
+        "assisted": {
+          "mix": 0.25,
+          "order": 5,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        "standalone": {
+          "mix": 0.0,
+          "order": 5,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        "with_dispatches": {
+          "mix": 0.25,
+          "order": 5,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        "without_dispatches": {
+          "mix": 0.25,
+          "order": 5,
+          "source": "curriculum",
+          "strength": 2.0
+        }
+      }
+    },
+    "wikitext": {
+      "configurations": 200,
+      "grid": [
+        {
+          "bits_per_event": 4.260709166087893,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3374202.654387165,
+          "order": 1,
+          "perplexity": 19.16907964359788,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.219520460966743,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3341583.8971021743,
+          "order": 1,
+          "perplexity": 18.629544059069133,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.209871757802024,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3333942.7560243197,
+          "order": 1,
+          "perplexity": 18.50536591410967,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.210137959479953,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3334153.5703214835,
+          "order": 1,
+          "perplexity": 18.508780782689154,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.229882952970795,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3349790.3121995563,
+          "order": 1,
+          "perplexity": 18.76383680052081,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.207738595649404,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3332253.4312858693,
+          "order": 1,
+          "perplexity": 18.47802418511417,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.168113169012595,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3300872.6881918963,
+          "order": 1,
+          "perplexity": 17.97740859114101,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.15912746527548,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3293756.5992453345,
+          "order": 1,
+          "perplexity": 17.865785803406744,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.159745590495243,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3294246.113942528,
+          "order": 1,
+          "perplexity": 17.873442070711953,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.178205895178277,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3308865.466410437,
+          "order": 1,
+          "perplexity": 18.103614890567506,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.1579526507080065,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3292826.223038591,
+          "order": 1,
+          "perplexity": 17.851243269276708,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.121148710101463,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3263679.9121204647,
+          "order": 1,
+          "perplexity": 17.40160788395544,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.1136727848279255,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3257759.4688518317,
+          "order": 1,
+          "perplexity": 17.311667437693515,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.116298040919118,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3259838.4997657123,
+          "order": 1,
+          "perplexity": 17.343197965215147,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.135181588332637,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3274793.0327608483,
+          "order": 1,
+          "perplexity": 17.571696585887448,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.113458603226975,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3257589.8510491895,
+          "order": 1,
+          "perplexity": 17.30909754916987,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.081707133967275,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3232444.766585436,
+          "order": 1,
+          "perplexity": 16.932312722064164,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.07720565085914,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3228879.8867356116,
+          "order": 1,
+          "perplexity": 16.879563021082358,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.084824890066265,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3234913.8252549823,
+          "order": 1,
+          "perplexity": 16.968944098094383,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.107382013611804,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3252777.589988913,
+          "order": 1,
+          "perplexity": 17.23634545537244,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.3163039620036505,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3418230.092223599,
+          "order": 2,
+          "perplexity": 19.92218473715567,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.212320426670477,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3335881.941421297,
+          "order": 2,
+          "perplexity": 18.536801518262312,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.1927447985739095,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3320379.32584489,
+          "order": 2,
+          "perplexity": 18.286978257618166,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.195251381762147,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3322364.3755907193,
+          "order": 2,
+          "perplexity": 18.31877823895342,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.2408827149858634,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3358501.4034151416,
+          "order": 2,
+          "perplexity": 18.907447592827758,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.162734874019378,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3296613.4307455933,
+          "order": 2,
+          "perplexity": 17.91051447701916,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.069642776704591,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3222890.5856469143,
+          "order": 2,
+          "perplexity": 16.791308755437775,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.0513954257997185,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3208439.878626399,
+          "order": 2,
+          "perplexity": 16.58026805134819,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.051945239612368,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3208875.2951624137,
+          "order": 2,
+          "perplexity": 16.586588027107645,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.0890873421158895,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3238289.408159,
+          "order": 2,
+          "perplexity": 17.019153090651713,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.021565609933815,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3184816.617814391,
+          "order": 2,
+          "perplexity": 16.24096678345346,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.9413815932646346,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3121316.1273237444,
+          "order": 2,
+          "perplexity": 15.362931139097519,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.925979952477049,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3109119.0363697275,
+          "order": 2,
+          "perplexity": 15.19979490994361,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.927467381262538,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3110296.9825661387,
+          "order": 2,
+          "perplexity": 15.215474087224703,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.9596716809462835,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3135800.6790729216,
+          "order": 2,
+          "perplexity": 15.558937954848266,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.899671070377585,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3088284.124538494,
+          "order": 2,
+          "perplexity": 14.925124598371356,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.8354214398995112,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3037402.624475544,
+          "order": 2,
+          "perplexity": 14.275025720481747,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.8250952363044437,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3029224.947421794,
+          "order": 2,
+          "perplexity": 14.173215888081604,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.832325795670758,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3034951.0769592677,
+          "order": 2,
+          "perplexity": 14.244428107585728,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.865718818276628,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3061396.1641789135,
+          "order": 2,
+          "perplexity": 14.577978960549158,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.532607295700668,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3589528.168262759,
+          "order": 3,
+          "perplexity": 23.144657297232985,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.353019781069188,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3447306.6166517343,
+          "order": 3,
+          "perplexity": 20.435700343023242,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.3221318763764325,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3422845.418775972,
+          "order": 3,
+          "perplexity": 20.0028252108186,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.322091664443371,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3422813.573558196,
+          "order": 3,
+          "perplexity": 20.002267684081517,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.383626286731637,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3471544.964922423,
+          "order": 3,
+          "perplexity": 20.873871330527226,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.245514408420146,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3362169.401316677,
+          "order": 3,
+          "perplexity": 18.96824646154941,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.096007075204756,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3243769.383638656,
+          "order": 3,
+          "perplexity": 17.100979725080922,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.068439108185389,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3221937.3589998526,
+          "order": 3,
+          "perplexity": 16.777305282610232,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.067183094009668,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3220942.678020592,
+          "order": 3,
+          "perplexity": 16.762705271916513,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.1185421300080245,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3261615.671373842,
+          "order": 3,
+          "perplexity": 17.37019602467227,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.993888629423338,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3162898.2616291875,
+          "order": 3,
+          "perplexity": 15.93236608389963,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8744015596141943,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3068272.3267439995,
+          "order": 3,
+          "perplexity": 14.6659798743317,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.852151199007634,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3050651.4981699004,
+          "order": 3,
+          "perplexity": 14.4415250776387,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8530819207724125,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3051388.5688609034,
+          "order": 3,
+          "perplexity": 14.450844703649986,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8979138963302074,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3086892.557758467,
+          "order": 3,
+          "perplexity": 14.906957157618164,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.7903608533892914,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3001717.590673852,
+          "order": 3,
+          "perplexity": 13.8360560048744,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.7012708680367785,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2931164.156177928,
+          "order": 3,
+          "perplexity": 13.007491577464798,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6866947961046015,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2919620.861696449,
+          "order": 3,
+          "perplexity": 12.876733825030442,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.694974223463091,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2926177.626000423,
+          "order": 3,
+          "perplexity": 12.950844070816645,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.739856954463954,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2961721.809885265,
+          "order": 3,
+          "perplexity": 13.360081971542742,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.801116784830228,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3802170.1007748954,
+          "order": 4,
+          "perplexity": 27.87919085194558,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.5566565932338206,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3608573.6370824524,
+          "order": 4,
+          "perplexity": 23.53370550532512,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.516495128396524,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3576768.3868352245,
+          "order": 4,
+          "perplexity": 22.887613390910055,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.5098842386646805,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3571532.99507026,
+          "order": 4,
+          "perplexity": 22.782974958426657,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.573543070771364,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3621946.6215104754,
+          "order": 4,
+          "perplexity": 23.810781556454454,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.396316208658642,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3481594.552111069,
+          "order": 4,
+          "perplexity": 21.0582874320199,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.201623253935868,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3327410.481101302,
+          "order": 4,
+          "perplexity": 18.399864716812232,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.166850698580053,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3299872.8942800104,
+          "order": 4,
+          "perplexity": 17.96168384079999,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.161162164919645,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3295367.948124734,
+          "order": 4,
+          "perplexity": 17.89100052526339,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.216142020903263,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3338908.39380319,
+          "order": 4,
+          "perplexity": 18.585969249381737,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.051451371732891,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3208484.1841419498,
+          "order": 4,
+          "perplexity": 16.580911026147362,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.9029150273319684,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3090853.1260214667,
+          "order": 4,
+          "perplexity": 14.958722090807132,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8756250073007816,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3069241.2171964254,
+          "order": 4,
+          "perplexity": 14.678422330229306,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8741991025950218,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3068111.9940423616,
+          "order": 4,
+          "perplexity": 14.663921904938025,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.923557485367946,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3107200.601050377,
+          "order": 4,
+          "perplexity": 15.174293951022566,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.7813723929645957,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 2994599.3186112433,
+          "order": 4,
+          "perplexity": 13.750120845404124,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.675452804413838,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2910717.940439704,
+          "order": 4,
+          "perplexity": 12.77678367510116,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.65782076355695,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2896754.5186846815,
+          "order": 4,
+          "perplexity": 12.621581285866823,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6654905839852128,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2902828.5142189693,
+          "order": 4,
+          "perplexity": 12.688860259903503,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.715274772983174,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2942254.3318740316,
+          "order": 4,
+          "perplexity": 13.134367049600165,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 5.0691008054324165,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 4014395.896622749,
+          "order": 5,
+          "perplexity": 33.570004037386376,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.7703904793239875,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3777836.8788728095,
+          "order": 5,
+          "perplexity": 27.29170229940283,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.721718927213141,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3739292.1967732445,
+          "order": 5,
+          "perplexity": 26.386332342542484,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.706218870489104,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3727017.166842154,
+          "order": 5,
+          "perplexity": 26.10435976484465,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.764941208264341,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3773521.4130296395,
+          "order": 5,
+          "perplexity": 27.18881196972565,
+          "source": "curriculum",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.561851806035222,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3612687.9054216575,
+          "order": 5,
+          "perplexity": 23.618604257881085,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.331211711178743,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3430036.053362158,
+          "order": 5,
+          "perplexity": 20.129113219761138,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.289973094351538,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3397377.7692743535,
+          "order": 5,
+          "perplexity": 19.561879618942378,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.277792760800824,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3387731.7427102183,
+          "order": 5,
+          "perplexity": 19.397418518700324,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.330125004095035,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3429175.452512991,
+          "order": 5,
+          "perplexity": 20.113956715489074,
+          "source": "curriculum",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.137619351034785,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3276723.581188285,
+          "order": 5,
+          "perplexity": 17.601413078988312,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.967043361840315,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3141638.5676192488,
+          "order": 5,
+          "perplexity": 15.638642292690047,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.935339930364399,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3116531.5259345802,
+          "order": 5,
+          "perplexity": 15.2987293706079,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.929797763149817,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3112142.4924198445,
+          "order": 5,
+          "perplexity": 15.240071467226691,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.978458694730787,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3150678.763755215,
+          "order": 5,
+          "perplexity": 15.762873984499707,
+          "source": "curriculum",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8121717441874723,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3018990.387937633,
+          "order": 5,
+          "perplexity": 14.046820851956182,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6938904884272503,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2925319.378818548,
+          "order": 5,
+          "perplexity": 12.94111920671308,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.673609170731095,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2909257.903290128,
+          "order": 5,
+          "perplexity": 12.76046653013932,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6791598009548414,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2913653.638953936,
+          "order": 5,
+          "perplexity": 12.80965576088942,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.729598466292525,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2953597.759012809,
+          "order": 5,
+          "perplexity": 13.265420161490125,
+          "source": "curriculum",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.236207123858446,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3354798.641415208,
+          "order": 1,
+          "perplexity": 18.846270147772355,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.197186131801151,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3323896.5709278574,
+          "order": 1,
+          "perplexity": 18.343361419560964,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.18844989901777,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3316978.0466404804,
+          "order": 1,
+          "perplexity": 18.232618922680498,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.189927078817378,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3318147.876311212,
+          "order": 1,
+          "perplexity": 18.251296916730794,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.210867700158139,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3334731.4771528034,
+          "order": 1,
+          "perplexity": 18.518145219645753,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.186571901094746,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3315490.795262885,
+          "order": 1,
+          "perplexity": 18.208900435383207,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.148904649020001,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3285660.798194398,
+          "order": 1,
+          "perplexity": 17.739637806096706,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.140756662706277,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3279208.1265906896,
+          "order": 1,
+          "perplexity": 17.639731090146075,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.142483675306069,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3280575.807479298,
+          "order": 1,
+          "perplexity": 17.660859795878157,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.162029445445321,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3296054.7775087077,
+          "order": 1,
+          "perplexity": 17.901758988234285,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.140012507981559,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3278618.8047783948,
+          "order": 1,
+          "perplexity": 17.630634708712037,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.104969484697129,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3250867.0250687646,
+          "order": 1,
+          "perplexity": 17.20754627639923,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.098249878191704,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3245545.5367382527,
+          "order": 1,
+          "perplexity": 17.127585456226807,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.101879910602397,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3248420.284701141,
+          "order": 1,
+          "perplexity": 17.170735237204298,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.121744547629818,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3264151.776425535,
+          "order": 1,
+          "perplexity": 17.40879628632018,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 4.098699094710646,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3245901.2868050896,
+          "order": 1,
+          "perplexity": 17.13291935706825,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.068516828729136,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3221998.908581104,
+          "order": 1,
+          "perplexity": 16.77820913018415,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.064693514584629,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3218971.094141755,
+          "order": 1,
+          "perplexity": 16.733803738125797,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.073221245235372,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3225724.498393483,
+          "order": 1,
+          "perplexity": 16.833009704140153,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.096658274202424,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3244285.0906021707,
+          "order": 1,
+          "perplexity": 17.10870045206488,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.261264220440022,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3374642.2210872793,
+          "order": 2,
+          "perplexity": 19.176456066062297,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.162922987932525,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3296762.404646492,
+          "order": 2,
+          "perplexity": 17.912849992520325,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.145691939227753,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3283116.5424176697,
+          "order": 2,
+          "perplexity": 17.700177701210674,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.151530142111431,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3287740.0167969465,
+          "order": 2,
+          "perplexity": 17.77195073502694,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.2004574702201,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3326487.25673774,
+          "order": 2,
+          "perplexity": 18.38500253330219,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.116458638525667,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3259965.6825536424,
+          "order": 2,
+          "perplexity": 17.34512867893862,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.027915280382001,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3189845.1410121913,
+          "order": 2,
+          "perplexity": 16.31260497206141,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.011771697211748,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3177060.480275912,
+          "order": 2,
+          "perplexity": 16.131086373297457,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.0153865924802465,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3179923.2406134116,
+          "order": 2,
+          "perplexity": 16.171555982122477,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.055547055300725,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3211727.697328935,
+          "order": 2,
+          "perplexity": 16.62804964495507,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.9836088936763705,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3154757.3840682665,
+          "order": 2,
+          "perplexity": 15.819245574303954,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.9069354999674135,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3094037.0770750577,
+          "order": 2,
+          "perplexity": 15.000466887212415,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8933380553243953,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3083268.7913228804,
+          "order": 2,
+          "perplexity": 14.859751197019838,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.897551836909771,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3086605.830406315,
+          "order": 2,
+          "perplexity": 14.90321657008566,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.932457432245566,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3114248.7761798576,
+          "order": 2,
+          "perplexity": 15.268193094854128,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.869184023083039,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3064140.3794726604,
+          "order": 2,
+          "perplexity": 14.613035848291409,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.807553256334565,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3015332.847991802,
+          "order": 2,
+          "perplexity": 14.001924780129766,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.7987023882325963,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3008323.5400387985,
+          "order": 2,
+          "perplexity": 13.916286573747907,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.8082850498519836,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3015912.3805373674,
+          "order": 2,
+          "perplexity": 14.009028926646828,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.8440600688209905,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3044243.8528957143,
+          "order": 2,
+          "perplexity": 14.360758730446284,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.454639558563675,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3527782.826032382,
+          "order": 3,
+          "perplexity": 21.927045964803607,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.28260386615998,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3391541.8231077744,
+          "order": 3,
+          "perplexity": 19.462213088349163,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.254718260857952,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3369458.2497490956,
+          "order": 3,
+          "perplexity": 19.089643571130228,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.2590756965001155,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3372909.05343857,
+          "order": 3,
+          "perplexity": 19.14738802610794,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.325135621943682,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3425224.1885701614,
+          "order": 3,
+          "perplexity": 20.044515233476222,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.180580261922807,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3310745.809390814,
+          "order": 3,
+          "perplexity": 18.133434090801085,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.037028542506781,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3197062.247848843,
+          "order": 3,
+          "perplexity": 16.415975098428298,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.012255188664437,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3177443.3738458413,
+          "order": 3,
+          "perplexity": 16.13649330212989,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.0151678419772745,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3179750.0045395554,
+          "order": 3,
+          "perplexity": 16.169104134901485,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.070752700872541,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3223769.57290647,
+          "order": 3,
+          "perplexity": 16.804231965016005,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.9409235515626824,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3120953.388289865,
+          "order": 3,
+          "perplexity": 15.358054331472358,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.825884272826639,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3029849.8126786835,
+          "order": 3,
+          "perplexity": 14.18096960134619,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8060901145218144,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3014174.135487409,
+          "order": 3,
+          "perplexity": 13.987731609737658,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8108211196287747,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3017920.781730452,
+          "order": 3,
+          "perplexity": 14.03367663031713,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8594940971439864,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3056466.592656935,
+          "order": 3,
+          "perplexity": 14.515215612441018,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.7478323685139943,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 2968037.8155567315,
+          "order": 3,
+          "perplexity": 13.434142839136042,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.661924289191837,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2900004.2422752487,
+          "order": 3,
+          "perplexity": 12.65753255026348,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6493816136349992,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2890071.2645696015,
+          "order": 3,
+          "perplexity": 12.54796594414646,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.660987717263288,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2899262.5386376274,
+          "order": 3,
+          "perplexity": 12.649318172143907,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.709286628249292,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2937512.1133680753,
+          "order": 3,
+          "perplexity": 13.07996366682736,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.711369268311665,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3731095.9446527488,
+          "order": 4,
+          "perplexity": 26.197718449813546,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.47469341282617,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3543664.165416392,
+          "order": 4,
+          "perplexity": 22.233966074481444,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.437800529462792,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3514447.417659115,
+          "order": 4,
+          "perplexity": 21.672602925632308,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.436049117833548,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3513060.414336908,
+          "order": 4,
+          "perplexity": 21.64630865205566,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.504784434196871,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3567494.2838836107,
+          "order": 4,
+          "perplexity": 22.702581252666313,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.3210218747787845,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3421966.3701971653,
+          "order": 4,
+          "perplexity": 19.987441066557192,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.132493697186581,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3272664.398985064,
+          "order": 4,
+          "perplexity": 17.538989162841546,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.100768919839933,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3247540.4527685735,
+          "order": 4,
+          "perplexity": 17.15751748546164,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.09971316257233,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3246704.362147067,
+          "order": 4,
+          "perplexity": 17.144966289990606,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.1595088137539475,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3294058.602268337,
+          "order": 4,
+          "perplexity": 17.870508901894755,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 3.9893975977401364,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3159341.658623517,
+          "order": 4,
+          "perplexity": 15.882846605159633,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8454782573666124,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3045366.965356228,
+          "order": 4,
+          "perplexity": 14.374882489380914,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.820874008922643,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3025882.0117551656,
+          "order": 4,
+          "perplexity": 14.131806634051664,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.823693839707505,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3028115.1330850455,
+          "order": 4,
+          "perplexity": 14.15945507778339,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.877487752519462,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3070716.3894309783,
+          "order": 4,
+          "perplexity": 14.697386712405132,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.7308236861038244,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 2954568.0528719625,
+          "order": 4,
+          "perplexity": 13.27669070626662,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.628215166869402,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2873308.824779326,
+          "order": 4,
+          "perplexity": 12.365212833243962,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6128148168188807,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2861112.756004542,
+          "order": 4,
+          "perplexity": 12.23391978611914,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.62422250509921,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2870146.8981098696,
+          "order": 4,
+          "perplexity": 12.331039388273663,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6779953099779674,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2912731.438354925,
+          "order": 4,
+          "perplexity": 12.799320444258536,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 4.97787994431825,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3942154.9480603016,
+          "order": 5,
+          "perplexity": 31.51310366099827,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.686869981918011,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3711694.1141222785,
+          "order": 5,
+          "perplexity": 25.7565950719934,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.641386993016659,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3675674.5652870983,
+          "order": 5,
+          "perplexity": 24.95724867596243,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.630609190663392,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3667139.2515890165,
+          "order": 5,
+          "perplexity": 24.771497671231053,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.69431658475563,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3717591.3359417943,
+          "order": 5,
+          "perplexity": 25.88988379599153,
+          "source": "curriculum_and_dispatches",
+          "strength": 0.5
+        },
+        {
+          "bits_per_event": 4.484748301514315,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3551626.9788304446,
+          "order": 5,
+          "perplexity": 22.389467350586518,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.260230967375727,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3373823.9523211434,
+          "order": 5,
+          "perplexity": 19.162726873322786,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.221999491089986,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3343547.126624792,
+          "order": 5,
+          "perplexity": 18.661583333749345,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.214404890610113,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3337532.700363981,
+          "order": 5,
+          "perplexity": 18.563603593876685,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.271574410743045,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3382807.216662332,
+          "order": 5,
+          "perplexity": 19.31399107333828,
+          "source": "curriculum_and_dispatches",
+          "strength": 1.0
+        },
+        {
+          "bits_per_event": 4.073474841786696,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 3225925.330255802,
+          "order": 5,
+          "perplexity": 16.83596886619037,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.907489018244232,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 3094475.427304113,
+          "order": 5,
+          "perplexity": 15.006223215030813,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.878465389407502,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 3071490.6138274493,
+          "order": 5,
+          "perplexity": 14.707349716748189,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.8771953812351234,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 3070484.850519209,
+          "order": 5,
+          "perplexity": 14.694408495720017,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.9303888161039993,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 3112610.567655479,
+          "order": 5,
+          "perplexity": 15.246316400788192,
+          "source": "curriculum_and_dispatches",
+          "strength": 2.0
+        },
+        {
+          "bits_per_event": 3.7593172548776703,
+          "events": 1142520,
+          "mix": 0.0,
+          "nats": 2977133.093488887,
+          "order": 5,
+          "perplexity": 13.541515055922922,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.644338127118436,
+          "events": 1142520,
+          "mix": 0.125,
+          "nats": 2886077.1535124555,
+          "order": 5,
+          "perplexity": 12.504176366413592,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6263013109713915,
+          "events": 1142520,
+          "mix": 0.25,
+          "nats": 2871793.176233638,
+          "order": 5,
+          "perplexity": 12.348820217465624,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.6356572163244767,
+          "events": 1142520,
+          "mix": 0.5,
+          "nats": 2879202.4406180363,
+          "order": 5,
+          "perplexity": 12.429162786343246,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        {
+          "bits_per_event": 3.690220421342921,
+          "events": 1142520,
+          "mix": 0.75,
+          "nats": 2922412.9260157403,
+          "order": 5,
+          "perplexity": 12.908240175050814,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        }
+      ],
+      "next_best_nats_gap": 9034.142105327453,
+      "selected": {
+        "assisted": {
+          "mix": 0.25,
+          "order": 4,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        "standalone": {
+          "mix": 0.0,
+          "order": 4,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        "with_dispatches": {
+          "mix": 0.25,
+          "order": 4,
+          "source": "curriculum_and_dispatches",
+          "strength": 4.0
+        },
+        "without_dispatches": {
+          "mix": 0.25,
+          "order": 4,
+          "source": "curriculum",
+          "strength": 4.0
+        }
+      }
+    }
+  },
+  "training": {
+    "additional_dispatch_training_bytes": 16105,
+    "curriculum_training_bytes": 110174
+  }
+}
