@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { setTimeout as pause } from 'node:timers/promises';
 import { chromium } from 'playwright';
+import { curriculumUrl } from '../src/curriculum/version.ts';
 
 const sha = process.argv[2];
 if (!/^[0-9a-f]{40}$/.test(sha ?? '')) throw Error('Pass the full Git SHA expected on Frumscupper.io.');
@@ -39,7 +40,7 @@ try {
   const systemTransport = !!(process.env.HTTPS_PROXY || process.env.https_proxy || process.env.FRUM_SYSTEM_TRANSPORT === '1');
   await context.route('**/*', async route => {
     const req = route.request();
-    if (new URL(req.url()).origin !== origin || req.method() !== 'GET') return route.abort();
+    if ((new URL(req.url()).origin !== origin && req.url() !== curriculumUrl) || req.method() !== 'GET') return route.abort();
     if (!systemTransport) return route.continue();
     try {
       const upstream = await fetch(req.url(), { redirect: 'error', cache: 'no-store', signal: AbortSignal.timeout(35_000) });
@@ -108,6 +109,24 @@ try {
   } else {
     receipt.reading = { checked: false, reason: 'No public dispatch contains two substantive prose paragraphs.' };
   }
+  const education = catalog.posts.find(post => post.slug === 'the-education-of-a-swarm');
+  assert.ok(education, 'The public catalog must contain the swarm dispatch.');
+  await page.goto(origin + '/#dispatch/' + education.slug);
+  await page.getByRole('heading', {level:1, name:education.title, exact:true}).waitFor();
+  receipt.swarmDispatch = {slug:education.slug, title:education.title};
+  await page.goto(origin + '/#assistant');
+  await ask('Draft a message to send to my friend about theta-0', /your friend/i, /who will read/i);
+  await ask('My friend will I want them to try theta-0', /would you try theta-0/i, /\[|give me the recipient/i);
+  await ask('Tell me about plato', /Republic|Socrates/i);
+  await ask('Tell me a fact about plato', /Republic|Socrates/i);
+  await ask('A fact', /Republic|Socrates/i, /fact checker/i);
+  const fact = receipt.turns.at(-1).reply.split('\n\n')[0].trim();
+  await ask('Put that fact in the message', /would you try theta-0/i);
+  assert.ok(receipt.turns.at(-1).reply.includes(fact));
+  await ask('What is 15% of 200?', /Computed on CPU: 30/);
+  await ask('Back to the draft', /would you try theta-0/i);
+  assert.ok(receipt.turns.at(-1).reply.includes(fact));
+  await ask('Back to the calculation. Cut the budget by that percentage and compare P90', /15%.*at P50.*at P90/);
   const finalHealth = await read('/api/health');
   assert.equal(finalHealth.ok, true);
   assert.equal(finalHealth.revision, sha, 'The live commit changed during its gauge.');

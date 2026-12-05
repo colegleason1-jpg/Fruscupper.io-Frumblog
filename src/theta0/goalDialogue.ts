@@ -1,13 +1,27 @@
 import { cleanUtterance } from './dialogueMath';
 
 type HiringTerms = { pay?: string; shift?: string; city?: string; role?: string };
+interface DraftTerms { audience?: string; topic?: string; action?: string }
 export type Goal = {
   kind: 'goal';
   request: string;
   task: 'hiring' | 'draft' | 'compare' | 'plan' | 'open';
   detail?: string;
   hiring?: HiringTerms;
+  draft?: DraftTerms;
 };
+
+function draftTerms(text: string, prior: DraftTerms = {}): DraftTerms {
+  const event=/\b(?:invitation|invite)\s+to\s+((?:an?|the|our|my)\s+.+?(?:picnic|meeting|party|rehearsal|event|workshop))\b/i.exec(text);
+  const audience = /\b(?:to|for)\s+((?:(?:my|our|the|a|an)\s+)?[\p{L}][\p{L}'’ -]*?)(?=\s+(?:about|asking|inviting|to)\b|[,.!?]|$)/iu.exec(text);
+  const topic = /\babout\s+(.+?)(?=\s+(?:asking|inviting)\b|[.!?]?$)/i.exec(text);
+  const ask = /\b(?:want|need|would like)\s+(?:them|him|her|you|everyone|us)\s+to\s+(.+)|\b(?:asking|ask|invite|inviting)\s+(?:them|him|her|everyone)\s+to\s+(.+)/i.exec(text);
+  // A follow-up can contain an infinitive describing the action. Only the opening brief supplies an audience via "to".
+  const recipient = !event && !ask && !prior.audience && audience?.[1].replace(/^(?:send\s+to\s+)/i, '').trim();
+  const namedReader = !prior.audience && audience && ask && (audience.index < ask.index) ? audience[1].trim() : undefined;
+  return { audience: prior.audience || recipient || namedReader || undefined, topic: topic?.[1].trim() || event?.[1] || prior.topic,
+    action: (ask?.[1] || ask?.[2])?.trim().replace(/[.!?]+$/, '') || prior.action };
+}
 
 const pairs = /\b(?:compare|choose between|decide between)\s+(.+?)\s+(?:and|or|versus|vs\.?)\s+(.+)|^(.+?)\s+(?:versus|vs\.?)\s+(.+)$/i;
 const payPhrase = /\$\d+(?:[,.]\d+)*(?:\s*(?:[-–]|to)\s*\$?\d+(?:[,.]\d+)*)?(?:\s*(?:\/\s*(?:hours?|hr)|(?:an?|per) hour))?/i;
@@ -32,7 +46,8 @@ export function goalFor(request: string): Goal | undefined {
   else if (pairs.test(text)) task = 'compare';
   else if (/\b(?:help (?:me |us )?(?:plan|organize)|plan (?:a|an|my|our)|make (?:a|me a) plan|organize (?:a|an|my|our))\b/i.test(text)) task = 'plan';
   else return;
-  return { kind: 'goal', task, request: text, ...(task === 'hiring' && { hiring: hiringTerms(text) }) };
+  return { kind: 'goal', task, request: text, ...(task === 'hiring' && { hiring: hiringTerms(text) }),
+    ...(task === 'draft' && { draft: draftTerms(text.replace(/\bto send to\b/i, 'to')) }) };
 }
 
 export function goalReply(goal: Goal, expand: boolean): string {
@@ -55,8 +70,17 @@ export function goalReply(goal: Goal, expand: boolean): string {
       : 'What matters most when choosing between ' + left + ' and ' + right + '? Give me one priority and anything that rules an option out.';
   }
   if (task === 'draft') {
-    if (!expand) return 'For “' + subject + '”, who will read it, and what do you want them to do after reading it?';
-    return 'Draft for “' + subject + '”. “Hi [name], I’m writing about [subject]. Could you [requested action] by [date]? Thank you, [sender].”' + context + ' Give me the recipient and the specific ask so we can replace the brackets.';
+    const { audience, topic, action } = goal.draft ?? draftTerms(subject);
+    if (!audience && !action) {
+      if (expand && topic) return 'For '+topic+', start with “Hi [name], would you join us for '+topic+'?” Who should receive the invitation?';
+      return 'Who will read the message, and what would you like them to do?';
+    }
+    if (!audience) return 'Who should receive the message?';
+    if (!action) return 'What would you like ' + audience.replace(/^my /i, 'your ').replace(/^our /i, 'your ') + ' to do' + (topic ? ' about ' + topic : '') + '?';
+    const greeting = /\b(?:friend|sister|brother)\b/i.test(audience) ? 'Hey' : /\bteam\b/i.test(audience) ? 'Hi team' :
+      /^[A-Z][\p{L}’'-]*(?: [A-Z][\p{L}’'-]*)?$/u.test(audience) ? 'Hi ' + audience : 'Hi';
+    const contextLine = topic && !action.toLowerCase().includes(topic.toLowerCase()) ? ' I’m writing about ' + topic + '.' : '';
+    return greeting + '!' + contextLine + ' Would you ' + action + '?';
   }
   if (task === 'plan' && detail) return 'For “' + subject + '”, use “' + detail + '” as the planning constraint. Work backward from that point: confirm the last handoff, identify what must be ready before it, then pick one thing you can arrange today. What part is already in place?';
   if (task === 'plan') return 'For “' + subject + '”, ' + (expand
@@ -67,6 +91,16 @@ export function goalReply(goal: Goal, expand: boolean): string {
 
 export function addGoalDetail(goal: Goal, input: string): Goal | undefined {
   const text = cleanUtterance(input);
+  if (goal.task === 'draft' && !input.includes('?')) {
+    const prior = goal.draft ?? draftTerms(goal.request);
+    const next = draftTerms(text, prior);
+    if (!prior.audience) {
+      const person = /^(?:(?:actually[, ]+)?(?:my|our|the) [\p{L}][\p{L}'’ -]*?)(?=\s+(?:will|and|wants?)\b|[,.!]|$)/iu.exec(text);
+      if (person) next.audience = person[0].replace(/^actually[, ]+/i,'');
+      else if (/^[A-Z][\p{L}'’-]*(?: [A-Z][\p{L}'’-]*)?$/u.test(text)) next.audience = text;
+    }
+    if (next.action !== prior.action || next.audience !== prior.audience || next.topic !== prior.topic) return {...goal, draft:next};
+  }
   if (input.includes('?') || /^(?:i (?:need|want|would like)|we (?:need|want))\b/i.test(text)) return;
   const answer = text.replace(/^(?:actually|instead),?\s+/i, '');
   const detailPrefix = /^(?:my |our |we |i |the (?:date|goal|deadline|budget|pay|role|recipient|audience)|by |on |in |at |about |it(?:'s| is) |\$|[0-9])/i;

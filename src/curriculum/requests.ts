@@ -1,6 +1,6 @@
 import type { DialogueTurn } from '../theta0/conversation';
 
-type Operation = 'summary' | 'explanation' | 'revision' | 'limits' | 'sources' | 'connections' | 'path' | 'apply';
+type Operation = 'summary' | 'explanation' | 'revision' | 'limits' | 'sources' | 'connections' | 'path' | 'apply' | 'fact';
 export interface Request { operation: Operation; query: string; previousId?: string; inputs?: string; priorValues?: Record<string,number|string> }
 const idPattern = /\b(?:AST|DIA|GYM|HAR|LAN|MUS|NUM|PLN|SOL|X)\d{2}\b/gi;
 
@@ -9,9 +9,12 @@ export function curriculumRequest(text: string, previous?: DialogueTurn): Reques
   const previousId = subject.startsWith('curriculum-') ? subject.slice(11).toUpperCase() : undefined;
   const prompt = text.trim().replace(/[?!\.]+$/, '');
   const ids = prompt.match(idPattern) ?? [];
+  const fact = /^(?:(?:please\s+)?(?:tell|give|show)\s+(?:me|us)\s+(?:one |a |an |another )?(?:(?:specific|interesting|verified)\s+)?fact\s+(?:about|on)|what(?:'s| is) (?:one|a) fact about)\s+(.+)$/i.exec(prompt);
+  if (fact) return {operation:'fact',query:fact[1]};
   const apply=/^apply\s+([a-z]+\d{2})(?:\s+(.*))?$/i.exec(prompt);
   if (apply) return {operation:'apply',query:apply[1].toUpperCase(),inputs:apply[2]??''};
   if (previousId) {
+    if (/^(?:(?:a|one|the) fact|give me a fact)$/i.test(prompt)) return {operation:'fact',query:previousId,previousId};
     const change=/^(?:now|change|update)\s+(.*=.*)$/i.exec(prompt);
     if (change && previous?.trace[1]==='apply') {
       const saved=previous.trace.find(item=>item.startsWith('inputs '));

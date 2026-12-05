@@ -1,8 +1,9 @@
 // Two prompts in the 4 December 2026 status gauge acquired an explicitly new product meaning.
 // Keep every status, storage, freshness and browser assertion, and pin the exact historical test blobs.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { dirname, join, resolve } from 'node:path';
 
 const [base, logicalPath, archivePath] = process.argv.slice(2);
 const migrations = {
@@ -15,4 +16,18 @@ if (row && execFileSync('git', ['rev-parse', base + ':' + logicalPath], { encodi
   assert.equal(source.split(row[1]).length, 2, 'Expected exactly one versioned status prompt');
   writeFileSync(archivePath, source.replace(row[1], row[2]));
   console.log('Previous status contract: replaying the unchanged assertions with an explicit site-status request (' + row[0] + ').');
+}
+
+// This revision's six-post assertions describe the edition that was published at that revision.
+// Mount its exact Markdown files while its archived browser suite exercises the candidate server.
+if (logicalPath === 'checks/browser.test.mjs' &&
+    execFileSync('git', ['rev-parse', base + ':' + logicalPath], {encoding:'utf8'}).trim() === 'ea3e47abb4c8e6a2c1c56e10f7dedd6bad598802') {
+  const directory = resolve(dirname(archivePath), 'historical-edition');
+  mkdirSync(directory, {recursive:true});
+  const names = execFileSync('git', ['ls-tree', '--name-only', base + ':editions'], {encoding:'utf8'}).trim().split('\n');
+  for (const name of names) writeFileSync(join(directory,name),execFileSync('git',['show',base + ':editions/' + name]));
+  const original = readFileSync(archivePath,'utf8');
+  const mount = "args.push('--dispatch-edition', 'editions');";
+  assert.equal(original.split(mount).length,2);
+  writeFileSync(archivePath,original.replace(mount,"args.push('--dispatch-edition', " + JSON.stringify(directory) + ");"));
 }

@@ -11,7 +11,7 @@ import {
 import type { BlogPost } from '../types/blog';
 import { runTheta0Turn, type Theta0Action } from '../theta0/engine';
 import { chooseAlternative, withSiteStatus, type DialogueTurn } from '../theta0/conversation';
-import { curriculumRequest } from '../curriculum/requests';
+import { runWorkbenchTurn } from '../curriculum/workbenchTurn';
 import { readPublicSiteStatus } from '../theta0/siteStatus';
 import { calculate } from '../theta0/dialogueMath';
 import {
@@ -268,29 +268,17 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
       azimuthDeg: (telemetry.orientation.azimuthDeg + 60) % 360,
     });
 
-    const previous = turns.at(-1);
-    const study = curriculumRequest(trimmed, previous);
-    const continuing = previous?.focus?.kind === 'reading' && previous.focus.sources.some(s => s.post.id.startsWith('curriculum-')) && /^(?:continue|tell me more|go on)[.!?]?$/i.test(trimmed);
+    pendingStudy.current = true;
+    setStudyBusy(true);
     let result: DialogueTurn;
-    if (study || continuing) {
-      pendingStudy.current = true;
-      setStudyBusy(true);
-      try {
-        const { loadCurriculum } = await import('../curriculum/study');
-        const { answerCurriculum } = await import('../curriculum/answers');
-        const index = await loadCurriculum();
-        result = study ? answerCurriculum(index, study, taxonomy.name) : runTheta0Turn(trimmed, index.posts, taxonomy, previous);
-      } catch {
-        result = { label: 'Curriculum', alternatives: [], trace: [], response: { intent: 'clarify', reply: 'The curriculum could not be loaded. Try the question again.', matches: [], corrections: [], actions: [], taxonomyUsed: taxonomy.name } };
-      } finally {
-        pendingStudy.current = false;
-        setStudyBusy(false);
-      }
-    } else {
-      result = runTheta0Turn(trimmed, posts, taxonomy, previous, {
+    try {
+      result = await runWorkbenchTurn(trimmed, posts, taxonomy, turns, {
         options: monteCarloOptions, model: pinnArtifact, orientation: telemetry.orientation, budget: milpBudget,
         solver: { taxonomy, responseKind, calibration, telemetry },
       });
+    } finally {
+      pendingStudy.current = false;
+      setStudyBusy(false);
     }
     const proposal = buildStateProposal(trimmed, currentState);
     const id = 'query-' + ++nextTurnId.current;

@@ -18,6 +18,7 @@
     "release:publish": "bash scripts/release.sh --publish",
     "release:live": "node scripts/verify-live.mjs",
     "backtest:memory": "node --import tsx scripts/memory-probe.mjs",
+    "backtest:context": "node --import tsx scripts/context-transfer.mjs",
     "backtest:curriculum": "node --import tsx scripts/curriculum-trial.mjs"
   },
   "dependencies": {

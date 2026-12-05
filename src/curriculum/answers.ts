@@ -8,6 +8,28 @@ import type { Request } from './requests';
 const firstSentence = (text: string) => text.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? text;
 const idPattern = /\b(?:AST|DIA|GYM|HAR|LAN|MUS|NUM|PLN|SOL|X)\d{2}\b/gi;
 
+const contentWords = (text:string) => (text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) ?? [])
+  .filter(word => !['a','an','the','at','in','on','of','and','or','to','its','s'].includes(word));
+
+function groundedFact(index:CurriculumIndex, query:string): KnowledgeRecord | undefined {
+  const direct=index.data.records[query.toUpperCase()];
+  if (direct) return direct;
+  const title=query.trim().toLowerCase();
+  const topics=contentWords(query);
+  if (!topics.length) return;
+  let best:KnowledgeRecord|undefined, bestScore=0;
+  for (const {r} of index.docs) {
+    if (r.title.toLowerCase()===title) return r;
+    const tags=new Set(contentWords(r.title+' '+r.keywords));
+    const text=new Set(contentWords(r.explanation??r.reasoning??''));
+    const primary=new Set(contentWords(index.data.sources[r.source_ids[0]].title));
+    if (!topics.every(word=>tags.has(word)||text.has(word)||primary.has(word))) continue;
+    const score=topics.reduce((sum,w)=>sum+3*Number(tags.has(w))+2*Number(primary.has(w))+Number(text.has(w)),0);
+    if(score>bestScore){bestScore=score;best=r;}
+  }
+  return best;
+}
+
 function evidencePath(index: CurriculumIndex, left:string, right:string) {
   const records=index.data.records;
   if (!records[left] || !records[right] || left===right) return [];
@@ -36,6 +58,13 @@ export function answerCurriculum(index:CurriculumIndex, request:Request, taxonom
     return {label:'Curriculum',alternatives:[],trace:['Curriculum '+index.data.version,request.operation,...segments],
       focus: docs.length?startReading(docs.map(d=>({post:d.post,snippet:d.r.explanation??d.r.reasoning!}))):undefined,
       response:{intent:abstain?'clarify':'explain',reply,sources:docs.map(d=>d.post),matches:[],corrections:[],actions:[],taxonomyUsed:taxonomy}};
+  }
+  if (request.operation==='fact') {
+    const r=groundedFact(index,request.query);
+    if(!r)return turn('I could not find a sourced fact about “'+request.query+'” in this curriculum.',[],[],true);
+    const field=r.type==='inquiry'?'reasoning':'explanation';
+    const claim=firstSentence(r[field]!);
+    return turn(claim+'\n\nSource: '+index.data.sources[r.source_ids[0]].title+'.',[r.id],[field,r.source_ids[0]]);
   }
   if (request.operation==='apply') {
     const result=applyRule(request.query,request.inputs??'',request.priorValues);

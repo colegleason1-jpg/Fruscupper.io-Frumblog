@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { once } from 'node:events';
-import { cp, mkdtemp, rm } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +10,7 @@ import test from 'node:test';
 import { setTimeout as pause } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import { Pool } from 'pg';
+import { SEED_POSTS } from '../src/data/seedPosts.ts';
 
 async function availablePort() {
   const socket = createServer().listen(0, '127.0.0.1');
@@ -140,7 +141,11 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     }
 
     const feed = await get('/feed.json');
-    assert.equal(feed.items.length, 6);
+    const editions = (await readdir('editions')).filter(file => file.endsWith('.md')).map(file => file.slice(0, -3));
+    const expectedSlugs = [...SEED_POSTS.map(post => post.slug), ...editions].sort();
+    assert.ok(editions.includes('the-education-of-a-swarm'));
+    assert.deepEqual(feed.items.map(item => item.url.split('/').at(-1)).sort(), expectedSlugs);
+    const initialCount = expectedSlugs.length;
     const paperSlug = 'gauging-theta-zero';
     assert.ok(feed.items.some(item => item.url.endsWith('/' + paperSlug)));
     const rss = await (await fetch(origin + '/rss.xml')).text();
@@ -175,7 +180,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
       assert.equal(poses.size, 12, name);
     }
     await fitsScreen();
-    t.diagnostic('6 feed links and 60 selectable distinct rendered poses passed at 393 × 852 on Chromium ' + browser.version());
+    t.diagnostic(feed.items.length + ' feed links and 60 selectable distinct rendered poses passed at 393 × 852 on Chromium ' + browser.version());
 
     await page.goto(origin + '/#assistant');
     const dialogue = page.getByRole('region', { name: 'Theta-0 Responses' });
@@ -188,7 +193,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     }
     const startYaw = Number(await yaw.inputValue());
     await askTheta('Hello');
-    await latest.getByText(/Hello! I’m Theta-0.*online with 6 published dispatches/).waitFor();
+    await latest.getByText(new RegExp('Hello! I’m Theta-0.*online with ' + initialCount + ' published dispatches')).waitFor();
     assert.equal(Number(await yaw.inputValue()), (startYaw + 60) % 360);
     await askTheta('Tell me more');
     await latest.getByText(/plan.*compare.*draft/).waitFor();
@@ -249,7 +254,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     await page.getByRole('tab', { name: /QMC/i }).click();
     await page.getByRole('row').filter({ hasText: 'Exact MILP Optimal Bundle Policy' }).getByText(/316,549/).waitFor();
     const before = await watchdog();
-    assert.equal(before.postCount, 6);
+    assert.equal(before.postCount, initialCount);
     assert.equal(before.dataWritable, true);
     assert.equal((await fetch(origin + '/api/watchdog')).status, 401);
     await page.getByRole('button', { name: 'Author / Admin Sign In' }).click();
@@ -316,7 +321,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     const duplicate = (await post('/api/posts', draft, admin.token)).post;
     assert.notEqual(duplicate.slug, article.slug);
     const published = await watchdog();
-    assert.equal(published.postCount, 7);
+    assert.equal(published.postCount, initialCount + 1);
     assert.notEqual(published.merkleRoot, before.merkleRoot);
     const status = await get('/api/status');
     assert.equal(status.dispatchCount, published.postCount);
@@ -324,7 +329,7 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     assert.equal(status.revision, (await get('/api/health')).revision);
     await page.goto(origin + '/#assistant');
     await askTheta('What’s the current state of Frumscupper.io?');
-    await latest.getByText(/7 published dispatches.*Recovery fixture/).waitFor();
+    await latest.getByText(new RegExp((initialCount + 1) + ' published dispatches.*Recovery fixture')).waitFor();
 
     await signIn(true);
     await page.getByRole('button', { name: /\$20\.00/ }).click();
