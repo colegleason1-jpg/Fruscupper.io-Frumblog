@@ -1,5 +1,7 @@
-# THETA-0 curriculum checkpoint
+# THETA-0 foundational curriculum
 
-The verified foundation contains 77 lessons in nine subjects, 24 cross-disciplinary inquiries, 64 sources and 218 distinct explained links across 101 records. Among lessons alone, 122 pairs connect 77 concepts, including 92 pairs across subjects. Every concept has at least two neighbors. The compiled graph and the 32 separate retrieval questions are in v1/. Editable source tables are in source/.
+The current frozen dataset lives in [v1.1/corpus.json](v1.1/corpus.json). It contains 113 lessons, 36 multi-stage inquiries, 18 three-stage study branches in nine disciplines and 84 cited sources. All 149 records form one component with 365 distinct explained connections. Lessons alone form one component with 220 pairs among 113 concepts, including 147 cross-discipline pairs.
 
-Depth expansion is in progress. Its working files are deep-lessons.tsv, deep-space.tsv and depth-sources.tsv. They are outside the currently compiled v1 snapshot. Next, finish the remaining subjects, audit each inquiry’s own induced graph, and run the summarizer, explainer and lineage trials over the frozen expansion. The public dispatch follows the first real parent–child trial inside a population.
+Every inquiry records its situation, reasoning, changed evidence, revised judgment, limits, source IDs and a connected set of case-specific bridges. Each of the 36 inquiries has more distinct relationships in its own worked case than total nodes in that case. [Per-inquiry results and counting convention](v1.1/coverage.json) · [Subfield sequences](v1.1/branches.json) · [50 open evaluation questions kept outside the corpus](v1.1/evaluation.jsonl)
+
+To rebuild from the editable source tables in this directory, run `python build.py` followed by `python reader.py`. Outputs include an offline reader, SQLite with full-text search, JSONL, and retrieval-ready documents in release/. The 1.0 checkpoint remains in v1/. The release sequence continues with source-grounded summarization and explanation, a fixed-budget population trial, and the public dispatch.
