@@ -1,0 +1,1283 @@
+{
+  "arms": {
+    "isolated_100": {
+      "corrected": 200,
+      "final_bpd": 1.9566977969913344,
+      "final_correct": 620,
+      "final_ppl": 3.8817246845250377,
+      "initial_bpd": 1.981970258726341,
+      "initial_correct": 471,
+      "initial_ppl": 3.950322008737908,
+      "regressed": 51,
+      "revisions": 293
+    },
+    "isolated_40": {
+      "corrected": 199,
+      "final_bpd": 1.8966538384836722,
+      "final_correct": 614,
+      "final_ppl": 3.7234857556833894,
+      "initial_bpd": 1.9560266237559825,
+      "initial_correct": 471,
+      "initial_ppl": 3.879919241439757,
+      "regressed": 56,
+      "revisions": 295
+    },
+    "isolated_8": {
+      "corrected": 201,
+      "final_bpd": 1.628645758016677,
+      "final_correct": 611,
+      "final_ppl": 3.0922259857638337,
+      "initial_bpd": 1.8201072896193853,
+      "initial_correct": 464,
+      "initial_ppl": 3.5310745725768333,
+      "regressed": 54,
+      "revisions": 298
+    },
+    "one_shard_100": {
+      "corrected": 110,
+      "final_bpd": 1.9783265155279606,
+      "final_correct": 235,
+      "final_ppl": 3.9403574654470077,
+      "initial_bpd": 1.9966483667843322,
+      "initial_correct": 219,
+      "initial_ppl": 3.990718085476221,
+      "regressed": 94,
+      "revisions": 376
+    },
+    "one_shard_40": {
+      "corrected": 54,
+      "final_bpd": 1.9739609793025903,
+      "final_correct": 238,
+      "final_ppl": 3.9284521264325782,
+      "initial_bpd": 1.9855336909683565,
+      "initial_correct": 237,
+      "initial_ppl": 3.9600912970114317,
+      "regressed": 53,
+      "revisions": 214
+    },
+    "one_shard_8": {
+      "corrected": 90,
+      "final_bpd": 1.8636000168339597,
+      "final_correct": 274,
+      "final_ppl": 3.63914621333543,
+      "initial_bpd": 1.9659951215413713,
+      "initial_correct": 240,
+      "initial_ppl": 3.906820904951361,
+      "regressed": 56,
+      "revisions": 282
+    },
+    "serial": {
+      "corrected": 210,
+      "final_bpd": 0.6631839771488859,
+      "final_correct": 629,
+      "final_ppl": 1.5835736613142093,
+      "initial_bpd": 1.2620915123675465,
+      "initial_correct": 474,
+      "initial_ppl": 2.398431958988877,
+      "regressed": 55,
+      "revisions": 300
+    },
+    "shared_100": {
+      "corrected": 210,
+      "final_bpd": 0.6631839771488863,
+      "final_correct": 629,
+      "final_ppl": 1.5835736613142097,
+      "initial_bpd": 1.262091512367547,
+      "initial_correct": 474,
+      "initial_ppl": 2.398431958988878,
+      "regressed": 55,
+      "revisions": 300
+    },
+    "shared_40": {
+      "corrected": 210,
+      "final_bpd": 0.6631839771488863,
+      "final_correct": 629,
+      "final_ppl": 1.5835736613142097,
+      "initial_bpd": 1.262091512367547,
+      "initial_correct": 474,
+      "initial_ppl": 2.398431958988878,
+      "regressed": 55,
+      "revisions": 300
+    },
+    "shared_8": {
+      "corrected": 210,
+      "final_bpd": 0.6631839771488863,
+      "final_correct": 629,
+      "final_ppl": 1.5835736613142097,
+      "initial_bpd": 1.262091512367547,
+      "initial_correct": 474,
+      "initial_ppl": 2.398431958988878,
+      "regressed": 55,
+      "revisions": 300
+    },
+    "uniform": {
+      "corrected": 0,
+      "final_bpd": 2.0,
+      "final_correct": 196,
+      "final_ppl": 4.0,
+      "initial_bpd": 2.0,
+      "initial_correct": 196,
+      "initial_ppl": 4.0,
+      "regressed": 0,
+      "revisions": 0
+    }
+  },
+  "episodes": 768,
+  "families": {
+    "access-hearing": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 30,
+          "final_bpd": 1.9626616016275946,
+          "final_correct": 97,
+          "final_ppl": 3.897804147868088,
+          "initial_bpd": 1.9822865440367252,
+          "initial_correct": 80,
+          "initial_ppl": 3.9511881417423234,
+          "regressed": 13,
+          "revisions": 47
+        },
+        "isolated_40": {
+          "corrected": 27,
+          "final_bpd": 1.9104024511520579,
+          "final_correct": 95,
+          "final_ppl": 3.7591394921947154,
+          "initial_bpd": 1.9566625031562375,
+          "initial_correct": 82,
+          "initial_ppl": 3.881629723863737,
+          "regressed": 14,
+          "revisions": 46
+        },
+        "isolated_8": {
+          "corrected": 29,
+          "final_bpd": 1.6712373081499878,
+          "final_correct": 99,
+          "final_ppl": 3.1848762306506218,
+          "initial_bpd": 1.8175733960491087,
+          "initial_correct": 82,
+          "initial_ppl": 3.52487817340986,
+          "regressed": 12,
+          "revisions": 46
+        },
+        "one_shard_100": {
+          "corrected": 13,
+          "final_bpd": 2.006884943589072,
+          "final_correct": 31,
+          "final_ppl": 4.019134738791072,
+          "initial_bpd": 1.991116365245448,
+          "initial_correct": 42,
+          "initial_ppl": 3.975445012764029,
+          "regressed": 24,
+          "revisions": 68
+        },
+        "one_shard_40": {
+          "corrected": 5,
+          "final_bpd": 1.9758138998097483,
+          "final_correct": 45,
+          "final_ppl": 3.9335008621332843,
+          "initial_bpd": 1.9780245420414677,
+          "initial_correct": 47,
+          "initial_ppl": 3.939532787376903,
+          "regressed": 7,
+          "revisions": 30
+        },
+        "one_shard_8": {
+          "corrected": 15,
+          "final_bpd": 1.8666963899033038,
+          "final_correct": 46,
+          "final_ppl": 3.646965090340407,
+          "initial_bpd": 1.9688019773919685,
+          "initial_correct": 42,
+          "initial_ppl": 3.9144292748005123,
+          "regressed": 11,
+          "revisions": 47
+        },
+        "serial": {
+          "corrected": 30,
+          "final_bpd": 0.8174784693998084,
+          "final_correct": 101,
+          "final_ppl": 1.7623231253074194,
+          "initial_bpd": 1.272613310951446,
+          "initial_correct": 82,
+          "initial_ppl": 2.4159880368588817,
+          "regressed": 11,
+          "revisions": 46
+        },
+        "shared_100": {
+          "corrected": 30,
+          "final_bpd": 0.8174784693998082,
+          "final_correct": 101,
+          "final_ppl": 1.7623231253074192,
+          "initial_bpd": 1.2726133109514461,
+          "initial_correct": 82,
+          "initial_ppl": 2.415988036858882,
+          "regressed": 11,
+          "revisions": 46
+        },
+        "shared_40": {
+          "corrected": 30,
+          "final_bpd": 0.8174784693998082,
+          "final_correct": 101,
+          "final_ppl": 1.7623231253074192,
+          "initial_bpd": 1.2726133109514461,
+          "initial_correct": 82,
+          "initial_ppl": 2.415988036858882,
+          "regressed": 11,
+          "revisions": 46
+        },
+        "shared_8": {
+          "corrected": 30,
+          "final_bpd": 0.8174784693998082,
+          "final_correct": 101,
+          "final_ppl": 1.7623231253074192,
+          "initial_bpd": 1.2726133109514461,
+          "initial_correct": 82,
+          "initial_ppl": 2.415988036858882,
+          "regressed": 11,
+          "revisions": 46
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 30,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 30,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.45513484155163736,
+          "paired_95_percentile_interval": [
+            -0.687931638044844,
+            -0.2193107944858867
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.1451831322277866,
+          "paired_95_percentile_interval": [
+            -1.3155418050785708,
+            -0.9530195118090213
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": -2.2891319509431643e-16,
+          "paired_95_percentile_interval": [
+            -2.3396391703352225e-15,
+            1.8988873761764595e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.0929239817522496,
+          "paired_95_percentile_interval": [
+            -1.2601180779624845,
+            -0.9045190316966207
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": -2.2891319509431643e-16,
+          "paired_95_percentile_interval": [
+            -2.3396391703352225e-15,
+            1.8988873761764595e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -0.8537588387501798,
+          "paired_95_percentile_interval": [
+            -1.0046846416044874,
+            -0.6857624329913494
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": -2.2891319509431643e-16,
+          "paired_95_percentile_interval": [
+            -2.3396391703352225e-15,
+            1.8988873761764595e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 30,
+        "1": 38,
+        "2": 36,
+        "3": 24
+      }
+    },
+    "ensemble-entrance": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 34,
+          "final_bpd": 1.9529358176331444,
+          "final_correct": 106,
+          "final_ppl": 3.8716158639682807,
+          "initial_bpd": 1.9815393231978415,
+          "initial_correct": 79,
+          "initial_ppl": 3.9491422168660533,
+          "regressed": 7,
+          "revisions": 50
+        },
+        "isolated_40": {
+          "corrected": 38,
+          "final_bpd": 1.8900857010701737,
+          "final_correct": 106,
+          "final_ppl": 3.706572424230598,
+          "initial_bpd": 1.9548952825333248,
+          "initial_correct": 77,
+          "initial_ppl": 3.8768778558338215,
+          "regressed": 9,
+          "revisions": 54
+        },
+        "isolated_8": {
+          "corrected": 33,
+          "final_bpd": 1.6098531480796943,
+          "final_correct": 102,
+          "final_ppl": 3.0522077179014317,
+          "initial_bpd": 1.8131110358473845,
+          "initial_correct": 81,
+          "initial_ppl": 3.513992314099162,
+          "regressed": 12,
+          "revisions": 52
+        },
+        "one_shard_100": {
+          "corrected": 10,
+          "final_bpd": 2.007870861257491,
+          "final_correct": 34,
+          "final_ppl": 4.021882298128122,
+          "initial_bpd": 1.9911224680928459,
+          "initial_correct": 41,
+          "initial_ppl": 3.975461829613661,
+          "regressed": 17,
+          "revisions": 64
+        },
+        "one_shard_40": {
+          "corrected": 5,
+          "final_bpd": 1.9814612634407274,
+          "final_correct": 30,
+          "final_ppl": 3.948928546801397,
+          "initial_bpd": 1.9892044747805364,
+          "initial_correct": 37,
+          "initial_ppl": 3.9701801569400583,
+          "regressed": 12,
+          "revisions": 35
+        },
+        "one_shard_8": {
+          "corrected": 12,
+          "final_bpd": 1.8975586952444148,
+          "final_correct": 41,
+          "final_ppl": 3.7258218544228487,
+          "initial_bpd": 1.975090386958108,
+          "initial_correct": 38,
+          "initial_ppl": 3.9315287024987127,
+          "regressed": 9,
+          "revisions": 42
+        },
+        "serial": {
+          "corrected": 36,
+          "final_bpd": 0.5638623702028608,
+          "final_correct": 107,
+          "final_ppl": 1.4782214056163554,
+          "initial_bpd": 1.235543144983407,
+          "initial_correct": 81,
+          "initial_ppl": 2.3546998035866533,
+          "regressed": 10,
+          "revisions": 50
+        },
+        "shared_100": {
+          "corrected": 36,
+          "final_bpd": 0.5638623702028618,
+          "final_correct": 107,
+          "final_ppl": 1.4782214056163565,
+          "initial_bpd": 1.235543144983407,
+          "initial_correct": 81,
+          "initial_ppl": 2.3546998035866533,
+          "regressed": 10,
+          "revisions": 50
+        },
+        "shared_40": {
+          "corrected": 36,
+          "final_bpd": 0.5638623702028618,
+          "final_correct": 107,
+          "final_ppl": 1.4782214056163565,
+          "initial_bpd": 1.235543144983407,
+          "initial_correct": 81,
+          "initial_ppl": 2.3546998035866533,
+          "regressed": 10,
+          "revisions": 50
+        },
+        "shared_8": {
+          "corrected": 36,
+          "final_bpd": 0.5638623702028618,
+          "final_correct": 107,
+          "final_ppl": 1.4782214056163565,
+          "initial_bpd": 1.235543144983407,
+          "initial_correct": 81,
+          "initial_ppl": 2.3546998035866533,
+          "regressed": 10,
+          "revisions": 50
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 31,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 31,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.6716807747805463,
+          "paired_95_percentile_interval": [
+            -0.8821040717604915,
+            -0.46986745624172715
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.3890734474302824,
+          "paired_95_percentile_interval": [
+            -1.530372855078123,
+            -1.2190467289840898
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": 1.0142482624706135e-15,
+          "paired_95_percentile_interval": [
+            -3.0987442531371907e-16,
+            2.3950017943391792e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.3262233308673124,
+          "paired_95_percentile_interval": [
+            -1.4645318268088352,
+            -1.161716123399317
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": 1.0142482624706135e-15,
+          "paired_95_percentile_interval": [
+            -3.0987442531371907e-16,
+            2.3950017943391792e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -1.0459907778768327,
+          "paired_95_percentile_interval": [
+            -1.1664075998021202,
+            -0.9080282550846319
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": 1.0142482624706135e-15,
+          "paired_95_percentile_interval": [
+            -3.0987442531371907e-16,
+            2.3950017943391792e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 31,
+        "1": 31,
+        "2": 35,
+        "3": 31
+      }
+    },
+    "gallery-photometry": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 34,
+          "final_bpd": 1.9597793587363412,
+          "final_correct": 102,
+          "final_ppl": 3.8900248159347206,
+          "initial_bpd": 1.9811274282992264,
+          "initial_correct": 81,
+          "initial_ppl": 3.94801488274186,
+          "regressed": 13,
+          "revisions": 52
+        },
+        "isolated_40": {
+          "corrected": 32,
+          "final_bpd": 1.9028233328360122,
+          "final_correct": 101,
+          "final_ppl": 3.739442844458053,
+          "initial_bpd": 1.9538871673551101,
+          "initial_correct": 82,
+          "initial_ppl": 3.87416974767626,
+          "regressed": 13,
+          "revisions": 50
+        },
+        "isolated_8": {
+          "corrected": 32,
+          "final_bpd": 1.6474885239206771,
+          "final_correct": 103,
+          "final_ppl": 3.1328778573331926,
+          "initial_bpd": 1.8091909519148155,
+          "initial_correct": 78,
+          "initial_ppl": 3.504457071736243,
+          "regressed": 7,
+          "revisions": 44
+        },
+        "one_shard_100": {
+          "corrected": 25,
+          "final_bpd": 1.9426718402550274,
+          "final_correct": 42,
+          "final_ppl": 3.844169207831754,
+          "initial_bpd": 1.9944962555516486,
+          "initial_correct": 40,
+          "initial_ppl": 3.984769450233714,
+          "regressed": 23,
+          "revisions": 72
+        },
+        "one_shard_40": {
+          "corrected": 12,
+          "final_bpd": 1.9613314965362638,
+          "final_correct": 44,
+          "final_ppl": 3.8942121899092914,
+          "initial_bpd": 1.9927941777453155,
+          "initial_correct": 43,
+          "initial_ppl": 3.9800710294813024,
+          "regressed": 11,
+          "revisions": 41
+        },
+        "one_shard_8": {
+          "corrected": 17,
+          "final_bpd": 1.854321874356709,
+          "final_correct": 50,
+          "final_ppl": 3.6158175287004037,
+          "initial_bpd": 1.9474566717063968,
+          "initial_correct": 45,
+          "initial_ppl": 3.856939916237136,
+          "regressed": 12,
+          "revisions": 51
+        },
+        "serial": {
+          "corrected": 35,
+          "final_bpd": 0.719319471600294,
+          "final_correct": 104,
+          "final_ppl": 1.6464052315496243,
+          "initial_bpd": 1.2566574795943892,
+          "initial_correct": 81,
+          "initial_ppl": 2.389415054484661,
+          "regressed": 12,
+          "revisions": 53
+        },
+        "shared_100": {
+          "corrected": 35,
+          "final_bpd": 0.7193194716002945,
+          "final_correct": 104,
+          "final_ppl": 1.646405231549625,
+          "initial_bpd": 1.2566574795943886,
+          "initial_correct": 81,
+          "initial_ppl": 2.38941505448466,
+          "regressed": 12,
+          "revisions": 53
+        },
+        "shared_40": {
+          "corrected": 35,
+          "final_bpd": 0.7193194716002945,
+          "final_correct": 104,
+          "final_ppl": 1.646405231549625,
+          "initial_bpd": 1.2566574795943886,
+          "initial_correct": 81,
+          "initial_ppl": 2.38941505448466,
+          "regressed": 12,
+          "revisions": 53
+        },
+        "shared_8": {
+          "corrected": 35,
+          "final_bpd": 0.7193194716002945,
+          "final_correct": 104,
+          "final_ppl": 1.646405231549625,
+          "initial_bpd": 1.2566574795943886,
+          "initial_correct": 81,
+          "initial_ppl": 2.38941505448466,
+          "regressed": 12,
+          "revisions": 53
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 31,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 31,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.5373380079940951,
+          "paired_95_percentile_interval": [
+            -0.7872942750647203,
+            -0.27398265073941913
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.2404598871360468,
+          "paired_95_percentile_interval": [
+            -1.4270604150364037,
+            -1.0460935923609715
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": 4.714954902540675e-16,
+          "paired_95_percentile_interval": [
+            -1.759625741700271e-15,
+            2.84819082737236e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.1835038612357178,
+          "paired_95_percentile_interval": [
+            -1.3667270864613923,
+            -0.9938731640949982
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": 4.714954902540675e-16,
+          "paired_95_percentile_interval": [
+            -1.759625741700271e-15,
+            2.84819082737236e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -0.9281690523203829,
+          "paired_95_percentile_interval": [
+            -1.0939221245684674,
+            -0.755843597636992
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": 4.714954902540675e-16,
+          "paired_95_percentile_interval": [
+            -1.759625741700271e-15,
+            2.84819082737236e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 31,
+        "1": 39,
+        "2": 16,
+        "3": 42
+      }
+    },
+    "museum-mesh": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 29,
+          "final_bpd": 1.9588075427919003,
+          "final_correct": 102,
+          "final_ppl": 3.8874053329097538,
+          "initial_bpd": 1.983099989165459,
+          "initial_correct": 81,
+          "initial_ppl": 3.953416596774928,
+          "regressed": 8,
+          "revisions": 48
+        },
+        "isolated_40": {
+          "corrected": 33,
+          "final_bpd": 1.899914269351519,
+          "final_correct": 102,
+          "final_ppl": 3.731910194686036,
+          "initial_bpd": 1.9590496392684231,
+          "initial_correct": 78,
+          "initial_ppl": 3.8880577272662995,
+          "regressed": 9,
+          "revisions": 50
+        },
+        "isolated_8": {
+          "corrected": 34,
+          "final_bpd": 1.6484306256448933,
+          "final_correct": 98,
+          "final_ppl": 3.1349243421695596,
+          "initial_bpd": 1.8345298495105973,
+          "initial_correct": 75,
+          "initial_ppl": 3.5665516080042075,
+          "regressed": 11,
+          "revisions": 56
+        },
+        "one_shard_100": {
+          "corrected": 22,
+          "final_bpd": 1.9713593116116854,
+          "final_correct": 47,
+          "final_ppl": 3.921374180862136,
+          "initial_bpd": 1.9917977138123981,
+          "initial_correct": 37,
+          "initial_ppl": 3.9773229588324788,
+          "regressed": 12,
+          "revisions": 60
+        },
+        "one_shard_40": {
+          "corrected": 17,
+          "final_bpd": 1.9421551357568891,
+          "final_correct": 50,
+          "final_ppl": 3.8427926564410377,
+          "initial_bpd": 1.9702753878906254,
+          "initial_correct": 41,
+          "initial_ppl": 3.9184290857143362,
+          "regressed": 8,
+          "revisions": 43
+        },
+        "one_shard_8": {
+          "corrected": 17,
+          "final_bpd": 1.855882951266465,
+          "final_correct": 47,
+          "final_ppl": 3.6197321635094553,
+          "initial_bpd": 1.9570797840915464,
+          "initial_correct": 41,
+          "initial_ppl": 3.8827525975836767,
+          "regressed": 11,
+          "revisions": 47
+        },
+        "serial": {
+          "corrected": 34,
+          "final_bpd": 0.7429661499871566,
+          "final_correct": 101,
+          "final_ppl": 1.67361321685064,
+          "initial_bpd": 1.2883002488967368,
+          "initial_correct": 79,
+          "initial_ppl": 2.4424012768844103,
+          "regressed": 12,
+          "revisions": 55
+        },
+        "shared_100": {
+          "corrected": 34,
+          "final_bpd": 0.7429661499871562,
+          "final_correct": 101,
+          "final_ppl": 1.6736132168506392,
+          "initial_bpd": 1.2883002488967368,
+          "initial_correct": 79,
+          "initial_ppl": 2.4424012768844103,
+          "regressed": 12,
+          "revisions": 55
+        },
+        "shared_40": {
+          "corrected": 34,
+          "final_bpd": 0.7429661499871562,
+          "final_correct": 101,
+          "final_ppl": 1.6736132168506392,
+          "initial_bpd": 1.2883002488967368,
+          "initial_correct": 79,
+          "initial_ppl": 2.4424012768844103,
+          "regressed": 12,
+          "revisions": 55
+        },
+        "shared_8": {
+          "corrected": 34,
+          "final_bpd": 0.7429661499871562,
+          "final_correct": 101,
+          "final_ppl": 1.6736132168506392,
+          "initial_bpd": 1.2883002488967368,
+          "initial_correct": 79,
+          "initial_ppl": 2.4424012768844103,
+          "regressed": 12,
+          "revisions": 55
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 35,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 35,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.5453340989095802,
+          "paired_95_percentile_interval": [
+            -0.8080097609349822,
+            -0.26464410821786
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.2158413928047442,
+          "paired_95_percentile_interval": [
+            -1.4215718082195792,
+            -0.9519713886058685
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": -4.1349353276229003e-16,
+          "paired_95_percentile_interval": [
+            -2.678129026173064e-15,
+            1.632835523877922e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.1569481193643627,
+          "paired_95_percentile_interval": [
+            -1.3562575459101511,
+            -0.8970697699206828
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": -4.1349353276229003e-16,
+          "paired_95_percentile_interval": [
+            -2.678129026173064e-15,
+            1.632835523877922e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -0.9054644756577372,
+          "paired_95_percentile_interval": [
+            -1.084721527231981,
+            -0.6706613778284864
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": -4.1349353276229003e-16,
+          "paired_95_percentile_interval": [
+            -2.678129026173064e-15,
+            1.632835523877922e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 35,
+        "1": 34,
+        "2": 26,
+        "3": 33
+      }
+    },
+    "oral-plurals": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 33,
+          "final_bpd": 1.9551164468814377,
+          "final_correct": 103,
+          "final_ppl": 3.877472224611913,
+          "initial_bpd": 1.9816188031546869,
+          "initial_correct": 79,
+          "initial_ppl": 3.9493597862692886,
+          "regressed": 9,
+          "revisions": 47
+        },
+        "isolated_40": {
+          "corrected": 31,
+          "final_bpd": 1.893735278695275,
+          "final_correct": 102,
+          "final_ppl": 3.7159607897289946,
+          "initial_bpd": 1.954612621363127,
+          "initial_correct": 79,
+          "initial_ppl": 3.8761183498707035,
+          "regressed": 8,
+          "revisions": 45
+        },
+        "isolated_8": {
+          "corrected": 27,
+          "final_bpd": 1.615242482942431,
+          "final_correct": 99,
+          "final_ppl": 3.0636308748678887,
+          "initial_bpd": 1.8200389802038792,
+          "initial_correct": 82,
+          "initial_ppl": 3.530907385525478,
+          "regressed": 10,
+          "revisions": 46
+        },
+        "one_shard_100": {
+          "corrected": 22,
+          "final_bpd": 1.974620257835845,
+          "final_correct": 44,
+          "final_ppl": 3.93024774916998,
+          "initial_bpd": 2.005338024718353,
+          "initial_correct": 31,
+          "initial_ppl": 4.014827561478472,
+          "regressed": 9,
+          "revisions": 55
+        },
+        "one_shard_40": {
+          "corrected": 9,
+          "final_bpd": 1.9900944482366794,
+          "final_correct": 37,
+          "final_ppl": 3.9726300475353153,
+          "initial_bpd": 1.9878703097560946,
+          "initial_correct": 38,
+          "initial_ppl": 3.96651033975217,
+          "regressed": 10,
+          "revisions": 36
+        },
+        "one_shard_8": {
+          "corrected": 14,
+          "final_bpd": 1.813102683996907,
+          "final_correct": 49,
+          "final_ppl": 3.5139719714400375,
+          "initial_bpd": 1.9512805093717567,
+          "initial_correct": 42,
+          "initial_ppl": 3.867176226791816,
+          "regressed": 7,
+          "revisions": 46
+        },
+        "serial": {
+          "corrected": 32,
+          "final_bpd": 0.611490491885634,
+          "final_correct": 105,
+          "final_ppl": 1.527836848329042,
+          "initial_bpd": 1.2216242394996928,
+          "initial_correct": 82,
+          "initial_ppl": 2.3320912502043365,
+          "regressed": 9,
+          "revisions": 47
+        },
+        "shared_100": {
+          "corrected": 32,
+          "final_bpd": 0.6114904918856359,
+          "final_correct": 105,
+          "final_ppl": 1.527836848329044,
+          "initial_bpd": 1.2216242394996932,
+          "initial_correct": 82,
+          "initial_ppl": 2.3320912502043374,
+          "regressed": 9,
+          "revisions": 47
+        },
+        "shared_40": {
+          "corrected": 32,
+          "final_bpd": 0.6114904918856359,
+          "final_correct": 105,
+          "final_ppl": 1.527836848329044,
+          "initial_bpd": 1.2216242394996932,
+          "initial_correct": 82,
+          "initial_ppl": 2.3320912502043374,
+          "regressed": 9,
+          "revisions": 47
+        },
+        "shared_8": {
+          "corrected": 32,
+          "final_bpd": 0.6114904918856359,
+          "final_correct": 105,
+          "final_ppl": 1.527836848329044,
+          "initial_bpd": 1.2216242394996932,
+          "initial_correct": 82,
+          "initial_ppl": 2.3320912502043374,
+          "regressed": 9,
+          "revisions": 47
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 34,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 34,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.6101337476140587,
+          "paired_95_percentile_interval": [
+            -0.8076307004664915,
+            -0.40128670998024424
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.3436259549958018,
+          "paired_95_percentile_interval": [
+            -1.5125081986147664,
+            -1.1514988163633697
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": 1.835520396700069e-15,
+          "paired_95_percentile_interval": [
+            6.877261669082637e-16,
+            2.9856642535359098e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.2822447868096392,
+          "paired_95_percentile_interval": [
+            -1.4445212810000774,
+            -1.0964840073322093
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": 1.835520396700069e-15,
+          "paired_95_percentile_interval": [
+            6.877261669082637e-16,
+            2.9856642535359098e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -1.0037519910567951,
+          "paired_95_percentile_interval": [
+            -1.1442707785757833,
+            -0.8426759715495121
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": 1.835520396700069e-15,
+          "paired_95_percentile_interval": [
+            6.877261669082637e-16,
+            2.9856642535359098e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 34,
+        "1": 33,
+        "2": 32,
+        "3": 29
+      }
+    },
+    "platform-rehearsal": {
+      "arms": {
+        "isolated_100": {
+          "corrected": 40,
+          "final_bpd": 1.9508860142775872,
+          "final_correct": 110,
+          "final_ppl": 3.8661189184587688,
+          "initial_bpd": 1.9821494645041071,
+          "initial_correct": 71,
+          "initial_ppl": 3.950812732333179,
+          "regressed": 1,
+          "revisions": 49
+        },
+        "isolated_40": {
+          "corrected": 38,
+          "final_bpd": 1.8829619977969951,
+          "final_correct": 108,
+          "final_ppl": 3.6883153160150863,
+          "initial_bpd": 1.9570525288596732,
+          "initial_correct": 73,
+          "initial_ppl": 3.8826792457527346,
+          "regressed": 3,
+          "revisions": 50
+        },
+        "isolated_8": {
+          "corrected": 46,
+          "final_bpd": 1.5796224593623787,
+          "final_correct": 110,
+          "final_ppl": 2.9889162217590237,
+          "initial_bpd": 1.8261995241905253,
+          "initial_correct": 66,
+          "initial_ppl": 3.546017175732863,
+          "regressed": 2,
+          "revisions": 54
+        },
+        "one_shard_100": {
+          "corrected": 18,
+          "final_bpd": 1.9665518786186404,
+          "final_correct": 37,
+          "final_ppl": 3.9083288951307793,
+          "initial_bpd": 2.0060193732853033,
+          "initial_correct": 28,
+          "initial_ppl": 4.016724111326445,
+          "regressed": 9,
+          "revisions": 57
+        },
+        "one_shard_40": {
+          "corrected": 6,
+          "final_bpd": 1.9929096320352315,
+          "final_correct": 32,
+          "final_ppl": 3.980389554636517,
+          "initial_bpd": 1.9950332535960988,
+          "initial_correct": 31,
+          "initial_ppl": 3.986252931933157,
+          "regressed": 5,
+          "revisions": 29
+        },
+        "one_shard_8": {
+          "corrected": 15,
+          "final_bpd": 1.8940375062359598,
+          "final_correct": 41,
+          "final_ppl": 3.7167393210898365,
+          "initial_bpd": 1.9962613997284515,
+          "initial_correct": 32,
+          "initial_ppl": 3.9896478181665866,
+          "regressed": 6,
+          "revisions": 49
+        },
+        "serial": {
+          "corrected": 43,
+          "final_bpd": 0.5239869098175618,
+          "final_correct": 111,
+          "final_ppl": 1.437923485899666,
+          "initial_bpd": 1.2978106502796085,
+          "initial_correct": 69,
+          "initial_ppl": 2.458555034807496,
+          "regressed": 1,
+          "revisions": 49
+        },
+        "shared_100": {
+          "corrected": 43,
+          "final_bpd": 0.5239869098175612,
+          "final_correct": 111,
+          "final_ppl": 1.4379234858996655,
+          "initial_bpd": 1.297810650279609,
+          "initial_correct": 69,
+          "initial_ppl": 2.458555034807497,
+          "regressed": 1,
+          "revisions": 49
+        },
+        "shared_40": {
+          "corrected": 43,
+          "final_bpd": 0.5239869098175612,
+          "final_correct": 111,
+          "final_ppl": 1.4379234858996655,
+          "initial_bpd": 1.297810650279609,
+          "initial_correct": 69,
+          "initial_ppl": 2.458555034807497,
+          "regressed": 1,
+          "revisions": 49
+        },
+        "shared_8": {
+          "corrected": 43,
+          "final_bpd": 0.5239869098175612,
+          "final_correct": 111,
+          "final_ppl": 1.4379234858996655,
+          "initial_bpd": 1.297810650279609,
+          "initial_correct": 69,
+          "initial_ppl": 2.458555034807497,
+          "regressed": 1,
+          "revisions": 49
+        },
+        "uniform": {
+          "corrected": 0,
+          "final_bpd": 2.0,
+          "final_correct": 35,
+          "final_ppl": 4.0,
+          "initial_bpd": 2.0,
+          "initial_correct": 35,
+          "initial_ppl": 4.0,
+          "regressed": 0,
+          "revisions": 0
+        }
+      },
+      "episodes": 128,
+      "paired": {
+        "serial_final_vs_initial": {
+          "delta_bits": -0.7738237404620469,
+          "paired_95_percentile_interval": [
+            -0.9489728292919061,
+            -0.6071378899602017
+          ]
+        },
+        "shared_100_vs_isolated_100": {
+          "delta_bits": -1.4268991044600259,
+          "paired_95_percentile_interval": [
+            -1.5824486667574662,
+            -1.2476793340084247
+          ]
+        },
+        "shared_100_vs_serial": {
+          "delta_bits": -5.123232194655537e-16,
+          "paired_95_percentile_interval": [
+            -2.491342887655498e-15,
+            1.092520385428632e-15
+          ]
+        },
+        "shared_40_vs_isolated_40": {
+          "delta_bits": -1.358975087979434,
+          "paired_95_percentile_interval": [
+            -1.511548797073056,
+            -1.1860374613893738
+          ]
+        },
+        "shared_40_vs_serial": {
+          "delta_bits": -5.123232194655537e-16,
+          "paired_95_percentile_interval": [
+            -2.491342887655498e-15,
+            1.092520385428632e-15
+          ]
+        },
+        "shared_8_vs_isolated_8": {
+          "delta_bits": -1.0556355495448175,
+          "paired_95_percentile_interval": [
+            -1.1907388353070125,
+            -0.9024292317060982
+          ]
+        },
+        "shared_8_vs_serial": {
+          "delta_bits": -5.123232194655537e-16,
+          "paired_95_percentile_interval": [
+            -2.491342887655498e-15,
+            1.092520385428632e-15
+          ]
+        }
+      },
+      "true_class_counts": {
+        "0": 35,
+        "1": 27,
+        "2": 34,
+        "3": 32
+      }
+    }
+  },
+  "paired": {
+    "serial_final_vs_initial": {
+      "delta_bits": -0.5989075352186607,
+      "paired_95_percentile_interval": [
+        -0.6881173399120988,
+        -0.508975730965264
+      ]
+    },
+    "shared_100_vs_isolated_100": {
+      "delta_bits": -1.293513819842448,
+      "paired_95_percentile_interval": [
+        -1.3663405997116047,
+        -1.219362707479126
+      ]
+    },
+    "shared_100_vs_serial": {
+      "delta_bits": 3.6108903368376496e-16,
+      "paired_95_percentile_interval": [
+        -3.4815735432592793e-16,
+        1.1193942253336233e-15
+      ]
+    },
+    "shared_40_vs_isolated_40": {
+      "delta_bits": -1.2334698613347859,
+      "paired_95_percentile_interval": [
+        -1.3048430194853324,
+        -1.1600165623469356
+      ]
+    },
+    "shared_40_vs_serial": {
+      "delta_bits": 3.6108903368376496e-16,
+      "paired_95_percentile_interval": [
+        -3.4815735432592793e-16,
+        1.1193942253336233e-15
+      ]
+    },
+    "shared_8_vs_isolated_8": {
+      "delta_bits": -0.9654617808677909,
+      "paired_95_percentile_interval": [
+        -1.0287709119200448,
+        -0.9012352818735375
+      ]
+    },
+    "shared_8_vs_serial": {
+      "delta_bits": 3.6108903368376496e-16,
+      "paired_95_percentile_interval": [
+        -3.4815735432592793e-16,
+        1.1193942253336233e-15
+      ]
+    }
+  },
+  "true_class_counts": {
+    "0": 196,
+    "1": 202,
+    "2": 179,
+    "3": 191
+  }
+}

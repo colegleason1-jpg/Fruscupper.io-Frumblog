@@ -1,0 +1,5063 @@
+{
+  "corpus_sha256": "916448fff56522d5d68854dccea454bf02fd7576bb08603b038ce8ddfdba14cf",
+  "data_sha256": "dd93cb3f8af43a2fefdfd0f42afbac8b57dbb2498bfbb807bf99871acc5bc3f1",
+  "dispatches_revision": "adf3b525568b8d3db87fc7e87e294a7ecda9d6f8",
+  "dispatches_sha256": "fda6b53b798fe5ab133b067188ac93acc7e2c1e7ef2e9bad95006454bad9ce26",
+  "fit_sha256": "c9af7a88a47e6f11f91de86d7cdbb26db92538d17b8134376696d5ae0180048d",
+  "pipeline": "theta-predictability-v1",
+  "probes_sha256": "edfcbb77a81f6fe00901a5bb3f2cb6ef2ba49ed9aaf574c8e60e377c8f31f215",
+  "record": {
+    "fuzzy_calibrated": {
+      "bits_per_event": 3.0074604765104263,
+      "events": 25,
+      "nats": 52.11531874846679,
+      "perplexity": 8.041476816269153,
+      "rows": [
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q02",
+          "loss": 4.769274332117757,
+          "target": "GYM08",
+          "winner": "X05"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q04",
+          "loss": 3.8627063459515902,
+          "target": "GYM06",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q06",
+          "loss": 2.1529932369428675,
+          "target": "GYM03",
+          "winner": "GYM03"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q08",
+          "loss": 1.4425028418192003,
+          "target": "NUM04",
+          "winner": "NUM04"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q10",
+          "loss": 2.6811157643727714,
+          "target": "PLN04",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q12",
+          "loss": 0.12351362758446527,
+          "target": "SOL04",
+          "winner": "SOL04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q14",
+          "loss": 1.6352568525885705,
+          "target": "SOL06",
+          "winner": "SOL06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q16",
+          "loss": 1.088316670177564,
+          "target": "AST06",
+          "winner": "X11"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q18",
+          "loss": 1.1520618421418245,
+          "target": "AST08",
+          "winner": "AST08"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q20",
+          "loss": 2.178297721263645,
+          "target": "HAR05",
+          "winner": "X15"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q22",
+          "loss": 1.2546221547048493,
+          "target": "LAN04",
+          "winner": "LAN04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q24",
+          "loss": 0.5917396185959412,
+          "target": "LAN06",
+          "winner": "LAN06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q26",
+          "loss": 0.012137471847546877,
+          "target": "DIA02",
+          "winner": "DIA02"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q28",
+          "loss": 0.7621446349877692,
+          "target": "DIA09",
+          "winner": "DIA09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q30",
+          "loss": 2.2316331429429423,
+          "target": "AST07",
+          "winner": "X08"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q32",
+          "loss": 0.7062531430208541,
+          "target": "AST09",
+          "winner": "AST09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q34",
+          "loss": 3.7829090291382705,
+          "target": "MUS13",
+          "winner": "MUS12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q36",
+          "loss": 2.7868463352048956,
+          "target": "GYM13",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q38",
+          "loss": 4.632307180982474,
+          "target": "NUM12",
+          "winner": "X27"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q40",
+          "loss": 2.7694170027072964,
+          "target": "PLN12",
+          "winner": "PLN12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q42",
+          "loss": 0.1619182197575384,
+          "target": "SOL12",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q44",
+          "loss": 5.1562425599141655,
+          "target": "AST14",
+          "winner": "X33"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q46",
+          "loss": 1.5680463606105395,
+          "target": "HAR12",
+          "winner": "X34"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q48",
+          "loss": 1.3493059235502471,
+          "target": "LAN11",
+          "winner": "X35"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q50",
+          "loss": 3.2637567355412074,
+          "target": "DIA12",
+          "winner": "X02"
+        }
+      ],
+      "temperature": 0.04,
+      "top1_any": 17,
+      "top1_canonical": 12
+    },
+    "fuzzy_unscaled": {
+      "bits_per_event": 6.955145275137833,
+      "events": 25,
+      "nats": 120.52348344616536,
+      "perplexity": 124.08159058902609,
+      "rows": [
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q02",
+          "loss": 4.98500924558962,
+          "target": "GYM08",
+          "winner": "X05"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q04",
+          "loss": 4.8626361753749245,
+          "target": "GYM06",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q06",
+          "loss": 4.874218759338544,
+          "target": "GYM03",
+          "winner": "GYM03"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q08",
+          "loss": 4.8282579192213975,
+          "target": "NUM04",
+          "winner": "NUM04"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q10",
+          "loss": 4.788705962296145,
+          "target": "PLN04",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q12",
+          "loss": 4.689706600228482,
+          "target": "SOL04",
+          "winner": "SOL04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q14",
+          "loss": 4.853572623451034,
+          "target": "SOL06",
+          "winner": "SOL06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q16",
+          "loss": 4.781065179554652,
+          "target": "AST06",
+          "winner": "X11"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q18",
+          "loss": 4.794583332336475,
+          "target": "AST08",
+          "winner": "AST08"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q20",
+          "loss": 4.782541291655234,
+          "target": "HAR05",
+          "winner": "X15"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q22",
+          "loss": 4.816538448153932,
+          "target": "LAN04",
+          "winner": "LAN04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q24",
+          "loss": 4.770011257349007,
+          "target": "LAN06",
+          "winner": "LAN06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q26",
+          "loss": 4.572228650274294,
+          "target": "DIA02",
+          "winner": "DIA02"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q28",
+          "loss": 4.76129688155719,
+          "target": "DIA09",
+          "winner": "DIA09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q30",
+          "loss": 4.859233031414372,
+          "target": "AST07",
+          "winner": "X08"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q32",
+          "loss": 4.781067511494457,
+          "target": "AST09",
+          "winner": "AST09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q34",
+          "loss": 4.936994748323725,
+          "target": "MUS13",
+          "winner": "MUS12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q36",
+          "loss": 4.866639560731076,
+          "target": "GYM13",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q38",
+          "loss": 4.932752391878983,
+          "target": "NUM12",
+          "winner": "X27"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q40",
+          "loss": 4.900131876951546,
+          "target": "PLN12",
+          "winner": "PLN12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q42",
+          "loss": 4.665079349398365,
+          "target": "SOL12",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q44",
+          "loss": 4.918268803159454,
+          "target": "AST14",
+          "winner": "X33"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q46",
+          "loss": 4.795300621646552,
+          "target": "HAR12",
+          "winner": "X34"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q48",
+          "loss": 4.785419697288511,
+          "target": "LAN11",
+          "winner": "X35"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q50",
+          "loss": 4.9222235274973825,
+          "target": "DIA12",
+          "winner": "X02"
+        }
+      ],
+      "temperature": 1,
+      "top1_any": 17,
+      "top1_canonical": 12
+    },
+    "study_calibrated": {
+      "bits_per_event": 3.4423450718592288,
+      "events": 25,
+      "nats": 59.65129452684117,
+      "perplexity": 10.870490029998725,
+      "rows": [
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q02",
+          "loss": 3.616315721576973,
+          "target": "GYM08",
+          "winner": "X01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q04",
+          "loss": 3.8396434649219793,
+          "target": "GYM06",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q06",
+          "loss": 2.8205662084666203,
+          "target": "GYM03",
+          "winner": "NUM05"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q08",
+          "loss": 2.197264822136825,
+          "target": "NUM04",
+          "winner": "HAR03"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q10",
+          "loss": 2.273402218351678,
+          "target": "PLN04",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q12",
+          "loss": 0.2028154819883543,
+          "target": "SOL04",
+          "winner": "SOL04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q14",
+          "loss": 2.942399506788833,
+          "target": "SOL06",
+          "winner": "SOL06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q16",
+          "loss": 1.2566356276456077,
+          "target": "AST06",
+          "winner": "X11"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q18",
+          "loss": 3.0343140091970136,
+          "target": "AST08",
+          "winner": "X06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q20",
+          "loss": 5.723006482551008,
+          "target": "HAR05",
+          "winner": "X15"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q22",
+          "loss": 1.6432158580572906,
+          "target": "LAN04",
+          "winner": "LAN04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q24",
+          "loss": 0.4884551821456382,
+          "target": "LAN06",
+          "winner": "LAN06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q26",
+          "loss": 0.020607349165043587,
+          "target": "DIA02",
+          "winner": "DIA02"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q28",
+          "loss": 2.2845963491317995,
+          "target": "DIA09",
+          "winner": "DIA09"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q30",
+          "loss": 3.4197715293848217,
+          "target": "AST07",
+          "winner": "DIA05"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q32",
+          "loss": 0.14940573402698742,
+          "target": "AST09",
+          "winner": "AST09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q34",
+          "loss": 3.8001457185683196,
+          "target": "MUS13",
+          "winner": "MUS12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q36",
+          "loss": 3.1487055801083113,
+          "target": "GYM13",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q38",
+          "loss": 3.7928930446714917,
+          "target": "NUM12",
+          "winner": "X27"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q40",
+          "loss": 1.6197281053719355,
+          "target": "PLN12",
+          "winner": "PLN12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q42",
+          "loss": 0.08114388771834236,
+          "target": "SOL12",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q44",
+          "loss": 3.0569814785906133,
+          "target": "AST14",
+          "winner": "X33"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q46",
+          "loss": 1.57256231606293,
+          "target": "HAR12",
+          "winner": "X34"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q48",
+          "loss": 2.9922057526778256,
+          "target": "LAN11",
+          "winner": "LAN12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q50",
+          "loss": 3.674513097534926,
+          "target": "DIA12",
+          "winner": "X02"
+        }
+      ],
+      "temperature": 0.16,
+      "top1_any": 19,
+      "top1_canonical": 9
+    },
+    "study_unscaled": {
+      "bits_per_event": 6.346070892996786,
+      "events": 25,
+      "nats": 109.9690286778564,
+      "perplexity": 81.35002549909719,
+      "rows": [
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q02",
+          "loss": 4.76213062732995,
+          "target": "GYM08",
+          "winner": "X01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q04",
+          "loss": 4.697033657425835,
+          "target": "GYM06",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q06",
+          "loss": 4.621003248700653,
+          "target": "GYM03",
+          "winner": "NUM05"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q08",
+          "loss": 4.503698578997508,
+          "target": "NUM04",
+          "winner": "HAR03"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q10",
+          "loss": 4.386920893919546,
+          "target": "PLN04",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q12",
+          "loss": 3.658961245351087,
+          "target": "SOL04",
+          "winner": "SOL04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q14",
+          "loss": 4.658307900739309,
+          "target": "SOL06",
+          "winner": "SOL06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q16",
+          "loss": 4.158366221227045,
+          "target": "AST06",
+          "winner": "X11"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q18",
+          "loss": 4.660286963544144,
+          "target": "AST08",
+          "winner": "X06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q20",
+          "loss": 4.403937698857114,
+          "target": "HAR05",
+          "winner": "X15"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q22",
+          "loss": 4.397978871093103,
+          "target": "LAN04",
+          "winner": "LAN04"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q24",
+          "loss": 3.9325471682714226,
+          "target": "LAN06",
+          "winner": "LAN06"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q26",
+          "loss": 3.5340859364500545,
+          "target": "DIA02",
+          "winner": "DIA02"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q28",
+          "loss": 4.5229350127358305,
+          "target": "DIA09",
+          "winner": "DIA09"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q30",
+          "loss": 4.6680740879910925,
+          "target": "AST07",
+          "winner": "DIA05"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q32",
+          "loss": 3.904784301272622,
+          "target": "AST09",
+          "winner": "AST09"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q34",
+          "loss": 4.741325261459447,
+          "target": "MUS13",
+          "winner": "MUS12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q36",
+          "loss": 4.660413141931316,
+          "target": "GYM13",
+          "winner": "GYM12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q38",
+          "loss": 4.746410079576977,
+          "target": "NUM12",
+          "winner": "X27"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q40",
+          "loss": 4.40341614726969,
+          "target": "PLN12",
+          "winner": "PLN12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": true,
+          "id": "Q42",
+          "loss": 3.615042681532535,
+          "target": "SOL12",
+          "winner": "SOL12"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q44",
+          "loss": 4.5902880157950365,
+          "target": "AST14",
+          "winner": "X33"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q46",
+          "loss": 4.335101081505657,
+          "target": "HAR12",
+          "winner": "X34"
+        },
+        {
+          "accepted_hit": true,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q48",
+          "loss": 4.639870039902994,
+          "target": "LAN11",
+          "winner": "LAN12"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q50",
+          "loss": 4.766109814976435,
+          "target": "DIA12",
+          "winner": "X02"
+        }
+      ],
+      "temperature": 1,
+      "top1_any": 19,
+      "top1_canonical": 9
+    },
+    "uniform_control": {
+      "bits_per_event": 7.21916852046216,
+      "events": 25,
+      "nats": 125.09865764863646,
+      "perplexity": 148.9999999999999,
+      "rows": [
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q02",
+          "loss": 5.003946305945458,
+          "target": "GYM08",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q04",
+          "loss": 5.003946305945458,
+          "target": "GYM06",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q06",
+          "loss": 5.003946305945458,
+          "target": "GYM03",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q08",
+          "loss": 5.003946305945458,
+          "target": "NUM04",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q10",
+          "loss": 5.003946305945458,
+          "target": "PLN04",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q12",
+          "loss": 5.003946305945458,
+          "target": "SOL04",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q14",
+          "loss": 5.003946305945458,
+          "target": "SOL06",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q16",
+          "loss": 5.003946305945458,
+          "target": "AST06",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q18",
+          "loss": 5.003946305945458,
+          "target": "AST08",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q20",
+          "loss": 5.003946305945458,
+          "target": "HAR05",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q22",
+          "loss": 5.003946305945458,
+          "target": "LAN04",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q24",
+          "loss": 5.003946305945458,
+          "target": "LAN06",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q26",
+          "loss": 5.003946305945458,
+          "target": "DIA02",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q28",
+          "loss": 5.003946305945458,
+          "target": "DIA09",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q30",
+          "loss": 5.003946305945458,
+          "target": "AST07",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q32",
+          "loss": 5.003946305945458,
+          "target": "AST09",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q34",
+          "loss": 5.003946305945458,
+          "target": "MUS13",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q36",
+          "loss": 5.003946305945458,
+          "target": "GYM13",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q38",
+          "loss": 5.003946305945458,
+          "target": "NUM12",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q40",
+          "loss": 5.003946305945458,
+          "target": "PLN12",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q42",
+          "loss": 5.003946305945458,
+          "target": "SOL12",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q44",
+          "loss": 5.003946305945458,
+          "target": "AST14",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q46",
+          "loss": 5.003946305945458,
+          "target": "HAR12",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q48",
+          "loss": 5.003946305945458,
+          "target": "LAN11",
+          "winner": "AST01"
+        },
+        {
+          "accepted_hit": false,
+          "bytes": 1,
+          "canonical_hit": false,
+          "id": "Q50",
+          "loss": 5.003946305945458,
+          "target": "DIA12",
+          "winner": "AST01"
+        }
+      ],
+      "temperature": 1,
+      "top1_any": 0,
+      "top1_canonical": 0
+    }
+  },
+  "record_paired": {
+    "delta_bits_per_event": 0.43488459534880236,
+    "paired_95_percentile_interval": [
+      -0.16958925480484563,
+      1.0792413785334167
+    ]
+  },
+  "routes_sha256": "48ebc17d4d748f6fe18728557020726005ba6238eb29fbba6c18efc4fdb1c0f3",
+  "text": {
+    "curriculum": {
+      "assisted": {
+        "bits_per_event": 1.6760333437626247,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 3201416,
+          "gzip_state_bytes": 773437,
+          "lookup_array_bytes": 4293600,
+          "state_sha256": "2d27ffd7b4b7002dab5b55b2230ce0c6eeaf510b18295f244527debc1bb892f9",
+          "transition_entries": 266782
+        },
+        "mix": 0.1875,
+        "nats": 3984.760608564576,
+        "order": 7,
+        "perplexity": 3.1954815193435646,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 106.4483144179296
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 112.63871679505596
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 199.1852781955506
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 117.80373281099635
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 181.11761100028122
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 135.86451707111513
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 203.47336608108245
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 167.0542749892055
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 182.6045125850863
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 123.6507822215895
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 95.03949501367859
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 134.37146640080968
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 180.86198723470017
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 202.5824547260486
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 138.19991928279103
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 214.83721723816734
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 169.52714216766816
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 157.64742127810555
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 135.91205598391116
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 194.20258011930662
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 133.23991040031964
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 113.85502458636752
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 206.36561119740156
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 182.87063018255725
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 195.4065865848507
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 4.0
+      },
+      "assisted_vs_same_settings_without_retrieval": {
+        "delta_bits_per_event": -0.10790151975860424,
+        "paired_95_percentile_interval": [
+          -0.12917074570578788,
+          -0.08790661231335868
+        ]
+      },
+      "assisted_vs_standalone": {
+        "delta_bits_per_event": -0.07845143053168346,
+        "paired_95_percentile_interval": [
+          -0.09731423079608037,
+          -0.06023495529238436
+        ]
+      },
+      "eight_resident_retrieval": {
+        "bits_per_event": 1.6747071912330056,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 3201416,
+          "gzip_state_bytes": 773437,
+          "lookup_array_bytes": 4293600,
+          "state_sha256": "2d27ffd7b4b7002dab5b55b2230ce0c6eeaf510b18295f244527debc1bb892f9",
+          "transition_entries": 266782
+        },
+        "mix": 0.1875,
+        "nats": 3981.607687782517,
+        "order": 7,
+        "perplexity": 3.1925455219970917,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 108.0917646648061
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 112.63871679505596
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 199.1852781955506
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 117.80373281099635
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 181.11761100028122
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 135.86451707111513
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 203.47336608108245
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 167.0542749892055
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 182.6045125850863
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 123.6507822215895
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 95.03949501367859
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 134.37146640080968
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 180.86198723470017
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 202.5824547260486
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 138.19991928279103
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 214.83721723816734
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 169.52714216766816
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 157.64742127810555
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 135.91205598391116
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 193.38369698475213
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 133.23991040031964
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 113.85502458636752
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 206.36561119740156
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 182.87063018255725
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 191.42909869046974
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 4.0
+      },
+      "eight_resident_retrieval_vs_assisted": {
+        "delta_bits_per_event": -0.0013261525296187017,
+        "paired_95_percentile_interval": [
+          -0.00547425525817188,
+          0.00175251225107669
+        ]
+      },
+      "first_sweep_assisted": {
+        "bits_per_event": 1.7127465349571032,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 1343208,
+          "gzip_state_bytes": 334767,
+          "lookup_array_bytes": 1697820,
+          "state_sha256": "eee4cab5c08ff95e7bf4b9350d16be19302048c0b54a1d3fa366c24d21b07c4f",
+          "transition_entries": 111932
+        },
+        "mix": 0.25,
+        "nats": 4072.046030797308,
+        "order": 5,
+        "perplexity": 3.277842500465487,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 106.11469286006087
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 111.59974606576857
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 205.73879691796577
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 120.46009414380909
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 188.38227414738736
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 147.26985628007407
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 209.39359405837743
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 173.09079112029738
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 181.8400022146035
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 126.45409776903006
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 99.5295651626861
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 136.4037473149306
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 179.04109991327255
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 210.3873740165548
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 147.6024914155007
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 217.01593195127066
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 174.2502371072594
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 159.04563761041663
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 136.98339966564885
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 195.01095088814657
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 135.83943330832778
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 114.30617360896014
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 217.485023802851
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 179.69510233318732
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 199.1059171209209
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 2.0
+      },
+      "same_settings_without_retrieval": {
+        "bits_per_event": 1.7839348635212289,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 3201416,
+          "gzip_state_bytes": 773437,
+          "lookup_array_bytes": 4293600,
+          "state_sha256": "2d27ffd7b4b7002dab5b55b2230ce0c6eeaf510b18295f244527debc1bb892f9",
+          "transition_entries": 266782
+        },
+        "mix": 0.0,
+        "nats": 4241.295913866494,
+        "order": 7,
+        "perplexity": 3.4436412723121674,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 117.10650648765754
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 121.98557080588921
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 212.6002831330085
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 121.32623392582006
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 195.24493993167874
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 142.31035423232066
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 207.3327788233961
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 184.28561622537387
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 192.18458230556266
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 127.75421015076118
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 97.98513697697723
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 146.85440727428178
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 196.23095076632785
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 217.2256777444834
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 143.07737890671598
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 227.70675921504517
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 172.1276711593384
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 163.89297560913786
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 145.6114156599644
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 208.71617369804818
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 139.7265608568897
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 119.09478160838088
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 229.09406230601226
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 206.78145669131857
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 205.03942937210343
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 4.0
+      },
+      "standalone": {
+        "bits_per_event": 1.7544847742943084,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 5607760,
+          "gzip_state_bytes": 1331844,
+          "lookup_array_bytes": 7785114,
+          "state_sha256": "97b56d72688bdb9e11a4dfb9f04a89e500179d1dfd7946a337eeef7bd85f1a4b",
+          "transition_entries": 467310
+        },
+        "mix": 0.0,
+        "nats": 4171.27847900646,
+        "order": 9,
+        "perplexity": 3.374058001291675,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 115.7251167268598
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 119.46969205485787
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 205.73030172345761
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 118.94200380103108
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 192.7153314062398
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 137.52761793168455
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 203.7885734206146
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 178.9386989826833
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 189.94813693633097
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 129.1480790030812
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 97.72163306108108
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 143.42467839647674
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 194.69200531079585
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 215.2766342141211
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 139.2756439127515
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 225.5233775620939
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 171.69053503057796
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 162.084521565122
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 146.56532042468658
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 205.0502565613518
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 136.06233223256984
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 118.36007552071595
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 223.54241353926983
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 200.8242991929035
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 199.25120049510042
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 8.0
+      },
+      "uniform": {
+        "alphabet": 256,
+        "bits_per_event": 8.000000000000002,
+        "events": 3430,
+        "nats": 19019.9586345649,
+        "perplexity": 256.00000000000017
+      },
+      "unigram": {
+        "bits_per_event": 4.402466785715313,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 1312,
+          "gzip_state_bytes": 506,
+          "lookup_array_bytes": 1320,
+          "state_sha256": "757b6f2b4b6c0b9cdd19c59a0842f5e929aa8db7f3e05c065f15196e1a291225",
+          "transition_entries": 109
+        },
+        "mix": 0.0,
+        "nats": 10466.842019293892,
+        "order": 0,
+        "perplexity": 21.14825592733096,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 277.26935575525596
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 305.2427849247775
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 491.29548108354174
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 309.54670523324313
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 455.5116151428648
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 382.61373263850885
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 501.786383657168
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 401.46905563318023
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 481.5058605750256
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 372.74727564566734
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 290.0401481846582
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 359.8152291698217
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 516.3072756979046
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 519.4902745179984
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 358.11003255963385
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 452.58885181898165
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 459.0138509524776
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 443.4442227075542
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 383.05375601666105
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 446.5899417970149
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 375.73091792449674
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 356.01571175122757
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 601.6552553011028
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 452.95062679173384
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 473.04767381339286
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 1.0
+      },
+      "with_dispatches": {
+        "bits_per_event": 1.6760333437626247,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 3201416,
+          "gzip_state_bytes": 773437,
+          "lookup_array_bytes": 4293600,
+          "state_sha256": "2d27ffd7b4b7002dab5b55b2230ce0c6eeaf510b18295f244527debc1bb892f9",
+          "transition_entries": 266782
+        },
+        "mix": 0.1875,
+        "nats": 3984.760608564576,
+        "order": 7,
+        "perplexity": 3.1954815193435646,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 106.4483144179296
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 112.63871679505596
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 199.1852781955506
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 117.80373281099635
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 181.11761100028122
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 135.86451707111513
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 203.47336608108245
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 167.0542749892055
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 182.6045125850863
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 123.6507822215895
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 95.03949501367859
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 134.37146640080968
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 180.86198723470017
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 202.5824547260486
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 138.19991928279103
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 214.83721723816734
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 169.52714216766816
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 157.64742127810555
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 135.91205598391116
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 194.20258011930662
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 133.23991040031964
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 113.85502458636752
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 206.36561119740156
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 182.87063018255725
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 195.4065865848507
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 4.0
+      },
+      "with_dispatches_vs_without_dispatches": {
+        "delta_bits_per_event": -0.019760689192112216,
+        "paired_95_percentile_interval": [
+          -0.03783153240036731,
+          -0.004239935728889369
+        ]
+      },
+      "without_dispatches": {
+        "bits_per_event": 1.6957940329547365,
+        "events": 3430,
+        "learned_count_storage": {
+          "count_state_bytes": 2814680,
+          "gzip_state_bytes": 679827,
+          "lookup_array_bytes": 3776280,
+          "state_sha256": "c3a8f980919ad78e8a9b0e878a9756a289cfe227421dbc8fa096b76bce6780dc",
+          "transition_entries": 234554
+        },
+        "mix": 0.1875,
+        "nats": 4031.741544942634,
+        "order": 7,
+        "perplexity": 3.2395513654173556,
+        "rows": [
+          {
+            "bytes": 92,
+            "id": "Q02",
+            "loss": 105.38625978017497
+          },
+          {
+            "bytes": 102,
+            "id": "Q04",
+            "loss": 111.96691165820467
+          },
+          {
+            "bytes": 162,
+            "id": "Q06",
+            "loss": 198.5091542618349
+          },
+          {
+            "bytes": 102,
+            "id": "Q08",
+            "loss": 115.7012699090058
+          },
+          {
+            "bytes": 155,
+            "id": "Q10",
+            "loss": 181.734560420621
+          },
+          {
+            "bytes": 126,
+            "id": "Q12",
+            "loss": 133.55721983910098
+          },
+          {
+            "bytes": 171,
+            "id": "Q14",
+            "loss": 203.56752569383963
+          },
+          {
+            "bytes": 126,
+            "id": "Q16",
+            "loss": 165.7838318389753
+          },
+          {
+            "bytes": 160,
+            "id": "Q18",
+            "loss": 188.92246773993492
+          },
+          {
+            "bytes": 120,
+            "id": "Q20",
+            "loss": 123.29202843074657
+          },
+          {
+            "bytes": 92,
+            "id": "Q22",
+            "loss": 98.4604422126552
+          },
+          {
+            "bytes": 118,
+            "id": "Q24",
+            "loss": 133.70439099397578
+          },
+          {
+            "bytes": 169,
+            "id": "Q26",
+            "loss": 179.91615101584762
+          },
+          {
+            "bytes": 167,
+            "id": "Q28",
+            "loss": 208.59076830256515
+          },
+          {
+            "bytes": 120,
+            "id": "Q30",
+            "loss": 141.35274729135057
+          },
+          {
+            "bytes": 148,
+            "id": "Q32",
+            "loss": 217.42567933706232
+          },
+          {
+            "bytes": 152,
+            "id": "Q34",
+            "loss": 174.3411752472759
+          },
+          {
+            "bytes": 147,
+            "id": "Q36",
+            "loss": 159.6026592821198
+          },
+          {
+            "bytes": 120,
+            "id": "Q38",
+            "loss": 138.48988482732162
+          },
+          {
+            "bytes": 148,
+            "id": "Q40",
+            "loss": 193.71186235570593
+          },
+          {
+            "bytes": 124,
+            "id": "Q42",
+            "loss": 135.0629198117383
+          },
+          {
+            "bytes": 109,
+            "id": "Q44",
+            "loss": 113.79462411195968
+          },
+          {
+            "bytes": 194,
+            "id": "Q46",
+            "loss": 222.44974362484567
+          },
+          {
+            "bytes": 147,
+            "id": "Q48",
+            "loss": 181.46257859514446
+          },
+          {
+            "bytes": 159,
+            "id": "Q50",
+            "loss": 204.95468836062796
+          }
+        ],
+        "source": "curriculum",
+        "strength": 4.0
+      }
+    },
+    "wikitext": {
+      "assisted": {
+        "bits_per_event": 3.3916367027023635,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 6932720,
+          "gzip_state_bytes": 1636298,
+          "lookup_array_bytes": 9736608,
+          "state_sha256": "9c3ba8f41037add16abb3a5756743bdf4be77b207edea0a5416958d56f113955",
+          "transition_entries": 577723
+        },
+        "mix": 0.0625,
+        "nats": 3023259.4445954217,
+        "order": 10,
+        "perplexity": 10.495046857017504,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14293.886023379418
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56443.64316353231
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 30550.77242228809
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 85828.75704425441
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27346.34694673695
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30294.45542281243
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 123501.48372165227
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 28868.018409414755
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 134839.31519277437
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19543.412711565365
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36241.216772828266
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 105821.62322532736
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11800.132738258682
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27749.42644781127
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5653.477924252223
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22013.9280171842
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 82425.87607435514
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13556.956768696207
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 44948.417395102515
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44133.75379014141
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55171.05388126109
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16142.807394794545
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 47831.47445449525
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 136845.0161449645
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28455.48582919583
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 86936.23919551609
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 140301.0216535417
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14386.733464528708
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 172.79312685436832
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2542.658929836581
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 53730.90644059388
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19271.264247655854
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 71642.27871593977
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20500.27914527773
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103085.9793767852
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 88335.79382281672
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17614.449421821177
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 170892.435831152
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 52879.99596145376
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 112606.80297309937
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 139304.04301500676
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28274.593469613428
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13460.53694996886
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 63441.188443394494
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 26841.308495798883
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13496.265511736587
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16125.459474154384
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85371.08918660144
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17682.49143613209
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18333.528822953267
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35306.5015386952
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33558.258383989596
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 14862.509023113962
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13198.248414488742
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12492.995992649237
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11624.861553699444
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 86482.63126214745
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5761.389150668511
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41068.100254309684
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69063.68125102753
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 49597.445808032586
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 42711.94693328698
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 32.0
+      },
+      "assisted_vs_same_settings_without_retrieval": {
+        "delta_bits_per_event": -0.008481126103455482,
+        "paired_95_percentile_interval": [
+          -0.014076383648062185,
+          -0.0039818537008791096
+        ]
+      },
+      "assisted_vs_standalone": {
+        "delta_bits_per_event": -0.008425391896984824,
+        "paired_95_percentile_interval": [
+          -0.01402081482232469,
+          -0.003931694771634502
+        ]
+      },
+      "eight_resident_retrieval": {
+        "bits_per_event": 3.391579650830731,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 6932720,
+          "gzip_state_bytes": 1636298,
+          "lookup_array_bytes": 9736608,
+          "state_sha256": "9c3ba8f41037add16abb3a5756743bdf4be77b207edea0a5416958d56f113955",
+          "transition_entries": 577723
+        },
+        "mix": 0.0625,
+        "nats": 3023208.5893226247,
+        "order": 10,
+        "perplexity": 10.494631834985737,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14293.886023379418
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56443.64316353231
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 30550.77242228809
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 85828.75704425441
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27346.34694673695
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30294.45542281243
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 123438.42788040143
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 28868.018409414755
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 134839.31519277437
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19543.412711565365
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36241.216772828266
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 105821.62322532736
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11800.132738258682
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27749.42644781127
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5653.477924252223
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22013.9280171842
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 82425.87607435514
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13556.956768696207
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 44948.417395102515
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44133.75379014141
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55171.05388126109
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16142.807394794545
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 47831.47445449525
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 136845.0161449645
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28455.48582919583
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 86936.23919551609
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 140301.0216535417
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14386.733464528708
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 172.79312685436832
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2540.700444383386
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 53730.90644059388
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19271.264247655854
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 71642.27871593977
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20500.27914527773
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103085.9793767852
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 88335.79382281672
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17614.449421821177
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 170892.435831152
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 52879.99596145376
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 112606.80297309937
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 139304.04301500676
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28274.593469613428
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13460.53694996886
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 63441.188443394494
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 26841.308495798883
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13496.265511736587
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16125.459474154384
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85371.08918660144
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17682.49143613209
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18333.528822953267
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35306.5015386952
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33558.258383989596
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 14862.509023113962
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13198.248414488742
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12507.155046556192
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11624.861553699444
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 86482.63126214745
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5761.389150668511
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41068.100254309684
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69063.68125102753
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 49597.445808032586
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 42711.94693328698
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 32.0
+      },
+      "eight_resident_retrieval_vs_assisted": {
+        "delta_bits_per_event": -5.705187163240622e-05,
+        "paired_95_percentile_interval": [
+          -0.0002104915981787966,
+          4.302436265126953e-05
+        ]
+      },
+      "first_sweep_assisted": {
+        "bits_per_event": 3.6430707563961704,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 709208,
+          "gzip_state_bytes": 181713,
+          "lookup_array_bytes": 859764,
+          "state_sha256": "e5010f54d6d3f2104998a62961698b16840b3930d9b30c5fe5d45c2618b29020",
+          "transition_entries": 59099
+        },
+        "mix": 0.25,
+        "nats": 3247384.3860778175,
+        "order": 4,
+        "perplexity": 12.493196590479034,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 16018.089912060364
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 61834.91908104255
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 31485.1406996152
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 88206.07104497889
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 30226.279827635848
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 33241.603090621815
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 128103.25884786836
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 31874.512039389796
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 148378.4481804517
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 21143.172196285734
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 37190.00431801389
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 117964.91531559169
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 13036.266490616437
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 28055.51161366485
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5806.622420306132
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 24154.86974291246
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 89587.7238029378
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 14987.808026161247
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 45973.1244580053
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 48126.23245729219
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 60739.0731882032
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 17598.534621115265
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 53558.40540186048
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 139798.60629335413
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 31568.684902122353
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 96360.25537018977
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 156329.56508970103
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14659.756158217877
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 182.90168972337983
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2557.611682214477
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 59040.1500946756
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19824.510952962868
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 72581.38630214123
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 22510.04955330035
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 112269.24592368826
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 96645.35147788368
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 18535.42618993669
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 174688.0698485431
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 57234.37941188523
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 115272.10133693271
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 153812.0411896715
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 31030.60932686236
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 14755.613037220963
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 69145.74334476935
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 27710.460191325237
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 14967.891384130002
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16442.154241362412
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 95133.4800407257
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 19996.835660935863
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18699.303448992545
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 38805.647746537565
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 34531.78650655266
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 16707.578965456847
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 14490.587238116808
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12608.287196546622
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 12843.035039910199
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 93611.87310356517
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 6300.051616847457
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 46097.97399484879
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 70368.94230754604
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 54497.678549738426
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 47478.17289205174
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 4.0
+      },
+      "same_settings_without_retrieval": {
+        "bits_per_event": 3.400117828805819,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 6932720,
+          "gzip_state_bytes": 1636298,
+          "lookup_array_bytes": 9736608,
+          "state_sha256": "9c3ba8f41037add16abb3a5756743bdf4be77b207edea0a5416958d56f113955",
+          "transition_entries": 577723
+        },
+        "mix": 0.0,
+        "nats": 3030819.406596259,
+        "order": 10,
+        "perplexity": 10.556925463628755,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14293.886023379418
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56443.64316353231
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 31168.064663720656
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 86440.14691760279
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27346.34694673695
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30294.45542281243
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 123830.63380500083
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 28868.018409414755
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 134839.31519277437
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19543.412711565365
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36786.08059881122
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 105821.62322532736
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11800.132738258682
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27810.570688508895
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5674.400985963814
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22013.9280171842
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 82425.87607435514
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13556.956768696207
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 45249.62998016394
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44133.75379014141
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55171.05388126109
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16142.807394794545
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 47831.47445449525
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 137344.43137676944
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28455.48582919583
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 86936.23919551609
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 140301.0216535417
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14585.784122448818
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 177.18055236474103
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2573.926072088905
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 53730.90644059388
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19373.86780974218
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 71887.57109794172
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20500.27914527773
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103085.9793767852
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 88335.79382281672
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17614.449421821177
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 173224.77819321147
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 52879.99596145376
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 113052.32512184617
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 139304.04301500676
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28274.593469613428
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13460.53694996886
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 63441.188443394494
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 27110.979360967256
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13496.265511736587
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16298.051483979383
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85371.08918660144
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17682.49143613209
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18436.093129369474
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35306.5015386952
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33709.31013662208
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 14862.509023113962
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13198.248414488742
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12614.393869224783
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11624.861553699444
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 86482.63126214745
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5761.389150668511
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41068.100254309684
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69460.50961728228
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 49597.445808032586
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 42711.94693328698
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 32.0
+      },
+      "standalone": {
+        "bits_per_event": 3.400062094599347,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 5607760,
+          "gzip_state_bytes": 1331844,
+          "lookup_array_bytes": 7785114,
+          "state_sha256": "97b56d72688bdb9e11a4dfb9f04a89e500179d1dfd7946a337eeef7bd85f1a4b",
+          "transition_entries": 467310
+        },
+        "mix": 0.0,
+        "nats": 3030769.7258725045,
+        "order": 9,
+        "perplexity": 10.556517636276626,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14293.49233595735
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56445.24987646908
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 31167.522276585456
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 86442.55066408796
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27344.973333653485
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30291.390404335107
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 123820.16598480422
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 28867.048475698386
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 134834.8525830404
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19546.35971324761
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36785.52988513233
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 105819.23043947082
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11800.03193847389
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27817.182198939194
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5675.895419621091
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22015.12700112177
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 82423.22488479927
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13555.135047531458
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 45250.008292599014
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44135.472133323114
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55167.84584961175
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16140.503309810823
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 47832.05713605738
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 137334.95131124486
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28455.42803844191
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 86935.89343091878
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 140299.06006378657
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14588.231839304663
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 177.30654887145155
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2574.1519768172275
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 53729.778414357876
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19374.046227092043
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 71888.03978155772
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20500.767813613405
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103081.79677821239
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 88331.87993324452
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17618.507175043072
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 173223.29743956868
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 52875.08089518222
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 113048.58994944191
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 139298.84891477172
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28275.70280351649
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13461.025250149338
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 63437.91066232935
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 27111.404697050202
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13496.21473493638
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16299.407168956986
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85366.74396708721
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17684.628826516902
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18435.664838851146
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35303.21121911465
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33707.841553934515
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 14862.799061228834
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13197.195529572582
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12613.389707418173
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11623.936040278659
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 86487.98215601814
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5760.945016111333
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41069.41295687317
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69457.8244109606
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 49596.945664298255
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 42713.03389146016
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 32.0
+      },
+      "uniform": {
+        "alphabet": 256,
+        "bits_per_event": 8.0,
+        "events": 1285999,
+        "nats": 7131092.648423272,
+        "perplexity": 255.99999999999994
+      },
+      "unigram": {
+        "bits_per_event": 4.71802270842688,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 1312,
+          "gzip_state_bytes": 506,
+          "lookup_array_bytes": 1320,
+          "state_sha256": "757b6f2b4b6c0b9cdd19c59a0842f5e929aa8db7f3e05c065f15196e1a291225",
+          "transition_entries": 109
+        },
+        "mix": 0.0,
+        "nats": 4205582.131394623,
+        "order": 0,
+        "perplexity": 26.318816461133313,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 19019.914350033723
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 79208.52164817018
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 42234.878440140405
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 121016.04447300493
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 35812.59485010222
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 40908.58452766396
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 175683.57402161518
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 38631.867203680275
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 188079.4464674659
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 28935.09357088038
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 50507.66392982306
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 143120.20219237235
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 16044.393254991555
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 40854.471451459176
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 8069.664059544391
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 29151.787827186665
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 112172.96454964794
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 18946.540410593174
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 65709.08597357247
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 62682.626746684335
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 77859.67844164652
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 22737.384118911417
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 65026.29181761701
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 190119.947989377
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 38942.2565967197
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 119642.57234365241
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 184630.56484652052
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 22128.080199552707
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 265.2560172815663
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 4173.530924082666
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 75706.79195266927
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 26446.80092039419
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 105216.94872007807
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 28815.24367619906
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 148454.54483976454
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 121326.80227465983
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 27373.34536463611
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 242466.56825760848
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 74733.83688505957
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 154950.29529040854
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 190963.95272174655
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 39987.02717291656
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 18818.26203295493
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 90056.35348315394
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 38608.03469606074
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 18282.762244366615
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 22738.446038839626
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 113359.80307014013
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 23462.134379203224
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 25892.19534154406
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 48531.61331201799
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 46428.15544369284
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 18984.38410750615
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 17845.1622616999
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 17757.161256354604
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 15557.68084513497
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 124527.67816764886
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 8133.244901782739
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 54415.04167304284
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 96286.71925218895
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 69163.71911857251
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 57975.93844858152
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 1.0
+      },
+      "with_dispatches": {
+        "bits_per_event": 3.3916367027023635,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 6932720,
+          "gzip_state_bytes": 1636298,
+          "lookup_array_bytes": 9736608,
+          "state_sha256": "9c3ba8f41037add16abb3a5756743bdf4be77b207edea0a5416958d56f113955",
+          "transition_entries": 577723
+        },
+        "mix": 0.0625,
+        "nats": 3023259.4445954217,
+        "order": 10,
+        "perplexity": 10.495046857017504,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14293.886023379418
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56443.64316353231
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 30550.77242228809
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 85828.75704425441
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27346.34694673695
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30294.45542281243
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 123501.48372165227
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 28868.018409414755
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 134839.31519277437
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19543.412711565365
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36241.216772828266
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 105821.62322532736
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11800.132738258682
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27749.42644781127
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5653.477924252223
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22013.9280171842
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 82425.87607435514
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13556.956768696207
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 44948.417395102515
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44133.75379014141
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55171.05388126109
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16142.807394794545
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 47831.47445449525
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 136845.0161449645
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28455.48582919583
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 86936.23919551609
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 140301.0216535417
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14386.733464528708
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 172.79312685436832
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2542.658929836581
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 53730.90644059388
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19271.264247655854
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 71642.27871593977
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20500.27914527773
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103085.9793767852
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 88335.79382281672
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17614.449421821177
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 170892.435831152
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 52879.99596145376
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 112606.80297309937
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 139304.04301500676
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28274.593469613428
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13460.53694996886
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 63441.188443394494
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 26841.308495798883
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13496.265511736587
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16125.459474154384
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85371.08918660144
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17682.49143613209
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18333.528822953267
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35306.5015386952
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33558.258383989596
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 14862.509023113962
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13198.248414488742
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12492.995992649237
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11624.861553699444
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 86482.63126214745
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5761.389150668511
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41068.100254309684
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69063.68125102753
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 49597.445808032586
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 42711.94693328698
+          }
+        ],
+        "source": "curriculum_and_dispatches",
+        "strength": 32.0
+      },
+      "with_dispatches_vs_without_dispatches": {
+        "delta_bits_per_event": -0.03177953939316288,
+        "paired_95_percentile_interval": [
+          -0.03531452196513174,
+          -0.028666818136223515
+        ]
+      },
+      "without_dispatches": {
+        "bits_per_event": 3.4234162420955236,
+        "events": 1285999,
+        "learned_count_storage": {
+          "count_state_bytes": 6072236,
+          "gzip_state_bytes": 1432588,
+          "lookup_array_bytes": 8530524,
+          "state_sha256": "11fa63f32535012bcb5a5db3c19ed7eb6deef06f8166cc7657fcad6360de2cad",
+          "transition_entries": 506016
+        },
+        "mix": 0.0625,
+        "nats": 3051587.2995625273,
+        "order": 10,
+        "perplexity": 10.7287957264735,
+        "rows": [
+          {
+            "bytes": 5613,
+            "id": "b6626494bd663bdd24c0c8b2739cd98b1e245519e7785df39824a570e530ab9c",
+            "loss": 14390.617858403035
+          },
+          {
+            "bytes": 24475,
+            "id": "aab4030b53e6427eed7ef0d266e8b70d774e0aade191f0298abb956ebcf93851",
+            "loss": 56909.905401292606
+          },
+          {
+            "bytes": 12217,
+            "id": "86764e345664bea4667494480af36e4873b0fd1b5fbabfc3d2f7906695f4f502",
+            "loss": 30770.638370858935
+          },
+          {
+            "bytes": 35883,
+            "id": "8a4ef583c3bdb67bed7a2fa2eba845c7345fbb40715c1ee82fc256a94f41fb76",
+            "loss": 86611.45789022109
+          },
+          {
+            "bytes": 10595,
+            "id": "7532b9906d6a5e9a875981da02d3dd68563975c0abc6d225da4dd772a175c2cc",
+            "loss": 27711.158568285566
+          },
+          {
+            "bytes": 12550,
+            "id": "9880810cb2ebc332fa0ea5b0b5b5c433c29c2afc25b75504a506d5ac2e29a040",
+            "loss": 30545.370337584976
+          },
+          {
+            "bytes": 54473,
+            "id": "d5949d899057ee1f2ab39603406dc9c0737aa7291c7f1361382afc09794a5054",
+            "loss": 124230.93519501947
+          },
+          {
+            "bytes": 11018,
+            "id": "b17acc1224fd99d376f030338cb8a83ab699553cb353bd8a8e9820c293509d5c",
+            "loss": 29163.062432810817
+          },
+          {
+            "bytes": 58499,
+            "id": "37e0c6c234a4ab7332236e13cdcdb6d74e0dedd425667ee1692a9af06a613c4b",
+            "loss": 136247.6753885951
+          },
+          {
+            "bytes": 9256,
+            "id": "df58c900fd6cedf4980e6f6e8fd207339139aea230a3c5fc5c92ea0e579024ea",
+            "loss": 19749.383925819748
+          },
+          {
+            "bytes": 15569,
+            "id": "ec538815dc786fee154b7305fec998eaa38c50822916cc8921a08e8b18b21ddf",
+            "loss": 36580.63078153954
+          },
+          {
+            "bytes": 45817,
+            "id": "9d16f9d5645239ac159c49f8013c22c18f927e50b4e1914f04a6f0e9da0c7437",
+            "loss": 106211.08419200292
+          },
+          {
+            "bytes": 4974,
+            "id": "360e2cb2dfdbe219ef4ea66856902efcba6a0408d575b0cd2111115b8404221f",
+            "loss": 11936.584690232508
+          },
+          {
+            "bytes": 12422,
+            "id": "1a72b2efdfa32abe0be2351ce77178cb35c5427351cae06497d92652eb6f4311",
+            "loss": 27894.4650704815
+          },
+          {
+            "bytes": 2341,
+            "id": "0d6b7fe2deb6647c197813a8355711977db5f74544667f48b12c838fb99f18a4",
+            "loss": 5761.46606974863
+          },
+          {
+            "bytes": 8573,
+            "id": "6c2c67db98138fb57497eaf44f6ea80de8ddac38459dd167907868bdb40e5d02",
+            "loss": 22255.830789329175
+          },
+          {
+            "bytes": 33128,
+            "id": "c47f3338ce69a81c132a083dc6babcb48b906082cf4c0e5b5da3b5467926d6c8",
+            "loss": 83394.26884614775
+          },
+          {
+            "bytes": 5825,
+            "id": "47726f51038b956b410c51a81d9ced5fc1a104ce8389883af2d1cdf3d27fde32",
+            "loss": 13669.350958596846
+          },
+          {
+            "bytes": 20574,
+            "id": "45c8c8804977ecc940035753a89197eb2b548efe1c54a871358f1f378cb7f8fd",
+            "loss": 45377.426315048884
+          },
+          {
+            "bytes": 19318,
+            "id": "ad2a93f58516515f2fe94d2ac4021b2c0f86a4601103f5cab3001b7e7cb29153",
+            "loss": 44693.04277985761
+          },
+          {
+            "bytes": 24170,
+            "id": "aedfe98c3cffbebf6bd1d624c9570dc905d89bc2ca78f559c02bd2b45956b1ed",
+            "loss": 55603.48764683071
+          },
+          {
+            "bytes": 6984,
+            "id": "9f67473d9441e7d84d7406473477556606248f767b524f0a5b93980371abd00f",
+            "loss": 16275.35148045752
+          },
+          {
+            "bytes": 19406,
+            "id": "97436786b436db55830a1a8a6c1026126783a748d836308cccc0b5ef5c46b372",
+            "loss": 48246.86860563517
+          },
+          {
+            "bytes": 57521,
+            "id": "f7890e050fdd256be1c12ae7f0c58771e55f1f591bda555fdcf1f401cbd17544",
+            "loss": 137817.4933522192
+          },
+          {
+            "bytes": 11939,
+            "id": "9a50e01cae39425c59f5c742488ece6f6fed4487e6ed1b2b5089a2c68dcb1a6f",
+            "loss": 28554.482885935573
+          },
+          {
+            "bytes": 36921,
+            "id": "5fe6b5f7876063ebc103e38a2be1abf163643210dbda440bc838df2e6ca45484",
+            "loss": 87949.9713487986
+          },
+          {
+            "bytes": 54699,
+            "id": "975a81a11245325392c6ce16e312a7dca98dbac25675db7ec98469c83a83c188",
+            "loss": 142024.22445890284
+          },
+          {
+            "bytes": 6830,
+            "id": "9f5d7d6133517a8f656c1005979b1690247b4c01b5ab461a749f3cccdf53d848",
+            "loss": 14524.151473172036
+          },
+          {
+            "bytes": 73,
+            "id": "cb99a81cb506c8833cea32727674418a0b2d51a170c060a759b5ad11905e7c37",
+            "loss": 173.13135500713497
+          },
+          {
+            "bytes": 1314,
+            "id": "2f5935435438def30b7ab1032c6f1901e5e02635d540fbc633759ae391ceefca",
+            "loss": 2569.823239900846
+          },
+          {
+            "bytes": 23315,
+            "id": "3e0157b1edcd0125854a888b73f2f4afb078e8e8e823c871530987720eca94bd",
+            "loss": 54130.95567251715
+          },
+          {
+            "bytes": 7913,
+            "id": "32ce6129bc044329bce44be56389c6a48484f6cb6197379c84342c98591b1b92",
+            "loss": 19443.1758227516
+          },
+          {
+            "bytes": 32905,
+            "id": "fe2d160703e033117a6d469913d1c88c97b4ee6376d3bbfa285c5e48866c9034",
+            "loss": 72522.41649848744
+          },
+          {
+            "bytes": 8834,
+            "id": "51704df9e0fa62043cf2bb5fe4cc93a958920cbce2fb981320d6041ba4e1d9a7",
+            "loss": 20678.666198452785
+          },
+          {
+            "bytes": 46322,
+            "id": "7ed714b3dd307a736e2c3cc7cb632013a0bb31420f9b9be46777810b392601e1",
+            "loss": 103654.25586672798
+          },
+          {
+            "bytes": 36650,
+            "id": "851d3ea379a111911e8d26d377c2ac7382e44cad7559c17bc79671907c0e89b9",
+            "loss": 89141.13056869934
+          },
+          {
+            "bytes": 8792,
+            "id": "fa6102c9dd98ba1d4f178f0eb2e2297c7868e2e3262ca5acb5059cde38a22912",
+            "loss": 17796.485611592463
+          },
+          {
+            "bytes": 74818,
+            "id": "5efb5138bb92ba4cd6687ffa75e0ff57b57b94754d191cd794486c20644dea53",
+            "loss": 172313.98779624066
+          },
+          {
+            "bytes": 23345,
+            "id": "1d57b23bc77aec32c1e8cbf3d3dbba0756e52332523dfda19ce055b7df9103c8",
+            "loss": 53754.342324171295
+          },
+          {
+            "bytes": 48913,
+            "id": "28478dc6a693227c4004382c2b0932bea5bd94e1f89643ed29b6b4edbd351c2f",
+            "loss": 113375.0723436403
+          },
+          {
+            "bytes": 58252,
+            "id": "9c2dda8efb89180c4cda4c8bed4b58233745fdb1f15e07cd680b8e833434254d",
+            "loss": 140630.3049159866
+          },
+          {
+            "bytes": 12659,
+            "id": "1b0e9f7b5241b04ceff5e48c22db5c78bbf8dc8ad9a42305c18e1caa08502785",
+            "loss": 28519.112367172493
+          },
+          {
+            "bytes": 5817,
+            "id": "293017fea256d33ed2f89a217b23ea0a544fff993db9befc66bf3b0b495849f2",
+            "loss": 13633.89384567612
+          },
+          {
+            "bytes": 28037,
+            "id": "f27d73cd6191c5846dfeaccae8bef6061ff09ffb17fb5fcb4a144fa56a5b283b",
+            "loss": 64215.181426310985
+          },
+          {
+            "bytes": 11570,
+            "id": "659e9256d60de113efb6ea21253f3c03340e04d1274a66bf3155650db01da07a",
+            "loss": 27058.874449021445
+          },
+          {
+            "bytes": 5412,
+            "id": "f24f9cf5d56530256e21523352eb0d0edc4ed8fc6eaf42c9f4ad4c05045cd0a5",
+            "loss": 13574.281754189265
+          },
+          {
+            "bytes": 6938,
+            "id": "6e1fdeae2008bba627a1f8c18caf35766777751b9416d78cd6931c0e965acb49",
+            "loss": 16287.769419729175
+          },
+          {
+            "bytes": 33327,
+            "id": "174c77152576f6c0aad572a82fd9ee6d7b3cfcc2e438d99a775e4ed5ab2c7acc",
+            "loss": 85949.99160851841
+          },
+          {
+            "bytes": 6879,
+            "id": "14850735f4b649c220d6940028d00a1c823677d5d368f011ecac8235ee4c730d",
+            "loss": 17922.267723102355
+          },
+          {
+            "bytes": 7981,
+            "id": "e7686b3c5b7055f1db7bb00506f8cebae22d1bfbd8e9906b689e014ae741b5ca",
+            "loss": 18513.07001708879
+          },
+          {
+            "bytes": 14581,
+            "id": "951559b7ddbafbc6d609af7422bc7f3f09fc1e52dc9014e7fc17fd9896855c80",
+            "loss": 35693.19893305864
+          },
+          {
+            "bytes": 13588,
+            "id": "7238106a1b1a6dad17b265f3247b331e992bac0aa802a2bca625e7da593268fb",
+            "loss": 33983.66722182078
+          },
+          {
+            "bytes": 5483,
+            "id": "f21a9788b41c6b11253a6836edf44dc146139edbbd211a29e48f60af664d9df3",
+            "loss": 15036.566956296143
+          },
+          {
+            "bytes": 5372,
+            "id": "d69768ef34abee31783c19073d584ea3d1b21d7283be0c6074fdd29029498a15",
+            "loss": 13335.823084071526
+          },
+          {
+            "bytes": 5361,
+            "id": "098422d76777897c0543272c5c3fc6225a1ea0b39daf3bf4e81c9605aba68495",
+            "loss": 12639.851359456065
+          },
+          {
+            "bytes": 4722,
+            "id": "466eeca33e42cc82d36c02a075a678fb925160b3f1e877805c758cdf66efdd54",
+            "loss": 11755.836131041598
+          },
+          {
+            "bytes": 38722,
+            "id": "85920acabd829001e8aada7ab8db58ba492a0c1df8d0fb7a6944241e37b44b39",
+            "loss": 87760.87846821564
+          },
+          {
+            "bytes": 2533,
+            "id": "80ca63c824efbbb0f06436330d92e453256f5bde51504199bd7a488cbd669b46",
+            "loss": 5803.959578961054
+          },
+          {
+            "bytes": 14952,
+            "id": "931d32f1d57640fb4b580b8145f78fdbf1f37d47d7314b713e11cc52a6c28533",
+            "loss": 41827.43656468557
+          },
+          {
+            "bytes": 29414,
+            "id": "b7098dfe72b9da398578f3dbb5b5774e8ac8a0038368b4e81e2d85739621465a",
+            "loss": 69730.48445236743
+          },
+          {
+            "bytes": 21767,
+            "id": "87f4e0bc57d4f447fd47078f59b631fb3314e58c5e24b602f8ba42351357e01f",
+            "loss": 50007.624915283755
+          },
+          {
+            "bytes": 17848,
+            "id": "4db380c0d221327b54db12115251c6594d8017cfa96f0be1d0dc2f124be44d11",
+            "loss": 43053.39395845737
+          }
+        ],
+        "source": "curriculum",
+        "strength": 32.0
+      }
+    }
+  },
+  "training": {
+    "additional_dispatch_training_bytes": 16105,
+    "curriculum_training_bytes": 110174
+  }
+}

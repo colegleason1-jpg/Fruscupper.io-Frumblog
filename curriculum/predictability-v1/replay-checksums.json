@@ -1,0 +1,9 @@
+{
+  "fits/fitted.json": "c9af7a88a47e6f11f91de86d7cdbb26db92538d17b8134376696d5ae0180048d",
+  "fits/fit-lock.json": "abb7f9d9c8904ff225046526acaf013951ee7ce70a58f5c2e76b95a7f87b44af",
+  "fits/text-and-retrieval.json": "91ce88baec2c0adc2186bec6aef5dfdc6627c344ccc94456674ccd6cd0e639f4",
+  "results/decision-test.jsonl": "24935c303d7afb330e76a847c5b7dff93253148ca52f09e519fc97da40f37174",
+  "results/decision-summary-test.json": "65f4d4d62d86dedcf965e2436d7b551d85fa4384bf15b7354c9f85137c72da3b",
+  "results/lineage-test.json": "49baafffa1037aee86f5cf0d9a68a5eb2762b973908e8df56d20e5f5a6bf10dd",
+  "results/risk-resources.json": "cfa457f37b61a5b23f4e69eaf64232ee6c3dafeb5d0db03ea2ab154b1186b30e"
+}

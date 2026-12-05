@@ -1,0 +1,32 @@
+{
+  "resource-fit": {
+    "cpu_seconds": 19.467387371,
+    "numpy": "2.3.5",
+    "peak_rss_kib": 183212,
+    "threads_env": "1",
+    "wall_seconds": 19.471166545000187
+  },
+  "resource-test": {
+    "cpu_seconds": 52.384802091000005,
+    "numpy": "2.3.5",
+    "peak_rss_kib": 191016,
+    "threads_env": "1",
+    "wall_seconds": 52.434396964999905
+  },
+  "decision-resources-test": {
+    "cpu_ms": 1441.879,
+    "wall_ms": 1186.4477259999999,
+    "episode_p50_ms": 1.305368000000044,
+    "episode_p90_ms": 1.6958799999999883,
+    "max_rss_kib": 103560,
+    "timing_scope": "All arms, evidence generation, verification and descendant replays per episode."
+  },
+  "retrieval-resources-test": {
+    "count": 87,
+    "wall_ms": 9611.379957000001,
+    "cpu_ms": 9818.387,
+    "p50_ms": 70.52451999999994,
+    "p90_ms": 253.72015499999998,
+    "peak_rss_kib": 105788
+  }
+}

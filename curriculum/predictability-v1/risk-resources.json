@@ -1,0 +1,259 @@
+{
+  "pinn": {
+    "inputs": 5,
+    "hidden_units": 12,
+    "outputs": 1,
+    "parameter_count": 85,
+    "numeric_weights_fp64_bytes": 680,
+    "weights_sha256": "708bb600199f93341b982491d80fe6d105f5087d6def1a5c35f576b97848addc",
+    "epochs": 280,
+    "data_loss": 0.000166,
+    "output": "scalar risk response"
+  },
+  "risk_simulation": {
+    "iterations_per_option": 2048,
+    "rows": [
+      {
+        "seed": 11,
+        "sampling_mode": "qmc-antithetic",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.98,
+        "p90_risk_points": 57.96,
+        "p90_standard_error_points": 0.026
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.28,
+        "p90_risk_points": 39.33,
+        "p90_standard_error_points": 0.176
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 15.32,
+        "p90_risk_points": 26.7,
+        "p90_standard_error_points": 0.22
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "qmc-antithetic",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 15.49,
+        "p90_risk_points": 24.37,
+        "p90_standard_error_points": 0.166
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "qmc-antithetic",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 17.15,
+        "p90_risk_points": 27.73,
+        "p90_standard_error_points": 0.162
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "prng",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.98,
+        "p90_risk_points": 58,
+        "p90_standard_error_points": 0.061
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "prng",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.54,
+        "p90_risk_points": 39.31,
+        "p90_standard_error_points": 0.217
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "prng",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 14.81,
+        "p90_risk_points": 26.56,
+        "p90_standard_error_points": 0.308
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "prng",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 15.32,
+        "p90_risk_points": 24.8,
+        "p90_standard_error_points": 0.259
+      },
+      {
+        "seed": 11,
+        "sampling_mode": "prng",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 16.66,
+        "p90_risk_points": 27.65,
+        "p90_standard_error_points": 0.276
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "qmc-antithetic",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.99,
+        "p90_risk_points": 57.97,
+        "p90_standard_error_points": 0.037
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.27,
+        "p90_risk_points": 39.4,
+        "p90_standard_error_points": 0.105
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 15.39,
+        "p90_risk_points": 26.85,
+        "p90_standard_error_points": 0.148
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "qmc-antithetic",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 15.22,
+        "p90_risk_points": 24.95,
+        "p90_standard_error_points": 0.203
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "qmc-antithetic",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 17.1,
+        "p90_risk_points": 27.62,
+        "p90_standard_error_points": 0.117
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "prng",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.99,
+        "p90_risk_points": 58.16,
+        "p90_standard_error_points": 0.057
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "prng",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.63,
+        "p90_risk_points": 39.63,
+        "p90_standard_error_points": 0.335
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "prng",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 15.16,
+        "p90_risk_points": 26.28,
+        "p90_standard_error_points": 0.421
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "prng",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 15.52,
+        "p90_risk_points": 24.84,
+        "p90_standard_error_points": 0.219
+      },
+      {
+        "seed": 41,
+        "sampling_mode": "prng",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 16.91,
+        "p90_risk_points": 27.92,
+        "p90_standard_error_points": 0.313
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "qmc-antithetic",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.97,
+        "p90_risk_points": 58.06,
+        "p90_standard_error_points": 0.039
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.34,
+        "p90_risk_points": 39.37,
+        "p90_standard_error_points": 0.22
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "qmc-antithetic",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 15.38,
+        "p90_risk_points": 26.63,
+        "p90_standard_error_points": 0.201
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "qmc-antithetic",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 15.29,
+        "p90_risk_points": 24.6,
+        "p90_standard_error_points": 0.145
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "qmc-antithetic",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 17.12,
+        "p90_risk_points": 27.63,
+        "p90_standard_error_points": 0.125
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "prng",
+        "id": "baseline-unhedged",
+        "p50_risk_points": 54.97,
+        "p90_risk_points": 58.21,
+        "p90_standard_error_points": 0.084
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "prng",
+        "id": "p50-median-buffer",
+        "p50_risk_points": 30.32,
+        "p90_risk_points": 39.49,
+        "p90_standard_error_points": 0.286
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "prng",
+        "id": "p90-tail-hardened",
+        "p50_risk_points": 15.43,
+        "p90_risk_points": 26.4,
+        "p90_standard_error_points": 0.394
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "prng",
+        "id": "dual-source-decoupled",
+        "p50_risk_points": 14.79,
+        "p90_risk_points": 24.81,
+        "p90_standard_error_points": 0.229
+      },
+      {
+        "seed": 89,
+        "sampling_mode": "prng",
+        "id": "milp-exact-optimal",
+        "p50_risk_points": 17.65,
+        "p90_risk_points": 28.05,
+        "p90_standard_error_points": 0.316
+      }
+    ],
+    "scope": "Synthetic risk units from the existing product scenarios, separately from text and decision probability."
+  }
+}

@@ -1,6 +1,9 @@
 # Frumscupper release handoff
 
-**Owner of this record** Kestrel, engineering. **Checkpoint** December 4, 2026.
+**Owner of this record** Kestrel, engineering. **Checkpoint** December 5, 2026.
+
+**Where should the next engineer start?**
+The [December 5 predictability results and independent case assignment](curriculum/predictability-v1/README.md) include the pre-test lock, 768 changing-evidence cases, three population sizes, an independently reproduced text baseline, and the scope for blind cross-domain conversations.
 
 **Where is the THETA-0 curriculum?**  
 The [December 5 recovery and next work](curriculum/recovery-2026-12-05/README.md) links the independently rebuilt 149-record, 365-connection corpus, the executable tools, the population trial, its controls, and the remaining transfer test.

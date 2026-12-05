@@ -1,0 +1,102 @@
+{
+  "example_selection": "First changed decision at width 100 in fixed episode order.",
+  "trace": {
+    "case": "ensemble-entrance/1",
+    "width": 100,
+    "options": [
+      "tempo mismatch",
+      "phase offset",
+      "ambiguous cue",
+      "metrical regrouping"
+    ],
+    "truth": 1,
+    "initial_probabilities": [
+      0.3353483348932388,
+      0.10903533544621001,
+      0.1276729644240373,
+      0.42794336523651394
+    ],
+    "final_probabilities": [
+      0.06246879601955897,
+      0.914649083709931,
+      0.0054328468086593815,
+      0.017449273461850733
+    ],
+    "initial_selected": "metrical regrouping",
+    "final_selected": "phase offset",
+    "active_residents": 100,
+    "prior_source_count": 100,
+    "final_source_count": 120,
+    "forwarded_readings": 150,
+    "top_changes": [
+      {
+        "source": "measurement-071",
+        "check": "accent change changes perceived grouping",
+        "record": "MUS02",
+        "before_version": 1,
+        "after_version": 2,
+        "before_observation": true,
+        "after_observation": false,
+        "change_in_log_odds": 0.9830045856076352
+      },
+      {
+        "source": "measurement-001",
+        "check": "common start removes error",
+        "record": "GYM08",
+        "before_version": 1,
+        "after_version": 2,
+        "before_observation": false,
+        "after_observation": true,
+        "change_in_log_odds": 0.647982913505816
+      },
+      {
+        "source": "measurement-009",
+        "check": "common start removes error",
+        "record": "GYM08",
+        "before_version": 1,
+        "after_version": 2,
+        "before_observation": false,
+        "after_observation": true,
+        "change_in_log_odds": 0.647982913505816
+      },
+      {
+        "source": "measurement-033",
+        "check": "common start removes error",
+        "record": "GYM08",
+        "before_version": 1,
+        "after_version": 2,
+        "before_observation": false,
+        "after_observation": true,
+        "change_in_log_odds": 0.647982913505816
+      },
+      {
+        "source": "measurement-045",
+        "check": "common start removes error",
+        "record": "GYM08",
+        "before_version": 1,
+        "after_version": 2,
+        "before_observation": false,
+        "after_observation": true,
+        "change_in_log_odds": 0.647982913505816
+      }
+    ],
+    "replay_recipient": "replay-lineage",
+    "replay_parent": "resident-99",
+    "replayed_probabilities": [
+      0.06246879601955897,
+      0.914649083709931,
+      0.0054328468086593815,
+      0.017449273461850733
+    ]
+  },
+  "paired_replays": 2304,
+  "episodes": 768,
+  "families": 6,
+  "observations_per_episode": [
+    100,
+    50
+  ],
+  "schema": "Each arm stores [initial winner, initial p(true), final winner, final p(true)].",
+  "source_spec_sha256": "8415398e4b17846044371dc15f14b81e0afbec3a3beeba9d3158d000d1a00e4c",
+  "corpus_sha256": "916448fff56522d5d68854dccea454bf02fd7576bb08603b038ce8ddfdba14cf"
+}
