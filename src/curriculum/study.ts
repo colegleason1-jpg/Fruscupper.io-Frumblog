@@ -1,4 +1,5 @@
 import { fuzzySearchPosts } from '../theta0/engine';
+import { EvidenceLedger } from './evidenceExchange';
 import { curriculumUrl } from './version';
 import type { BlogPost } from '../types/blog';
 
@@ -35,7 +36,7 @@ export function makeIndex(data: Curriculum) {
   return { data, docs, postings, edges, posts };
 }
 export type CurriculumIndex = ReturnType<typeof makeIndex>;
-interface Evidence { id: string; fuzzy: number; terminology: number; example: number; connection: number }
+export interface Evidence { id: string; fuzzy: number; terminology: number; example: number; connection: number }
 export function inspectQuestion(index: CurriculumIndex, query: string): Evidence[] {
   const exact = index.data.records[query.trim().toUpperCase()];
   if (exact) return [{ id: exact.id, fuzzy: 1, terminology: 1, example: 1, connection: 1 }];
@@ -58,8 +59,11 @@ export function inspectQuestion(index: CurriculumIndex, query: string): Evidence
   }
   return signals;
 }
+export function passageScore(row: Evidence, recipe: Recipe): number {
+  return row.fuzzy + recipe.terminology * row.terminology + recipe.connections * row.connection + recipe.examples * row.example;
+}
 export function retrieve(evidence: Evidence[], recipe: Recipe, limit=4): string[] {
-  return evidence.map(row => ({id:row.id, score:row.fuzzy + recipe.terminology*row.terminology + recipe.connections*row.connection + recipe.examples*row.example}))
+  return evidence.map(row => ({id:row.id, score:passageScore(row, recipe)}))
     .filter(row=>row.score>0).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,limit).map(row=>row.id);
 }
 const settings: Record<keyof Recipe,readonly number[]> = { terminology:[0,0.5,1,1.5,2,3],connections:[0,0.15,0.3,0.6,1,2],examples:[0,0.25,0.5,1,1.5,2] };
@@ -76,6 +80,9 @@ export class CurriculumResident {
     const other=settings[key].filter(value=>value!==child[key]);
     child[key]=other[Math.floor(random()*other.length)];
     return new CurriculumResident(id,child,partner?[this.id,partner.id]:[this.id],Math.max(this.generation,partner?.generation??0)+1);
+  }
+  openEvidenceCase(caseId: string, optionCount: number, citations: ReadonlySet<string>): EvidenceLedger {
+    return new EvidenceLedger(caseId, optionCount, citations);
   }
   read(evidence: Evidence[],limit=4) { return retrieve(evidence,this.recipe,limit); }
 }

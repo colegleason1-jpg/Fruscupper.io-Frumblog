@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "development_seed": 72511,
+  "test_seed": 84873,
+  "bootstrap_seed": 20261205,
+  "development_episodes_per_family": 32,
+  "test_episodes_per_family": 128,
+  "widths": [8, 40, 100],
+  "development": [
+    {"id":"spectrum","options":["stellar motion","wavelength scale drift","line misidentification","display artifact"],"checks":[["comparison lamp shifts","AST12","0100"],["multiple displaced rest lines agree","AST11","1100"],["original samples survive independent display","HAR12","1110"],["identification survives a different line list","DIA10","1101"]]},
+    {"id":"pipe","options":["closed-end series","open-end series","weak pickup","display artifact"],"checks":[["active sweep finds even resonance","HAR10","0110"],["response persists in original acquisition","HAR12","1110"],["moving the pickup changes missing component","HAR09","0010"],["repeat sweep confirms the first harmonics","DIA05","1100"]]},
+    {"id":"survey","options":["northeast point","southeast point","northwest point","southwest point"],"checks":[["east-side marker nearer","PLN10","1100"],["north-side marker nearer","PLN09","1010"],["signed horizontal coordinate positive","LAN06","1100"],["north-facing independent sighting","DIA10","1010"]]}
+  ],
+  "test": [
+    {"id":"ensemble-entrance","options":["tempo mismatch","phase offset","ambiguous cue","metrical regrouping"],"checks":[["rate mismatch under an independent clock","MUS01","1000"],["common start removes error","GYM08","0100"],["explicit spoken referent removes discrepancy","LAN06","0010"],["accent change changes perceived grouping","MUS02","0001"]]},
+    {"id":"museum-mesh","options":["open border","duplicate seam","metric deformation","projection artifact"],"checks":[["isolated boundary incidence","SOL12","1000"],["coincident unmerged vertices","SOL11","0100"],["edge lengths disagree in a direct survey","PLN03","0010"],["disagreement vanishes in a second view","SOL06","0001"]]},
+    {"id":"oral-plurals","options":["final voicing issue","sibilant issue","spelling cue","memorized exception"],"checks":[["contrast changes with final voicing","LAN11","1000"],["contrast tracks extra syllable","LAN11","0100"],["written cue changes the oral response","GYM12","0010"],["pattern vanishes for unfamiliar words","LAN12","0001"]]},
+    {"id":"access-hearing","options":["physical access barrier","misleading denominator","disputed allocation rule","unsupported closure premise"],"checks":[["mobility equipment prevented entry","DIA13","1000"],["standardized rate changes the ranking","NUM12","0100"],["group agrees on counts and disputes weights","DIA12","0010"],["records contradict supposed closure","LAN10","0001"]]},
+    {"id":"gallery-photometry","options":["distance difference","unresolved pair","band mismatch","zero-point error"],"checks":[["independent distances differ","AST06","1000"],["image resolves two equal sources","AST14","0100"],["common band removes contrast","AST13","0010"],["reference lamp repeats the offset","DIA10","0001"]]},
+    {"id":"platform-rehearsal","options":["static offset","vertical acceleration","asymmetric support calibration","wrong reference frame"],"checks":[["unequal static reactions repeat after taring","GYM10","1000"],["total force differs from weight","GYM11","0100"],["unloaded readings disagree","NUM07","0010"],["a mirrored reference changes the reported side","LAN06","0001"]]}
+  ],
+  "ledger": {"initial_sources":100,"corrected_sources":30,"new_sources":20,"initial_reliabilities":[0.53,0.55,0.57,0.59],"new_reliabilities":[0.59,0.61,0.63,0.65],"corrections_explain":"Newest version replaces the previous reading of that same source. Shared copies retain their source identity."}
+}
