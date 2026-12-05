@@ -1,0 +1,57 @@
+{
+  "corpus_sha256": "916448fff56522d5d68854dccea454bf02fd7576bb08603b038ce8ddfdba14cf",
+  "whole": {
+    "nodes": 149,
+    "relationships": 365,
+    "component_sizes": [
+      149
+    ],
+    "min_neighbors": 2
+  },
+  "concepts": {
+    "nodes": 113,
+    "relationships": 220,
+    "component_sizes": [
+      113
+    ],
+    "min_neighbors": 2
+  },
+  "cross_discipline": 147,
+  "fields": 9,
+  "branches": 18,
+  "branch_checks_passed": 18,
+  "source_entries": 84,
+  "inquiry_pairs": [
+    [
+      4,
+      5,
+      3
+    ],
+    [
+      5,
+      7,
+      29
+    ],
+    [
+      6,
+      9,
+      4
+    ]
+  ],
+  "inquiry_checks_passed": 36,
+  "questions": 50,
+  "example": {
+    "record": "X32",
+    "nodes_and_links": [
+      5,
+      7
+    ]
+  },
+  "sqlite_integrity": "ok",
+  "rebuilt_files_identical": [
+    "corpus.json",
+    "coverage.json",
+    "branches.json",
+    "evaluation.jsonl"
+  ]
+}

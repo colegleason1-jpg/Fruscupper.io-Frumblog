@@ -1,0 +1,37 @@
+{
+  "scope": "Compiled local application on a 390-pixel viewport. Browser external request forwarded through Node to the pinned GitHub corpus. The standalone reader was opened as a local file.",
+  "turns": [
+    {
+      "question": "Explain X32",
+      "reply": "Compute each fractional change. Both are 0.0002, consistent with the simple low-speed radial Doppler model. Compare a calibration source through the same instrument before endorsing that attribution.\n\nIn the same exposure a reference lamp displays the identical fractional shift. The plotted peaks become narrow when the display is resampled.\n\nInvestigate the wavelength scale first. Finer plotting does not explain why the reference source shifts or produce a new observation. Repeat with an independent wavelength calibration.\n\nAST11 · Reading a pattern of spectral lines ↔ AST12 · A line shift as a radial velocity. Identifying the reference line pattern permits the common shift to be expressed as a tentative radial speed.\n\nA common instrumental shift prevents attributing this measurement to stellar recession. It does not prove that the star’s true radial velocity is zero."
+    },
+    {
+      "question": "What changed?",
+      "reply": "In the same exposure a reference lamp displays the identical fractional shift. The plotted peaks become narrow when the display is resampled.\n\nInvestigate the wavelength scale first. Finer plotting does not explain why the reference source shifts or produce a new observation. Repeat with an independent wavelength calibration.\n\nA common instrumental shift prevents attributing this measurement to stellar recession. It does not prove that the star’s true radial velocity is zero."
+    },
+    {
+      "question": "Show connections",
+      "reply": "AST11 · Reading a pattern of spectral lines ↔ AST12 · A line shift as a radial velocity. Identifying the reference line pattern permits the common shift to be expressed as a tentative radial speed.\n\nAST12 · A line shift as a radial velocity ↔ DIA10 · Distinguishing rival causes with a comparison. The lamp and star respond differently to a purely stellar explanation and identically to a shared scale error.\n\nHAR12 · Why appending zeros cannot recover missing cycles ↔ DIA10 · Distinguishing rival causes with a comparison. Resampling existing peaks cannot serve as the independent calibration experiment."
+    },
+    {
+      "question": "Apply HAR11 rate_hz=8000 samples=4000",
+      "reply": "The acquired duration is 0.5 s. Unpadded Fourier bin spacing is 2 Hz. This figure alone cannot establish two resolved peaks."
+    },
+    {
+      "question": "Now samples=8000",
+      "reply": "The acquired duration is 1 s. Unpadded Fourier bin spacing is 1 Hz. This figure alone cannot establish two resolved peaks."
+    },
+    {
+      "question": "Continue",
+      "reply": "Two nearby tones may blend because a finite observation spreads energy across frequencies."
+    }
+  ],
+  "reader": {
+    "record": "X32",
+    "relationships": 7,
+    "nodes": 5,
+    "branch_filter": "AST-S",
+    "no_horizontal_overflow": true
+  },
+  "page_errors": []
+}
