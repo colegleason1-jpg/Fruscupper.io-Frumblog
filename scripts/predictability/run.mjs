@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
-import { gunzipSync } from 'node:zlib';
+import { readFile, mkdir, copyFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve,join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const [mode,handoffDir,workDir]=process.argv.slice(2);
@@ -15,16 +15,19 @@ const python=(name,...args)=>execFileSync(process.env.PYTHON??'python3',[scripts
 const node=(name,...args)=>execFileSync(process.execPath,['--import','tsx',scripts+name,...args],{cwd:repo,env,stdio:'inherit'});
 await copyFile(join(checkpoint,'dispatches.json'),join(data,'dispatches.json'));
 await copyFile(join(checkpoint,'first-sweep.json'),join(fits,'first-sweep/fitted.json'));
-await writeFile(join(fits,'second-sweep/fitted.json'),gunzipSync(await readFile(join(checkpoint,'second-sweep.json.gz'))));
 python('check_bytes.py');
 python('prepare.py','validation',data);
-if(mode==='refit'){
+const lock=JSON.parse(await readFile(join(checkpoint,'fit-lock.json'),'utf8'));
+const cached=await readFile(join(fits,'fitted.json')).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
+if(mode==='refit' || !cached || createHash('sha256').update(cached).digest('hex')!==lock.fitted_sha256) {
   node('retrieve.mjs','validation',corpus,data);
+  await mkdir(join(fits,'second-sweep/first-sweep'),{recursive:true});
+  await copyFile(join(checkpoint,'first-sweep.json'),join(fits,'second-sweep/first-sweep/fitted.json'));
+  python('prior_grid.py',join(checkpoint,'second-grid.json'),corpus,data,join(fits,'second-sweep'));
   python('score_text.py','fit',corpus,data,fits);
   python('lock.py',fits,data);
   if(!(await readFile(join(fits,'fit-lock.json'))).equals(await readFile(join(checkpoint,'fit-lock.json'))))throw Error('Refit did not reproduce the published lock');
 }else{
-  await writeFile(join(fits,'fitted.json'),gunzipSync(await readFile(join(checkpoint,'fitted.json.gz'))));
   await copyFile(join(checkpoint,'fit-lock.json'),join(fits,'fit-lock.json'));
 }
 python('prepare.py','test',data);

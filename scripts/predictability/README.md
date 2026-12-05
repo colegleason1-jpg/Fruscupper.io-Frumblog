@@ -9,7 +9,7 @@ npm run backtest:predictability -- replay /absolute/path/to/handoff /absolute/pa
 npm run backtest:predictability -- refit /absolute/path/to/handoff /absolute/path/to/refit
 ```
 
-The first command uses the locked development selection. The second computes all 6,240 development candidates in each environment and requires the same fit lock before scoring. The full development grids and the per-case output are on the handoff branch in `curriculum/predictability-v1/`. Run `npm test` for product and evidence-ledger contracts. Each run also checks byte normalization, prefix causality and document-boundary isolation.
+The first command uses a previously reconstructed fit when its hash matches. With an empty working directory it rebuilds that fit from the public numeric specification. The second computes all 6,240 development candidates in each environment and requires the same fit lock before scoring. The development specifications, readable per-case results and checksums for reproducing the full grids are on the handoff branch in `curriculum/predictability-v1/`. Run `npm test` for product and evidence-ledger contracts. Each run also checks byte normalization, prefix causality and document-boundary isolation.
 
 ## Reading the receipts
 
