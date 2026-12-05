@@ -1,13 +1,13 @@
 from pathlib import Path
 import csv, hashlib, json, sqlite3, shutil, re
 from collections import Counter, defaultdict
-from graph import install_inquiries, audit_branches
+from graph import install_inquiries, audit_branches, organize_subjects
 
 ROOT=Path(__file__).resolve().parent
 INPUT=ROOT/'source'
 OUT=ROOT/'release'
 OUT.mkdir(exist_ok=True)
-VERSION='1.1.0'
+VERSION='1.2.0'
 FIELDS={'MUS':'Music and poetry','GYM':'Gymnastic and movement','NUM':'Arithmetic and mathematical reasoning','PLN':'Plane geometry','SOL':'Solid geometry','AST':'Astronomy and historical astrology','HAR':'Harmonics','LAN':'Language and rhetoric','DIA':'Dialectic and civic judgment'}
 
 def rows(path, columns):
@@ -27,9 +27,11 @@ def jsonl(name,items):
 
 def digest(b):return hashlib.sha256(b).hexdigest()
 
-sources={i:{'id':i,'title':t,'publisher':p,'locator':l,'url':u} for i,t,p,l,u in rows('sources.tsv',5)+rows('depth-sources.tsv',5)}
+source_rows=rows('sources.tsv',5)+rows('depth-sources.tsv',5)+rows('expanded-sources.tsv',5)
+sources={i:{'id':i,'title':t,'publisher':p,'locator':l,'url':u} for i,t,p,l,u in source_rows}
+assert len(sources)==len(source_rows), 'duplicate source ID'
 records={};edges=[];pairs=set();adj=defaultdict(set);case_ids=[];lessons=[]
-for file in ('arts.tsv','number-space.tsv','sky-sound.tsv','language-dialectic.tsv','formation.tsv','deep-lessons.tsv','deep-space.tsv','deep-interpretation.tsv'):
+for file in ('arts.tsv','number-space.tsv','sky-sound.tsv','language-dialectic.tsv','formation.tsv','deep-lessons.tsv','deep-space.tsv','deep-interpretation.tsv','expanded-lessons.tsv'):
     for i,t,q,rule,example,boundary,src,related,tags in rows(file,9):
         assert i not in records and i[:3] in FIELDS
         records[i]={'id':i,'type':'lesson','disciplines':[i[:3]],'title':t,'question':q,'explanation':rule,'worked_example':example,'boundary':boundary,'source_ids':src.split(),'keywords':tags}
@@ -41,7 +43,8 @@ def connect(a,b,k,why,kind='concept',evidence=''):
     pairs.add(key);adj[a].add(b);adj[b].add(a)
     edges.append({'from':a,'to':b,'relation':k,'rationale':why,'edge_set':kind,'evidence_record':evidence or a})
 
-for a,b,k,w in rows('relations.tsv',4)+rows('depth-transfers.tsv',4):connect(a,b,k,w)
+for a,b,k,w in rows('relations.tsv',4)+rows('depth-transfers.tsv',4)+rows('expanded-relations.tsv',4):connect(a,b,k,w)
+subjects,subject_rows,subject_lessons=organize_subjects(json.loads((INPUT/'subjects.json').read_text()),FIELDS,lessons)
 branches={}
 for key,field,name,question,sequence,first,second in rows('branches.tsv',7):
     nodes=sequence.split()
@@ -95,7 +98,14 @@ report['study_branches']=len(branches)
 report['branches_by_discipline']=paths_by_field
 report['inquiry_graphs']=inquiry_audits
 report['inquiries_passing_local_rule']=sum(v['explained_links_used']>v['nodes'] for v in inquiry_audits.values())
+report['subject_catalog']={
+    'subfields':sum(map(len,subjects.values())),
+    'subject_groups':len(subject_rows)-sum(map(len,subjects.values())),
+    'lesson_topics':len(subject_lessons),
+    'groups_per_discipline':dict(Counter(row[2] for row in subject_rows)),
+}
 write('branches.json',branches)
+write('subjects.json',subjects)
 probes=[{'id':i,'query':q,'relevant_ids':a.split(),'answer':answer,'qualification':c} for i,q,a,answer,c in rows('probes.tsv',5)+rows('deep-probes.tsv',5)]; assert all(set(p['relevant_ids'])<=set(records) for p in probes)
 jsonl('records.jsonl',entries);jsonl('relationships.jsonl',edges);jsonl('evaluation.jsonl',probes);write('sources.json',sources);write('disciplines.json',FIELDS);write('coverage.json',report)
 
@@ -117,11 +127,15 @@ CREATE TABLE relationships(from_id TEXT REFERENCES records,to_id TEXT REFERENCES
 CREATE INDEX relations_in ON relationships(to_id);
 CREATE TABLE study_branches(id TEXT PRIMARY KEY,name TEXT NOT NULL,discipline TEXT REFERENCES disciplines,question TEXT NOT NULL);
 CREATE TABLE branch_stages(branch_id TEXT REFERENCES study_branches,stage INTEGER,record_id TEXT REFERENCES records,PRIMARY KEY(branch_id,stage));
+CREATE TABLE subjects(id TEXT PRIMARY KEY,parent_id TEXT REFERENCES subjects,discipline_id TEXT NOT NULL REFERENCES disciplines,title TEXT NOT NULL);
+CREATE TABLE subject_lessons(subject_id TEXT NOT NULL REFERENCES subjects,lesson_id TEXT NOT NULL UNIQUE REFERENCES records,PRIMARY KEY(subject_id,lesson_id));
 CREATE TABLE inquiry_bridges(inquiry_id TEXT REFERENCES records,from_id TEXT REFERENCES records,to_id TEXT REFERENCES records,rationale TEXT NOT NULL,PRIMARY KEY(inquiry_id,from_id,to_id));
 CREATE VIRTUAL TABLE corpus_fts USING fts5(id UNINDEXED,title,keywords,body,tokenize='unicode61 remove_diacritics 2');''')
 con.executemany('INSERT INTO disciplines VALUES (?,?)',FIELDS.items());con.executemany('INSERT INTO sources VALUES (?,?,?,?,?)',[(s['id'],s['title'],s['publisher'],s['locator'],s['url']) for s in sources.values()]);
 for r in entries:
     con.execute('INSERT INTO records VALUES (?,?,?,?,?,?)',(r['id'],r['type'],r['title'],r['text'],r['keywords'],json.dumps(r,ensure_ascii=False)));con.execute('INSERT INTO corpus_fts VALUES (?,?,?,?)',(r['id'],r['title'],r['keywords'],r['text']));con.executemany('INSERT INTO record_sources VALUES (?,?)',[(r['id'],s) for s in r['source_ids']]);con.executemany('INSERT INTO record_disciplines VALUES (?,?)',[(r['id'],s) for s in r['disciplines']]);
+con.executemany('INSERT INTO subjects VALUES (?,?,?,?)',subject_rows)
+con.executemany('INSERT INTO subject_lessons VALUES (?,?)',subject_lessons)
 for b in branches.values():
     con.execute('INSERT INTO study_branches VALUES (?,?,?,?)',(b['id'],b['name'],b['discipline'],b['question']))
     con.executemany('INSERT INTO branch_stages VALUES (?,?,?)',[(b['id'],j,k) for j,k in enumerate(b['sequence'],1)])

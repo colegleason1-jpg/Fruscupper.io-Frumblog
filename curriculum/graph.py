@@ -1,4 +1,46 @@
 from collections import defaultdict
+import re
+import unicodedata
+
+
+def organize_subjects(definitions, disciplines, lesson_ids):
+    """Index each lesson under one canonical subject path."""
+    assert set(definitions) == set(disciplines)
+    lesson_ids = set(lesson_ids)
+    subject_rows = []
+    lesson_rows = []
+    seen_subjects = set()
+    seen_lessons = set()
+
+    def visit(group, field, parent_id=None):
+        title = group['title'].strip()
+        normalized = unicodedata.normalize('NFKD', title).encode('ascii', 'ignore').decode().lower()
+        slug = re.sub(r'[^a-z0-9]+', '-', normalized).strip('-')
+        subject_id = f'{parent_id or field}/{slug}'
+        assert slug and subject_id not in seen_subjects, subject_id
+        seen_subjects.add(subject_id)
+        subject_rows.append((subject_id, parent_id, field, title))
+
+        subject = {'id': subject_id, 'title': title}
+        if 'children' in group:
+            assert set(group) == {'title', 'children'} and group['children'], subject_id
+            subject['children'] = [visit(child, field, subject_id) for child in group['children']]
+        else:
+            assert set(group) == {'title', 'lessons'} and group['lessons'], subject_id
+            subject['lessons'] = group['lessons']
+            for lesson in group['lessons']:
+                assert lesson in lesson_ids and lesson.startswith(field), (subject_id, lesson)
+                assert lesson not in seen_lessons, lesson
+                seen_lessons.add(lesson)
+                lesson_rows.append((subject_id, lesson))
+        return subject
+
+    catalog = {}
+    for field in disciplines:
+        assert definitions[field] and all('children' in group for group in definitions[field]), field
+        catalog[field] = [visit(group, field) for group in definitions[field]]
+    assert seen_lessons == lesson_ids, sorted(lesson_ids - seen_lessons)
+    return catalog, subject_rows, lesson_rows
 
 def install_inquiries(records, edges, case_ids, bridges, connect):
     pairs = {tuple(sorted((edge['from'], edge['to']))): edge for edge in edges}
