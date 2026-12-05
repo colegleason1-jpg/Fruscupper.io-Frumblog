@@ -11,6 +11,7 @@ import {
 import type { BlogPost } from '../types/blog';
 import { runTheta0Turn, type Theta0Action } from '../theta0/engine';
 import { chooseAlternative, withSiteStatus, type DialogueTurn } from '../theta0/conversation';
+import { curriculumRequest } from '../curriculum/requests';
 import { readPublicSiteStatus } from '../theta0/siteStatus';
 import { calculate } from '../theta0/dialogueMath';
 import {
@@ -92,6 +93,7 @@ const STARTER_PROMPTS = [
   'filter Architecture',
   'Compare 128 funding levels for 75% of the full response',
   'Summarize hugging face',
+  'Study how two rhythms share a pulse',
   '15% of 100000',
 ];
 
@@ -114,6 +116,8 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
   // Console state
   const [input, setInput] = useState('');
   const nextTurnId = useRef(0);
+  const pendingStudy = useRef(false);
+  const [studyBusy, setStudyBusy] = useState(false);
   const [turns, setTurns] = useState<Turn[]>(() => [
     {
       id: 'init',
@@ -254,21 +258,40 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
   const waitingForCatalog = (text: string) => catalogStatus === 'loading'
     && !/^(?:help|commands|\?)$/i.test(text.trim()) && !calculate(text);
 
-  const submitPrompt = (text: string) => {
+  const submitPrompt = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed || waitingForCatalog(trimmed)) return;
+    if (!trimmed || waitingForCatalog(trimmed) || pendingStudy.current) return;
     triggerHaptic('tap', true);
     setIsThinking(true);
     onOrientationChange({
       ...telemetry.orientation,
       azimuthDeg: (telemetry.orientation.azimuthDeg + 60) % 360,
     });
-    window.setTimeout(() => setIsThinking(false), 550);
 
-    const result = runTheta0Turn(trimmed, posts, taxonomy, turns.at(-1), {
-      options: monteCarloOptions, model: pinnArtifact, orientation: telemetry.orientation, budget: milpBudget,
-      solver: { taxonomy, responseKind, calibration, telemetry },
-    });
+    const previous = turns.at(-1);
+    const study = curriculumRequest(trimmed, previous);
+    const continuing = previous?.focus?.kind === 'reading' && previous.focus.sources.some(s => s.post.id.startsWith('curriculum-')) && /^(?:continue|tell me more|go on)[.!?]?$/i.test(trimmed);
+    let result: DialogueTurn;
+    if (study || continuing) {
+      pendingStudy.current = true;
+      setStudyBusy(true);
+      try {
+        const { loadCurriculum } = await import('../curriculum/study');
+        const { answerCurriculum } = await import('../curriculum/answers');
+        const index = await loadCurriculum();
+        result = study ? answerCurriculum(index, study, taxonomy.name) : runTheta0Turn(trimmed, index.posts, taxonomy, previous);
+      } catch {
+        result = { label: 'Curriculum', alternatives: [], trace: [], response: { intent: 'clarify', reply: 'The curriculum could not be loaded. Try the question again.', matches: [], corrections: [], actions: [], taxonomyUsed: taxonomy.name } };
+      } finally {
+        pendingStudy.current = false;
+        setStudyBusy(false);
+      }
+    } else {
+      result = runTheta0Turn(trimmed, posts, taxonomy, previous, {
+        options: monteCarloOptions, model: pinnArtifact, orientation: telemetry.orientation, budget: milpBudget,
+        solver: { taxonomy, responseKind, calibration, telemetry },
+      });
+    }
     const proposal = buildStateProposal(trimmed, currentState);
     const id = 'query-' + ++nextTurnId.current;
     setTurns((prev) => [
@@ -280,7 +303,8 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
         proposal,
       },
     ]);
-    setInput('');
+    setInput(current => current.trim() === trimmed ? '' : current);
+    window.setTimeout(() => setIsThinking(false), 550);
     if (result.readSite) {
       void readPublicSiteStatus().then(status => {
         setTurns(history => history.map(turn => turn.id === id ? withSiteStatus(turn, status, posts) : turn));
@@ -576,13 +600,14 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               </div>
               <button
                 type="submit"
-                disabled={waitingForCatalog(input)}
+                disabled={studyBusy || waitingForCatalog(input)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 Run Query
                 <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
+            <p className="mt-2 text-xs text-zinc-600">Study a topic or compare two curriculum records. After an inquiry, ask “What changed?” or “Show connections.”</p>
 
             {catalogStatus !== 'ready' && (
               <p id="theta-catalog-status" role="status" className="mt-2 text-sm text-zinc-600">
@@ -600,7 +625,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => submitPrompt(prompt)}
-                  disabled={waitingForCatalog(prompt)}
+                  disabled={studyBusy || waitingForCatalog(prompt)}
                   className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] text-left disabled:opacity-50"
                 >
                   {prompt}
@@ -622,13 +647,19 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   </span>
                 </div>
 
-                <p className="mt-4 text-base leading-relaxed text-zinc-900">
+                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-zinc-900">
                   {turn.response.reply}
                 </p>
 
                 {!!turn.response.sources?.length && (
                   <div aria-label="Supporting dispatches" className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                    {turn.response.sources.map(post => (
+                    {turn.response.sources.map(post => post.id.startsWith('curriculum-') ? (
+                      <details key={post.id} className="w-full text-sm">
+                        <summary className="cursor-pointer text-[#1E3A8A]">{post.id.slice(11).toUpperCase()} · {post.title}</summary>
+                        <p className="mt-2">{post.summary}</p><p className="whitespace-pre-line">{post.body}</p>
+                        {post.externalRef && <a className="underline" href={post.externalRef.url} target="_blank" rel="noreferrer">{post.externalRef.label}</a>}
+                      </details>
+                    ) : (
                       <button key={post.id} type="button" onClick={() => onSelectPost(post)}
                         className="text-left text-xs text-[#1E3A8A] hover:underline">
                         {post.title}

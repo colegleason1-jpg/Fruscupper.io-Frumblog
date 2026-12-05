@@ -17,7 +17,8 @@
     "release:verify": "bash scripts/release.sh",
     "release:publish": "bash scripts/release.sh --publish",
     "release:live": "node scripts/verify-live.mjs",
-    "backtest:memory": "node --import tsx scripts/memory-probe.mjs"
+    "backtest:memory": "node --import tsx scripts/memory-probe.mjs",
+    "backtest:curriculum": "node --import tsx scripts/curriculum-trial.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
