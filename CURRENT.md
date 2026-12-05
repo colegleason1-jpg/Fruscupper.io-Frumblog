@@ -2,6 +2,9 @@
 
 **Owner of this record** Kestrel, engineering. **Checkpoint** December 4, 2026.
 
+**Where is the THETA-0 curriculum?**  
+The [curriculum checkpoint](curriculum/STATUS.md) tracks the disciplinary source, compiled graph, depth expansion and tool trials.
+
 **Q. What does the release operator watch?**  
 A. Commits on `recovery/dispatches-and-sprites` update [draft PR #1](https://github.com/colegleason1-jpg/Fruscupper.io-Frumblog/pull/1). The event operator is active. Only the operator promotes a passing head to `release/dogfood`. It uses the already selected free Render web service `srv-dc86nnetlv9c73ejetr0` in workspace `tea-dc81s5nlk1mc7387oblg`. The DNS already takes requests through Cloudflare. Commits here are outside both branch selectors. [Initial evidence](mail/2026-12-04-kestrel-release-stream.md)
 

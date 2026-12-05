@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "lessons": 77,
+  "inquiries": 24,
+  "sources": 64,
+  "concept_graph": {
+    "nodes": 77,
+    "unique_pairs": 122,
+    "connected_components": 1,
+    "component_sizes": [
+      77
+    ],
+    "isolates": [],
+    "minimum_degree": 2,
+    "average_degree": 3.169
+  },
+  "whole_graph": {
+    "nodes": 101,
+    "unique_pairs": 218,
+    "connected_components": 1,
+    "component_sizes": [
+      101
+    ],
+    "isolates": [],
+    "minimum_degree": 2,
+    "average_degree": 4.317
+  },
+  "cross_discipline_concept_pairs": 92,
+  "discipline_pair_counts": {
+    "AST–DIA": 5,
+    "AST–GYM": 2,
+    "AST–HAR": 2,
+    "AST–LAN": 3,
+    "AST–MUS": 1,
+    "AST–NUM": 5,
+    "AST–PLN": 4,
+    "AST–SOL": 2,
+    "DIA–GYM": 5,
+    "DIA–HAR": 2,
+    "DIA–LAN": 5,
+    "DIA–MUS": 3,
+    "DIA–NUM": 1,
+    "DIA–PLN": 4,
+    "DIA–SOL": 3,
+    "GYM–HAR": 1,
+    "GYM–LAN": 1,
+    "GYM–MUS": 2,
+    "GYM–NUM": 3,
+    "GYM–PLN": 4,
+    "GYM–SOL": 2,
+    "HAR–LAN": 1,
+    "HAR–MUS": 4,
+    "HAR–NUM": 2,
+    "HAR–SOL": 1,
+    "LAN–MUS": 7,
+    "LAN–NUM": 2,
+    "LAN–PLN": 1,
+    "LAN–SOL": 1,
+    "MUS–NUM": 4,
+    "MUS–PLN": 1,
+    "NUM–PLN": 1,
+    "NUM–SOL": 2,
+    "PLN–SOL": 5
+  },
+  "per_discipline_lessons": {
+    "AST": 10,
+    "DIA": 9,
+    "GYM": 9,
+    "HAR": 8,
+    "LAN": 8,
+    "MUS": 9,
+    "NUM": 8,
+    "PLN": 8,
+    "SOL": 8
+  },
+  "relation_types": {
+    "analogy": 12,
+    "applies": 30,
+    "applies_concept": 96,
+    "distinguishes": 18,
+    "extends": 7,
+    "historical": 5,
+    "illustrates": 5,
+    "limits": 9,
+    "precedes": 1,
+    "requires": 25,
+    "responds_to": 1,
+    "transfers": 9
+  },
+  "counting_rule": "Distinct unordered node pairs, with one stated relationship per pair. Sources, hyperlinks, query fixtures, self-links and reverse duplicates are excluded. Inquiries are counted only in the whole graph."
+}

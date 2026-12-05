@@ -1,0 +1,122 @@
+MUS01|HAR01|applies|Beats per minute and vibration frequency both express repetitions per unit time. A beat in a phrase and an acoustic vibration refer to different events.
+MUS01|NUM02|requires|A tempo marking becomes a duration only after the beat unit and time unit are specified.
+MUS01|MUS02|distinguishes|Tempo governs how quickly beats arrive. Meter governs how those beats form larger groups.
+MUS02|MUS03|requires|Calling a meter compound requires identifying which events are beats and which are subdivisions.
+MUS02|LAN03|analogy|An accent can group identical onsets in different ways, like a modifier grouping identical words into different phrases.
+MUS02|NUM08|limits|Regrouping six onsets preserves the count while changing the perceived meter.
+MUS03|NUM01|applies|Simple and compound divisions give two or three equal durations per beat, which can be compared as ratios.
+MUS03|LAN06|requires|A tempo marking such as 60 needs a reference beat before a reader can translate it into bar duration.
+MUS04|NUM04|applies|Coincident attacks on a shared grid occur at positions common to both patterns. A common multiple predicts recurrence after a common start.
+MUS04|GYM08|transfers|The same grid that locates three-against-two attacks locates deliberate footfall offsets between two dancers.
+MUS04|HAR03|analogy|A 3:2 rhythm and two tones in a pure fifth both repeat on a shared cycle, though their time scales and perceived qualities differ.
+MUS05|MUS02|requires|An offbeat accent counts as syncopation only against an established metrical expectation.
+MUS05|LAN05|analogy|An offbeat and an implicature both rely on an expectation supplied by context. One is temporal and the other pragmatic.
+MUS06|HAR02|transfers|Transposing a motive can preserve interval ratios while changing every absolute sounding frequency.
+MUS06|LAN08|analogy|A varied motive and a paraphrase each preserve selected relations while changing their surface form. Their criteria for fidelity differ.
+MUS07|LAN04|limits|Each singer having a partner in a texture does not imply that one singer shares every entrance.
+MUS07|HAR07|distinguishes|Several melodic lines create texture. Several partials can contribute to the timbre of just one note.
+MUS07|DIA07|analogy|Independent melodic lines suggest asking how distinct roles contribute to a whole. Their acoustic fit cannot decide whose interests an institution serves.
+MUS08|LAN08|requires|A faithful description of a cadence must preserve whether the claim concerns the score, a performance, or a listener’s response.
+MUS08|DIA08|analogy|A musical decision and a civic decision can both require making a purpose explicit. Their standards of justification arise from different practices.
+MUS09|GYM09|historical|Socrates considers musical and gymnastic education together when asking how a guardian’s dispositions develop.
+MUS09|LAN08|applies|Changing the narrator or the audience can make the same action appear admirable or blameworthy.
+MUS09|DIA07|extends|Once a story praises power, the dialogue about whose interest an action serves offers a concrete way to question that praise.
+GYM01|PLN06|applies|The projected position of the center of mass relative to a support boundary is a geometric condition in a static balance problem.
+GYM01|SOL06|limits|A silhouette of a body gives incomplete evidence about mass distribution and support in depth.
+GYM01|GYM02|requires|Once the weight’s line of action crosses a pivot edge, its moment can turn the object outward.
+GYM02|NUM02|requires|Torque combines force and perpendicular distance, so both magnitude and units must be retained.
+GYM02|SOL08|analogy|Both torque and pyramid volume use a perpendicular distance. A longer sloping distance changes each result if substituted.
+GYM03|NUM05|applies|A whole-route speed pools distance and elapsed time. Segment speeds receive time weights.
+GYM03|PLN03|distinguishes|Following two perpendicular legs and returning along a diagonal separates distance traveled from straight-line displacement.
+GYM03|AST03|requires|A comparison of successive observations or movements requires a stable time reference and a defined interval.
+GYM04|NUM02|requires|Momentum change divided by seconds has units of newtons, giving an independent check on the average-force calculation.
+GYM04|DIA05|limits|Equal measured impulse is compatible with different force histories. Further observations can discriminate among them.
+GYM05|PLN07|applies|A mark rotating at fixed radius follows an arc whose length is its radius times the swept angle in radians.
+GYM05|PLN05|distinguishes|Rotating a rigid body preserves handedness. A mirror instruction reverses it even when the outline looks familiar.
+GYM06|DIA05|transfers|Retention and transfer tests can discriminate durable learning from dependence on a cue present only during practice.
+GYM06|DIA09|analogy|Testing later performance under changed responsibilities resembles a transfer test in structure. Plato’s civic standard also contains a judgment about purpose.
+GYM07|LAN08|requires|A feedback sentence should make clear whether it reports an outcome or a directly observed movement.
+GYM07|DIA05|applies|An observed miss admits several movement-based explanations. A discriminating movement observation can narrow them.
+GYM08|AST07|transfers|Sampling two moving partners at one repeated phase can conceal their motion in the same way fixed-cadence sky observations can.
+GYM08|HAR01|requires|Expressing an offset as a fraction of a cycle requires the cycle’s period as well as a time difference.
+GYM09|DIA08|historical|The formation of a guardian’s dispositions early in the dialogue supplies premises for the later discussion of service and duty.
+NUM01|HAR03|applies|A pure fifth is characterized by the ordered ratio 3:2. Equal hertz differences do not preserve that interval.
+NUM01|SOL07|applies|Mass per unit volume is a ratio whose numerator, denominator, and measured boundary determine its meaning.
+NUM02|NUM07|requires|Interval endpoints must use the same unit before they can support a guarantee about fit.
+NUM02|AST06|requires|The convenient inverse-parallax distance formula assumes arcseconds and parsecs.
+NUM03|AST05|distinguishes|A direct proportion scales linearly. Kepler’s relation instead makes period proportional to semimajor axis raised to the three-halves power.
+NUM03|HAR05|limits|The inverse relation between string length and fundamental assumes fixed wave speed. Varying tension changes the proportionality factor.
+NUM04|AST07|applies|A common repeat interval can make a sampling schedule revisit the same event phase indefinitely.
+NUM04|AST10|transfers|Both cyclic schedules and chart angles admit multiple numerical representatives of the same position after full turns.
+NUM05|DIA08|limits|A pooled service rate can conceal which groups received a benefit, a distinction the public purpose may require.
+NUM05|LAN04|distinguishes|A high average over people cannot establish a statement that quantifies over every person individually.
+NUM06|NUM01|requires|Percentage change divides a difference by a specified baseline. Swapping baselines changes the result.
+NUM06|LAN01|requires|“Increased by” and “increased to” assign different roles to a number even when the same words and percentages recur.
+NUM07|SOL05|applies|The smallest possible clearance and largest possible object dimensions determine whether a fit is guaranteed from bounded measurements.
+NUM07|AST06|limits|An uncertainty range that approaches zero makes inversion of a parallax reading particularly sensitive.
+NUM08|PLN08|analogy|A one-to-one regrouping preserves count. Dividing a figure and reassembling congruent pieces preserves area when gaps and overlaps are excluded.
+PLN01|SOL01|extends|A uniform scale factor appears twice in an area calculation and three times in a volume calculation.
+PLN01|PLN06|applies|A common sun angle creates equiangular triangles and allows a height ratio to be inferred from shadow lengths.
+PLN01|PLN05|distinguishes|Every rigid transformation preserves scale. Similarity also permits a common change in lengths.
+PLN02|SOL02|extends|Enclosed area and perimeter can change separately in the plane. Volume and exposed area can likewise change separately in a solid.
+PLN02|DIA04|applies|Equal-perimeter rectangles with different areas furnish a concrete counterexample to a universal claim.
+PLN03|SOL04|applies|The radius of a spherical section follows from a right triangle connecting the sphere center, the section center, and its rim.
+PLN03|SOL05|applies|Two successive right-triangle calculations give a rectangular box’s space diagonal.
+PLN04|DIA03|applies|Strict triangle inequalities provide a feasibility criterion for three positive side lengths in a nondegenerate Euclidean triangle.
+PLN05|LAN06|transfers|Handedness instructions and words such as “left” acquire a usable meaning only when the reference frame is specified.
+PLN06|DIA06|illustrates|A shadow can preserve a measurable relation while leaving its cause underdetermined, giving a concrete comparison for the cave.
+PLN06|AST06|distinguishes|Shadow measurement and parallax both require geometric references. The first uses shared lighting, the second a known observer baseline.
+PLN07|AST04|applies|A swept sector depends on radius and angular displacement, clarifying how equal areas can accompany different angular speeds.
+PLN07|AST10|applies|The shorter circular separation determines the angle named by a traditional aspect.
+PLN08|DIA02|applies|Congruent pieces and rectangle assumptions support a proof independently of how persuasive a drawing appears.
+SOL01|SOL02|requires|Uniform scale changes surface and volume by different powers, accounting for the change in surface-to-volume ratio.
+SOL02|SOL03|applies|Unfolding exposed faces makes surface area countable. Removing a lid changes which faces belong to the surface being measured.
+SOL03|SOL05|distinguishes|Sufficient total sheet area and sufficient area inside a sheet boundary are different demands when fitting a connected net.
+SOL04|SOL06|distinguishes|A section records the intersection with a plane. A silhouette projects along a viewing direction. A circular result can arise in both procedures.
+SOL04|DIA05|applies|A second section at a different height experimentally separates two models that agree on a first section.
+SOL05|DIA03|illustrates|Enough volume is a necessary condition for rigid fit. The space diagonal supplies an independent obstruction.
+SOL06|DIA06|illustrates|Two different solids can produce the same projected outline, illustrating why accurate shadow recognition can leave the source unknown.
+SOL07|LAN06|requires|The boundary referred to by “its volume” changes when measuring an entire hollow object instead of the material of its shell.
+SOL08|PLN03|applies|A right-triangle relation can connect perpendicular height, slant height, and half the base width in a regular square pyramid.
+AST01|SOL06|applies|An observer sees a projected illuminated fraction of the lunar surface. Moving the observer changes the appearance without changing which side faces the light.
+AST01|DIA05|applies|The pattern of phases and the geometry of eclipses predict different observations, allowing the shadow explanation for ordinary phases to be assessed.
+AST02|DIA04|applies|Opposite seasonal patterns in opposing hemispheres challenge a universal explanation based only on Earth–Sun distance.
+AST02|PLN06|transfers|A change in solar elevation changes shadow lengths. A fixed gnomon can provide evidence of the seasonal change in Sun angle.
+AST03|LAN06|applies|A day is tied to a reference, just as “tomorrow” is tied to an occasion of utterance. Both references matter in an observing schedule.
+AST04|AST05|distinguishes|The area law describes motion within one orbit. The period law compares the sizes and periods of different orbits about the same central mass.
+AST05|DIA03|requires|A common central mass is a condition for carrying the same period–size constant across orbits.
+AST06|SOL06|extends|A second viewpoint supplies information along a direction that a single projection can conceal.
+AST07|DIA05|illustrates|A constant signal and a changing one can agree at every sampled instant. Choose a new sampling time that separates their predictions.
+AST08|LAN07|distinguishes|A historical prediction and an observation can appear in one sentence. Their modality determines what evidence would bear on each.
+AST08|DIA02|limits|Correctly calculating a conjunction does not supply the missing premise connecting it to a forecast of an earthly outcome.
+AST09|AST10|requires|A chart’s longitudes must share the same coordinate convention before an angular separation can be computed.
+AST09|LAN06|analogy|Longitude from an equinox and a contextual word like “here” are interpretable only after their reference is supplied.
+HAR01|HAR05|requires|The relation between wave speed, wavelength, and frequency identifies the fundamental of the stretched string.
+HAR02|HAR06|requires|The octave ratio of two sets the endpoint for a twelve-step equal division.
+HAR03|HAR08|requires|The frequency ratio for a pure fifth makes it possible to test whether a circle of such fifths closes on exact octaves.
+HAR04|AST07|distinguishes|Physical interference changes the acoustic envelope. Sampling can create a misleading observed period without a corresponding envelope in the signal.
+HAR05|DIA03|illustrates|Fixed wave speed is part of the sufficient conditions for a halved vibrating length to double the fundamental.
+HAR06|HAR08|responds_to|Equal temperament changes each fifth slightly to satisfy exact octave closure after twelve equal divisions.
+HAR07|LAN02|analogy|One heard pitch can have different spectral makeups, just as a written form can admit different senses. Context resolves these ambiguities in different ways.
+HAR08|DIA08|analogy|Once incompatible goals are demonstrated, choosing which constraint to prioritize depends on the purpose the decision is intended to serve.
+LAN01|DIA01|requires|Correctly assigning roles in a sentence is a prerequisite for reconstructing the premises that support its conclusion.
+LAN02|LAN03|distinguishes|Several meanings of a word and several syntactic attachments of a phrase can produce distinct readings by different mechanisms.
+LAN03|LAN04|extends|Ambiguity can concern the scope of a quantifier as well as the attachment of a descriptive phrase.
+LAN04|DIA04|applies|Assigning a distinct witness to each reader constructs a countermodel to the claim that everyone read one common book.
+LAN05|DIA02|distinguishes|A conversational suggestion can be canceled. A deductive entailment cannot permit true premises and a false conclusion.
+LAN06|LAN08|requires|Faithful quotation across contexts requires recording the original speaker, place, and time when indexicals carry the meaning.
+LAN07|DIA03|distinguishes|Permission to perform an act can be necessary for an authorized decision while being insufficient to impose a duty.
+LAN08|DIA06|extends|The obligation to explain after returning to the cave raises an audience question. A listener may have no access to the experiences invoked by the returning speaker.
+DIA01|DIA02|precedes|Identify the premises and conclusion before testing whether the inference is valid.
+DIA02|DIA04|applies|A countermodel with true premises and a false conclusion establishes deductive invalidity.
+DIA03|DIA04|applies|One case satisfying a proposed sufficient condition without the promised outcome refutes its sufficiency.
+DIA04|DIA05|distinguishes|A counterexample can dispose of a universal proposal. Selecting a replacement explanation requires additional comparison.
+DIA06|DIA09|historical|Book VII applies the return from the cave to the trained guardian’s later obligations in the city.
+DIA07|DIA08|historical|The question of whom rule serves provides a reason to examine how a guardian’s property arrangements affect incentives.
+DIA08|DIA09|extends|The argument about civic motivation and the staged curriculum jointly explain why advanced study culminates in periods of public service.
+HAR04|HAR01|requires|The swells per second of a beat envelope use the same frequency units as the two tones. The envelope and tones are distinct periodic events.
+PLN04|PLN03|distinguishes|Triangle inequalities test whether three lengths can close. An additional square relation determines whether the resulting triangle is right-angled.
+AST10|HAR03|historical|Ptolemy explicitly compares the fractions of a turn defining aspects with ratios used in music. His analogy is evidence about his reasoning and does not establish an earthly effect.
+AST03|MUS01|transfers|An observing event can require both a timed musical entrance and the transit of a star. A correct tempo still needs the right clock for its starting cue.
+HAR05|SOL01|limits|Halving an instrument model scales its case volume by one eighth while changing a similar string’s fundamental by another law, depending on wave speed.
+MUS04|PLN07|transfers|On a circular phase diagram the three attacks divide a turn into 120-degree sectors and the two attacks into 180-degree sectors.
