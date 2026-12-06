@@ -4,11 +4,12 @@ import { runTheta0Turn } from '../theta0/engine';
 import type { DialogueScenario } from '../theta0/scenarioDialogue';
 import type { DomainTaxonomy } from '../theta0/types';
 import { curriculumRequest } from './requests';
+import { correctedQuantity } from './rules';
 import type { CurriculumIndex } from './study';
 
 type PastTurn = DialogueTurn & { query?: string };
 const restore = /^(?:(?:go|come|get|switch|return)\s+)?(?:back|return)\s+to\s+(?:(?:the|my|our|that|earlier|previous)\s+)*(draft|message|invitation|exercise|tool|inquiry|case|calculation|budget|policy|funding)(?:\s*[.,:!?–—-]\s*|\s+and\s+|$)(.*)$/i;
-const includeResult = /^(?:put|add|include|work|use)\s+(?:that|this|the|your)\s+(?:fact|result|finding|number|explanation|answer)\s+(?:in|into)\s+(?:(?:my|the|our|that)\s+)?(?:draft|message|invitation)[.!?]*$/i;
+const includeResult = /^(?:put|add|include|work|use)\s+(?:that|this|the|your)\s+(?:fact|result|finding|number|explanation|answer)\s+(?:in|into)\s+(?:(?:my|the|our|that)\s+)?(?:draft|message|invitation|note|email|letter)[.!?]*$/i;
 const naturalTopic = /^tell (?:me|us) about (.+?)[?!.]*$/i;
 const reset = /^(?:start over|reset conversation|new topic|forget that)[?!.]*$/i;
 const clean = (input:string) => input.replace(/[’‘]/g,"'").trim();
@@ -52,6 +53,18 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
     }
   }
   try {
+    const correction=/^(?:use|try)\s+([+-]?\d+(?:\.\d+)?)\s*([a-z°]+)\s+for\s+(?:the\s+)?(.+?)(?:\s+instead)?[.!?]*$/i.exec(query);
+    if(correction) {
+      const matches=new Map<string,{turn:PastTurn;input:string}>();
+      for(const turn of activeTurns(history,taxonomy.name)) {
+        if(!belongs(turn,'tool'))continue;
+        const id=turn.response.sources![0].id.slice(11).toUpperCase();
+        const change=correctedQuantity(id,correction[1],correction[2].toLowerCase(),correction[3].toLowerCase());
+        if(change && !matches.has(id))matches.set(id,{turn,input:change});
+      }
+      if(matches.size!==1)return clarify('Which exercise and input should use that measurement? Include the quantity and its unit.');
+      const match=[...matches.values()][0]; last=match.turn; query='Change '+match.input;
+    }
     if(includeResult.test(query)) {
       const draft=activeTurns(history,taxonomy.name).find(t=>belongs(t,'draft'));
       if(!draft || !last)return clarify('Which draft and which earlier finding should I use?');
@@ -76,6 +89,13 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
     if(budgetRate) query='Cut the budget by '+budgetRate[1]+'% and compare P90';
     const subject=naturalTopic.exec(query)?.[1];
     let study=curriculumRequest(query,last);
+    if(!study && /^(?:a|one|the) fact[.!?]*$/i.test(query))return clarify('What topic would you like a sourced fact about?');
+    if(!study && last && belongs(last,'inquiry') && /^(?:suppose|what if|if)\b.+\b(?:revise|change your (?:answer|judgment))\b/i.test(query)) {
+      const {answerCurriculum}=await import('./answers');
+      const id=last.response.sources![0].id.slice(11).toUpperCase();
+      const conditional=answerCurriculum(await getIndex(),{operation:'revision',query:id},taxonomy.name);
+      return {...conditional,name:last.name,response:{...conditional.response,reply:'The recorded comparison assumes this observation. '+conditional.response.reply+' If your observation differs, describe what you saw so we can distinguish the cases.'}};
+    }
     const tryTopic=subject && !/^(?:you|yourself|frumscupper(?:\.io)?|theta[- ]?(?:0|zero))$/i.test(subject);
     const continuing=last?.focus?.kind==='reading' && last.focus.sources.some(s=>s.post.id.startsWith('curriculum-')) && /^(?:continue|tell me more|go on)[.!?]?$/i.test(query);
     if(study || tryTopic || continuing) {

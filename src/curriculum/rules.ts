@@ -29,3 +29,17 @@ export function applyRule(id:string,args:string,previous:Record<string,number|st
   const reply=rule.compute(values);
   return {reply:reply??'The input values are outside the domain of '+id+'. Expected fields: '+rule.fields.join(', ')+'.',values:reply?values:previous};
 }
+
+// Only bind a natural correction when its quantity and explicit unit identify one active input.
+const quantities: Record<string,[RegExp,RegExp]> = {
+  rest_nm: [/^(?:rest|reference)(?: wavelength)?$/, /^nm$/],
+  observed_nm: [/^(?:observation|observed wavelength|measured wavelength)$/, /^nm$/],
+  mass_kg: [/^mass$/, /^kg$/], reaction_n: [/^(?:reaction|reaction force)$/, /^n$/],
+  bpm: [/^(?:tempo|beat rate)$/, /^bpm$/], angle_deg: [/^(?:angle|mirror angle)$/, /^(?:°|deg|degrees?)$/],
+  rate_hz: [/^(?:sampling rate|sample rate)$/, /^hz$/], samples: [/^(?:record length|sample count)$/, /^samples?$/],
+  hours: [/^(?:available time|total time|duration)$/, /^(?:h|hours?)$/],
+};
+export function correctedQuantity(id:string, value:string, unit:string, name:string):string|undefined {
+  const field=calculations[id]?.fields.find(key=>quantities[key]?.[0].test(name) && quantities[key][1].test(unit));
+  return field ? field+'='+value : undefined;
+}
