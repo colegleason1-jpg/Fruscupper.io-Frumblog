@@ -1,0 +1,1231 @@
+{
+  "MUS": [
+    {
+      "id": "MUS/rhythm-and-metric-organization",
+      "title": "Rhythm and metric organization",
+      "children": [
+        {
+          "id": "MUS/rhythm-and-metric-organization/pulse-tempo-and-subdivision",
+          "title": "Pulse, tempo and subdivision",
+          "lessons": [
+            "MUS01",
+            "MUS03"
+          ]
+        },
+        {
+          "id": "MUS/rhythm-and-metric-organization/accent-grouping-and-additive-meter",
+          "title": "Accent, grouping and additive meter",
+          "lessons": [
+            "MUS02",
+            "MUS05",
+            "MUS14"
+          ]
+        },
+        {
+          "id": "MUS/rhythm-and-metric-organization/overlapping-pulses-and-gestural-time-cycles",
+          "title": "Overlapping pulses and gestural time cycles",
+          "lessons": [
+            "MUS04",
+            "MUS15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUS/pitch-organization-and-part-writing",
+      "title": "Pitch organization and part writing",
+      "children": [
+        {
+          "id": "MUS/pitch-organization-and-part-writing/interval-spelling-and-instrumental-transposition",
+          "title": "Interval spelling and instrumental transposition",
+          "lessons": [
+            "MUS16",
+            "MUS24"
+          ]
+        },
+        {
+          "id": "MUS/pitch-organization-and-part-writing/triads-bass-and-tonal-closure",
+          "title": "Triads, bass and tonal closure",
+          "lessons": [
+            "MUS08",
+            "MUS17",
+            "MUS18"
+          ]
+        },
+        {
+          "id": "MUS/pitch-organization-and-part-writing/texture-voice-motion-and-species-counterpoint",
+          "title": "Texture, voice motion and species counterpoint",
+          "lessons": [
+            "MUS07",
+            "MUS10",
+            "MUS11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUS/musical-form-and-composition",
+      "title": "Musical form and composition",
+      "children": [
+        {
+          "id": "MUS/musical-form-and-composition/motivic-recurrence-and-bass-ground-variation",
+          "title": "Motivic recurrence and bass-ground variation",
+          "lessons": [
+            "MUS06",
+            "MUS20"
+          ]
+        },
+        {
+          "id": "MUS/musical-form-and-composition/sentence-and-period-phrase-models",
+          "title": "Sentence and period phrase models",
+          "lessons": [
+            "MUS19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUS/poetic-form-and-sung-text",
+      "title": "Poetic form and sung text",
+      "children": [
+        {
+          "id": "MUS/poetic-form-and-sung-text/scansion-and-performance-stress",
+          "title": "Scansion and performance stress",
+          "lessons": [
+            "MUS12",
+            "MUS13"
+          ]
+        },
+        {
+          "id": "MUS/poetic-form-and-sung-text/line-breaks-and-rhyme",
+          "title": "Line breaks and rhyme",
+          "lessons": [
+            "MUS21",
+            "MUS22"
+          ]
+        },
+        {
+          "id": "MUS/poetic-form-and-sung-text/syllables-notes-and-text-underlay",
+          "title": "Syllables, notes and text underlay",
+          "lessons": [
+            "MUS25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MUS/tradition-interpretation-and-transmission",
+      "title": "Tradition, interpretation and transmission",
+      "children": [
+        {
+          "id": "MUS/tradition-interpretation-and-transmission/story-imitation-and-educational-purpose",
+          "title": "Story, imitation and educational purpose",
+          "lessons": [
+            "MUS09"
+          ]
+        },
+        {
+          "id": "MUS/tradition-interpretation-and-transmission/oral-transmission-and-archival-editing",
+          "title": "Oral transmission and archival editing",
+          "lessons": [
+            "MUS23"
+          ]
+        }
+      ]
+    }
+  ],
+  "GYM": [
+    {
+      "id": "GYM/biomechanics",
+      "title": "Biomechanics",
+      "children": [
+        {
+          "id": "GYM/biomechanics/translational-kinematics",
+          "title": "Translational kinematics",
+          "lessons": [
+            "GYM03",
+            "GYM14",
+            "GYM15"
+          ]
+        },
+        {
+          "id": "GYM/biomechanics/rotational-kinematics",
+          "title": "Rotational kinematics",
+          "lessons": [
+            "GYM05",
+            "GYM16"
+          ]
+        },
+        {
+          "id": "GYM/biomechanics/forces-and-momentum",
+          "title": "Forces and momentum",
+          "lessons": [
+            "GYM04",
+            "GYM11",
+            "GYM17"
+          ]
+        },
+        {
+          "id": "GYM/biomechanics/static-balance-and-loading",
+          "title": "Static balance and loading",
+          "lessons": [
+            "GYM01",
+            "GYM02",
+            "GYM10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GYM/motor-control-and-learning",
+      "title": "Motor control and learning",
+      "children": [
+        {
+          "id": "GYM/motor-control-and-learning/rhythmic-coordination",
+          "title": "Rhythmic coordination",
+          "lessons": [
+            "GYM08",
+            "GYM18",
+            "GYM19"
+          ]
+        },
+        {
+          "id": "GYM/motor-control-and-learning/feedback-and-error",
+          "title": "Feedback and error",
+          "lessons": [
+            "GYM07",
+            "GYM13",
+            "GYM20"
+          ]
+        },
+        {
+          "id": "GYM/motor-control-and-learning/retention-transfer-and-adaptation",
+          "title": "Retention, transfer, and adaptation",
+          "lessons": [
+            "GYM06",
+            "GYM12",
+            "GYM21"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GYM/exercise-physiology",
+      "title": "Exercise physiology",
+      "children": [
+        {
+          "id": "GYM/exercise-physiology/mechanical-work-power-and-energy-expenditure",
+          "title": "Mechanical work, power, and energy expenditure",
+          "lessons": [
+            "GYM22",
+            "GYM23",
+            "GYM27"
+          ]
+        },
+        {
+          "id": "GYM/exercise-physiology/fatigability-and-perceived-effort",
+          "title": "Fatigability and perceived effort",
+          "lessons": [
+            "GYM26",
+            "GYM31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GYM/movement-measurement",
+      "title": "Movement measurement",
+      "children": [
+        {
+          "id": "GYM/movement-measurement/video-calibration-and-projection",
+          "title": "Video calibration and projection",
+          "lessons": [
+            "GYM24"
+          ]
+        },
+        {
+          "id": "GYM/movement-measurement/agreement-and-instrument-checks",
+          "title": "Agreement and instrument checks",
+          "lessons": [
+            "GYM25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GYM/physical-education-and-embodied-ethics",
+      "title": "Physical education and embodied ethics",
+      "children": [
+        {
+          "id": "GYM/physical-education-and-embodied-ethics/formation-and-shared-practice-rules",
+          "title": "Formation and shared practice rules",
+          "lessons": [
+            "GYM09",
+            "GYM28"
+          ]
+        },
+        {
+          "id": "GYM/physical-education-and-embodied-ethics/access-participation-and-evidence",
+          "title": "Access, participation, and evidence",
+          "lessons": [
+            "GYM29",
+            "GYM30"
+          ]
+        }
+      ]
+    }
+  ],
+  "NUM": [
+    {
+      "id": "NUM/number-systems-and-arithmetic",
+      "title": "Number systems and arithmetic",
+      "children": [
+        {
+          "id": "NUM/number-systems-and-arithmetic/ratios-units-and-relative-change",
+          "title": "Ratios, units, and relative change",
+          "lessons": [
+            "NUM01",
+            "NUM02",
+            "NUM06"
+          ]
+        },
+        {
+          "id": "NUM/number-systems-and-arithmetic/exact-fractions-decimal-representations-and-irrational-numbers",
+          "title": "Exact fractions, decimal representations, and irrational numbers",
+          "lessons": [
+            "NUM13",
+            "NUM15"
+          ]
+        },
+        {
+          "id": "NUM/number-systems-and-arithmetic/divisibility-common-multiples-and-congruences",
+          "title": "Divisibility, common multiples, and congruences",
+          "lessons": [
+            "NUM04",
+            "NUM14",
+            "NUM16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NUM/discrete-mathematics",
+      "title": "Discrete mathematics",
+      "children": [
+        {
+          "id": "NUM/discrete-mathematics/invariants-permutations-and-combinations",
+          "title": "Invariants, permutations, and combinations",
+          "lessons": [
+            "NUM08",
+            "NUM17"
+          ]
+        },
+        {
+          "id": "NUM/discrete-mathematics/overlapping-sets-and-inclusion-exclusion",
+          "title": "Overlapping sets and inclusion-exclusion",
+          "lessons": [
+            "NUM18"
+          ]
+        },
+        {
+          "id": "NUM/discrete-mathematics/recurrences-and-proof-by-induction",
+          "title": "Recurrences and proof by induction",
+          "lessons": [
+            "NUM19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NUM/algebra-and-functions",
+      "title": "Algebra and functions",
+      "children": [
+        {
+          "id": "NUM/algebra-and-functions/linear-models-and-systems-of-equations",
+          "title": "Linear models and systems of equations",
+          "lessons": [
+            "NUM03",
+            "NUM20"
+          ]
+        },
+        {
+          "id": "NUM/algebra-and-functions/arithmetic-and-geometric-sequences",
+          "title": "Arithmetic and geometric sequences",
+          "lessons": [
+            "NUM21"
+          ]
+        },
+        {
+          "id": "NUM/algebra-and-functions/piecewise-functions-and-constrained-optimization",
+          "title": "Piecewise functions and constrained optimization",
+          "lessons": [
+            "NUM22",
+            "NUM23"
+          ]
+        },
+        {
+          "id": "NUM/algebra-and-functions/exponential-models-and-logarithmic-inverses",
+          "title": "Exponential models and logarithmic inverses",
+          "lessons": [
+            "NUM24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NUM/probability-and-statistics",
+      "title": "Probability and statistics",
+      "children": [
+        {
+          "id": "NUM/probability-and-statistics/conditional-probability-bayesian-evidence-and-dependence",
+          "title": "Conditional probability, Bayesian evidence, and dependence",
+          "lessons": [
+            "NUM09",
+            "NUM10",
+            "NUM26"
+          ]
+        },
+        {
+          "id": "NUM/probability-and-statistics/random-variables-expected-values-and-variance",
+          "title": "Random variables, expected values, and variance",
+          "lessons": [
+            "NUM25"
+          ]
+        },
+        {
+          "id": "NUM/probability-and-statistics/descriptive-statistics-and-robust-summaries",
+          "title": "Descriptive statistics and robust summaries",
+          "lessons": [
+            "NUM05",
+            "NUM27"
+          ]
+        },
+        {
+          "id": "NUM/probability-and-statistics/stratification-standardization-and-sampling-uncertainty",
+          "title": "Stratification, standardization, and sampling uncertainty",
+          "lessons": [
+            "NUM11",
+            "NUM12",
+            "NUM28"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NUM/measurement-and-numerical-reasoning",
+      "title": "Measurement and numerical reasoning",
+      "children": [
+        {
+          "id": "NUM/measurement-and-numerical-reasoning/measurement-bounds-and-finite-precision-computation",
+          "title": "Measurement bounds and finite-precision computation",
+          "lessons": [
+            "NUM07",
+            "NUM29"
+          ]
+        },
+        {
+          "id": "NUM/measurement-and-numerical-reasoning/bracketing-roots-and-certifying-approximation-error",
+          "title": "Bracketing roots and certifying approximation error",
+          "lessons": [
+            "NUM30"
+          ]
+        }
+      ]
+    }
+  ],
+  "PLN": [
+    {
+      "id": "PLN/euclidean-foundations-and-proof",
+      "title": "Euclidean foundations and proof",
+      "children": [
+        {
+          "id": "PLN/euclidean-foundations-and-proof/lines-angles-and-parallelism",
+          "title": "Lines, angles and parallelism",
+          "lessons": [
+            "PLN13"
+          ]
+        },
+        {
+          "id": "PLN/euclidean-foundations-and-proof/triangle-closure-and-congruence",
+          "title": "Triangle closure and congruence",
+          "lessons": [
+            "PLN04",
+            "PLN08",
+            "PLN14"
+          ]
+        },
+        {
+          "id": "PLN/euclidean-foundations-and-proof/similarity-and-indirect-measurement",
+          "title": "Similarity and indirect measurement",
+          "lessons": [
+            "PLN01",
+            "PLN06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PLN/metric-geometry-and-curves",
+      "title": "Metric geometry and curves",
+      "children": [
+        {
+          "id": "PLN/metric-geometry-and-curves/distance-norms-and-orthogonal-projection",
+          "title": "Distance, norms and orthogonal projection",
+          "lessons": [
+            "PLN03",
+            "PLN17"
+          ]
+        },
+        {
+          "id": "PLN/metric-geometry-and-curves/enclosures-and-polygon-measurements",
+          "title": "Enclosures and polygon measurements",
+          "lessons": [
+            "PLN02",
+            "PLN20"
+          ]
+        },
+        {
+          "id": "PLN/metric-geometry-and-curves/circular-angles-arcs-tangents-and-secants",
+          "title": "Circular angles, arcs, tangents and secants",
+          "lessons": [
+            "PLN07",
+            "PLN15",
+            "PLN16"
+          ]
+        },
+        {
+          "id": "PLN/metric-geometry-and-curves/conics-and-focal-definitions",
+          "title": "Conics and focal definitions",
+          "lessons": [
+            "PLN19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PLN/coordinate-methods-and-transformations",
+      "title": "Coordinate methods and transformations",
+      "children": [
+        {
+          "id": "PLN/coordinate-methods-and-transformations/loci-and-range-constraints",
+          "title": "Loci and range constraints",
+          "lessons": [
+            "PLN09",
+            "PLN10"
+          ]
+        },
+        {
+          "id": "PLN/coordinate-methods-and-transformations/euclidean-isometries-and-reflection-composition",
+          "title": "Euclidean isometries and reflection composition",
+          "lessons": [
+            "PLN05",
+            "PLN11",
+            "PLN12"
+          ]
+        },
+        {
+          "id": "PLN/coordinate-methods-and-transformations/affine-mappings-and-area-determinants",
+          "title": "Affine mappings and area determinants",
+          "lessons": [
+            "PLN18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PLN/discrete-and-computational-geometry",
+      "title": "Discrete and computational geometry",
+      "children": [
+        {
+          "id": "PLN/discrete-and-computational-geometry/convex-hulls-and-support-lines",
+          "title": "Convex hulls and support lines",
+          "lessons": [
+            "PLN21"
+          ]
+        },
+        {
+          "id": "PLN/discrete-and-computational-geometry/plane-tilings-and-vertex-configurations",
+          "title": "Plane tilings and vertex configurations",
+          "lessons": [
+            "PLN22"
+          ]
+        }
+      ]
+    }
+  ],
+  "SOL": [
+    {
+      "id": "SOL/solid-measurement-and-material-properties",
+      "title": "Solid measurement and material properties",
+      "children": [
+        {
+          "id": "SOL/solid-measurement-and-material-properties/similarity-and-scale-in-three-dimensions",
+          "title": "Similarity and scale in three dimensions",
+          "lessons": [
+            "SOL01",
+            "SOL17"
+          ]
+        },
+        {
+          "id": "SOL/solid-measurement-and-material-properties/surface-area-nets-and-exposed-interfaces",
+          "title": "Surface area, nets and exposed interfaces",
+          "lessons": [
+            "SOL02",
+            "SOL03"
+          ]
+        },
+        {
+          "id": "SOL/solid-measurement-and-material-properties/cross-sections-slicing-and-pyramidal-solids",
+          "title": "Cross-sections, slicing and pyramidal solids",
+          "lessons": [
+            "SOL04",
+            "SOL08",
+            "SOL09",
+            "SOL10"
+          ]
+        },
+        {
+          "id": "SOL/solid-measurement-and-material-properties/volume-clearance-and-density",
+          "title": "Volume, clearance and density",
+          "lessons": [
+            "SOL05",
+            "SOL07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SOL/spatial-coordinates-and-transformation",
+      "title": "Spatial coordinates and transformation",
+      "children": [
+        {
+          "id": "SOL/spatial-coordinates-and-transformation/lines-planes-and-signed-distances",
+          "title": "Lines, planes and signed distances",
+          "lessons": [
+            "SOL13"
+          ]
+        },
+        {
+          "id": "SOL/spatial-coordinates-and-transformation/spatial-rotations-and-handedness",
+          "title": "Spatial rotations and handedness",
+          "lessons": [
+            "SOL14"
+          ]
+        },
+        {
+          "id": "SOL/spatial-coordinates-and-transformation/quadric-surfaces-and-forms-of-sections",
+          "title": "Quadric surfaces and forms of sections",
+          "lessons": [
+            "SOL18"
+          ]
+        },
+        {
+          "id": "SOL/spatial-coordinates-and-transformation/tetrahedral-orientation-and-volume",
+          "title": "Tetrahedral orientation and volume",
+          "lessons": [
+            "SOL19"
+          ]
+        },
+        {
+          "id": "SOL/spatial-coordinates-and-transformation/projection-depth-and-triangulated-reconstruction",
+          "title": "Projection, depth and triangulated reconstruction",
+          "lessons": [
+            "SOL06",
+            "SOL22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SOL/surface-geometry-and-topology",
+      "title": "Surface geometry and topology",
+      "children": [
+        {
+          "id": "SOL/surface-geometry-and-topology/surface-paths-on-folded-polyhedra",
+          "title": "Surface paths on folded polyhedra",
+          "lessons": [
+            "SOL15"
+          ]
+        },
+        {
+          "id": "SOL/surface-geometry-and-topology/metric-geometry-on-the-sphere",
+          "title": "Metric geometry on the sphere",
+          "lessons": [
+            "SOL16"
+          ]
+        },
+        {
+          "id": "SOL/surface-geometry-and-topology/polyhedral-counts-and-incidences",
+          "title": "Polyhedral counts and incidences",
+          "lessons": [
+            "SOL11",
+            "SOL12"
+          ]
+        },
+        {
+          "id": "SOL/surface-geometry-and-topology/polyhedral-duality",
+          "title": "Polyhedral duality",
+          "lessons": [
+            "SOL20"
+          ]
+        },
+        {
+          "id": "SOL/surface-geometry-and-topology/genus-and-glued-boundaries",
+          "title": "Genus and glued boundaries",
+          "lessons": [
+            "SOL21"
+          ]
+        }
+      ]
+    }
+  ],
+  "AST": [
+    {
+      "id": "AST/positional-astronomy-and-timekeeping",
+      "title": "Positional astronomy and timekeeping",
+      "children": [
+        {
+          "id": "AST/positional-astronomy-and-timekeeping/celestial-coordinates-and-the-local-horizon",
+          "title": "Celestial coordinates and the local horizon",
+          "lessons": [
+            "AST15",
+            "AST16"
+          ]
+        },
+        {
+          "id": "AST/positional-astronomy-and-timekeeping/sidereal-and-solar-time",
+          "title": "Sidereal and solar time",
+          "lessons": [
+            "AST03",
+            "AST17"
+          ]
+        },
+        {
+          "id": "AST/positional-astronomy-and-timekeeping/the-suns-seasonal-path",
+          "title": "The Sun’s seasonal path",
+          "lessons": [
+            "AST02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AST/solar-system-and-planetary-science",
+      "title": "Solar system and planetary science",
+      "children": [
+        {
+          "id": "AST/solar-system-and-planetary-science/lunar-phases-and-eclipses",
+          "title": "Lunar phases and eclipses",
+          "lessons": [
+            "AST01",
+            "AST18"
+          ]
+        },
+        {
+          "id": "AST/solar-system-and-planetary-science/orbital-geometry-and-periods",
+          "title": "Orbital geometry and periods",
+          "lessons": [
+            "AST04",
+            "AST05"
+          ]
+        },
+        {
+          "id": "AST/solar-system-and-planetary-science/planetary-energy-budgets",
+          "title": "Planetary energy budgets",
+          "lessons": [
+            "AST20"
+          ]
+        },
+        {
+          "id": "AST/solar-system-and-planetary-science/exoplanet-detection-and-characterization",
+          "title": "Exoplanet detection and characterization",
+          "lessons": [
+            "AST19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AST/stellar-astronomy",
+      "title": "Stellar astronomy",
+      "children": [
+        {
+          "id": "AST/stellar-astronomy/flux-magnitudes-and-luminosity",
+          "title": "Flux, magnitudes and luminosity",
+          "lessons": [
+            "AST13",
+            "AST14"
+          ]
+        },
+        {
+          "id": "AST/stellar-astronomy/temperature-and-stellar-structure",
+          "title": "Temperature and stellar structure",
+          "lessons": [
+            "AST21"
+          ]
+        },
+        {
+          "id": "AST/stellar-astronomy/star-clusters-evolution-and-remnants",
+          "title": "Star clusters, evolution and remnants",
+          "lessons": [
+            "AST22",
+            "AST23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AST/galaxies-and-cosmology",
+      "title": "Galaxies and cosmology",
+      "children": [
+        {
+          "id": "AST/galaxies-and-cosmology/galactic-dynamics-and-mass",
+          "title": "Galactic dynamics and mass",
+          "lessons": [
+            "AST24"
+          ]
+        },
+        {
+          "id": "AST/galaxies-and-cosmology/cosmic-expansion-and-distance",
+          "title": "Cosmic expansion and distance",
+          "lessons": [
+            "AST25"
+          ]
+        },
+        {
+          "id": "AST/galaxies-and-cosmology/the-cosmic-microwave-background",
+          "title": "The cosmic microwave background",
+          "lessons": [
+            "AST30"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AST/observational-methods-and-instruments",
+      "title": "Observational methods and instruments",
+      "children": [
+        {
+          "id": "AST/observational-methods-and-instruments/astrometry-and-distance",
+          "title": "Astrometry and distance",
+          "lessons": [
+            "AST06"
+          ]
+        },
+        {
+          "id": "AST/observational-methods-and-instruments/time-series-observations",
+          "title": "Time-series observations",
+          "lessons": [
+            "AST07"
+          ]
+        },
+        {
+          "id": "AST/observational-methods-and-instruments/spectroscopy-and-radial-velocity",
+          "title": "Spectroscopy and radial velocity",
+          "lessons": [
+            "AST11",
+            "AST12"
+          ]
+        },
+        {
+          "id": "AST/observational-methods-and-instruments/telescopes-imaging-and-detector-calibration",
+          "title": "Telescopes, imaging and detector calibration",
+          "lessons": [
+            "AST26",
+            "AST27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AST/history-of-astronomy-and-astrology",
+      "title": "History of astronomy and astrology",
+      "children": [
+        {
+          "id": "AST/history-of-astronomy-and-astrology/observing-instruments-and-material-culture",
+          "title": "Observing instruments and material culture",
+          "lessons": [
+            "AST28"
+          ]
+        },
+        {
+          "id": "AST/history-of-astronomy-and-astrology/historical-records-and-evidence",
+          "title": "Historical records and evidence",
+          "lessons": [
+            "AST08",
+            "AST29"
+          ]
+        },
+        {
+          "id": "AST/history-of-astronomy-and-astrology/zodiac-and-aspect-conventions",
+          "title": "Zodiac and aspect conventions",
+          "lessons": [
+            "AST09",
+            "AST10"
+          ]
+        }
+      ]
+    }
+  ],
+  "HAR": [
+    {
+      "id": "HAR/vibration-and-sound-sources",
+      "title": "Vibration and sound sources",
+      "children": [
+        {
+          "id": "HAR/vibration-and-sound-sources/period-wave-addition-and-coherent-interference",
+          "title": "Period, wave addition and coherent interference",
+          "lessons": [
+            "HAR01",
+            "HAR04",
+            "HAR22"
+          ]
+        },
+        {
+          "id": "HAR/vibration-and-sound-sources/string-vibration-tension-and-normal-modes",
+          "title": "String vibration, tension and normal modes",
+          "lessons": [
+            "HAR05",
+            "HAR17"
+          ]
+        },
+        {
+          "id": "HAR/vibration-and-sound-sources/air-column-boundaries-and-resonance-tests",
+          "title": "Air-column boundaries and resonance tests",
+          "lessons": [
+            "HAR09",
+            "HAR10"
+          ]
+        },
+        {
+          "id": "HAR/vibration-and-sound-sources/harmonic-spectra-and-timbre",
+          "title": "Harmonic spectra and timbre",
+          "lessons": [
+            "HAR07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HAR/intervals-tuning-and-temperament",
+      "title": "Intervals, tuning and temperament",
+      "children": [
+        {
+          "id": "HAR/intervals-tuning-and-temperament/octaves-fifths-and-frequency-ratios",
+          "title": "Octaves, fifths and frequency ratios",
+          "lessons": [
+            "HAR02",
+            "HAR03"
+          ]
+        },
+        {
+          "id": "HAR/intervals-tuning-and-temperament/equal-division-cents-and-tempering-compromises",
+          "title": "Equal division, cents and tempering compromises",
+          "lessons": [
+            "HAR06",
+            "HAR08",
+            "HAR24"
+          ]
+        },
+        {
+          "id": "HAR/intervals-tuning-and-temperament/coinciding-partials-and-tuning-by-beats",
+          "title": "Coinciding partials and tuning by beats",
+          "lessons": [
+            "HAR23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HAR/sound-propagation-rooms-and-hearing",
+      "title": "Sound propagation, rooms and hearing",
+      "children": [
+        {
+          "id": "HAR/sound-propagation-rooms-and-hearing/sound-intensity-and-geometric-spreading",
+          "title": "Sound intensity and geometric spreading",
+          "lessons": [
+            "HAR13",
+            "HAR14"
+          ]
+        },
+        {
+          "id": "HAR/sound-propagation-rooms-and-hearing/room-resonances-absorption-and-decay",
+          "title": "Room resonances, absorption and decay",
+          "lessons": [
+            "HAR18",
+            "HAR19"
+          ]
+        },
+        {
+          "id": "HAR/sound-propagation-rooms-and-hearing/pitch-perception-and-sound-localization",
+          "title": "Pitch perception and sound localization",
+          "lessons": [
+            "HAR15",
+            "HAR16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "HAR/measurement-and-digital-spectral-analysis",
+      "title": "Measurement and digital spectral analysis",
+      "children": [
+        {
+          "id": "HAR/measurement-and-digital-spectral-analysis/acquired-duration-and-plotted-frequency-grids",
+          "title": "Acquired duration and plotted frequency grids",
+          "lessons": [
+            "HAR11",
+            "HAR12"
+          ]
+        },
+        {
+          "id": "HAR/measurement-and-digital-spectral-analysis/sampling-ambiguity-and-spectral-window-design",
+          "title": "Sampling ambiguity and spectral window design",
+          "lessons": [
+            "HAR20",
+            "HAR21"
+          ]
+        }
+      ]
+    }
+  ],
+  "LAN": [
+    {
+      "id": "LAN/speech-sounds-and-signed-language",
+      "title": "Speech sounds and signed language",
+      "children": [
+        {
+          "id": "LAN/speech-sounds-and-signed-language/speech-sound-contrasts-and-acoustic-phonetics",
+          "title": "Speech-sound contrasts and acoustic phonetics",
+          "lessons": [
+            "LAN13",
+            "LAN14"
+          ]
+        },
+        {
+          "id": "LAN/speech-sounds-and-signed-language/signed-language-phonology",
+          "title": "Signed-language phonology",
+          "lessons": [
+            "LAN15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LAN/word-and-sentence-structure",
+      "title": "Word and sentence structure",
+      "children": [
+        {
+          "id": "LAN/word-and-sentence-structure/inflection-derivation-and-productivity",
+          "title": "Inflection, derivation and productivity",
+          "lessons": [
+            "LAN11",
+            "LAN12",
+            "LAN16"
+          ]
+        },
+        {
+          "id": "LAN/word-and-sentence-structure/composition-attachment-and-constituents",
+          "title": "Composition, attachment and constituents",
+          "lessons": [
+            "LAN01",
+            "LAN03",
+            "LAN17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LAN/meaning-and-communication",
+      "title": "Meaning and communication",
+      "children": [
+        {
+          "id": "LAN/meaning-and-communication/lexical-meaning-quantification-and-entailment",
+          "title": "Lexical meaning, quantification and entailment",
+          "lessons": [
+            "LAN02",
+            "LAN04",
+            "LAN18"
+          ]
+        },
+        {
+          "id": "LAN/meaning-and-communication/inference-reference-and-speech-acts",
+          "title": "Inference, reference and speech acts",
+          "lessons": [
+            "LAN05",
+            "LAN06",
+            "LAN07",
+            "LAN19"
+          ]
+        },
+        {
+          "id": "LAN/meaning-and-communication/presupposition-and-question-repair",
+          "title": "Presupposition and question repair",
+          "lessons": [
+            "LAN09",
+            "LAN10"
+          ]
+        },
+        {
+          "id": "LAN/meaning-and-communication/rhetoric-explanation-and-persuasion",
+          "title": "Rhetoric, explanation and persuasion",
+          "lessons": [
+            "LAN08",
+            "LAN22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LAN/variation-history-and-records",
+      "title": "Variation, history and records",
+      "children": [
+        {
+          "id": "LAN/variation-history-and-records/register-and-language-variation",
+          "title": "Register and language variation",
+          "lessons": [
+            "LAN20"
+          ]
+        },
+        {
+          "id": "LAN/variation-history-and-records/historical-comparison-and-sound-change",
+          "title": "Historical comparison and sound change",
+          "lessons": [
+            "LAN21"
+          ]
+        },
+        {
+          "id": "LAN/variation-history-and-records/writing-systems-and-sound-representation",
+          "title": "Writing systems and sound representation",
+          "lessons": [
+            "LAN23"
+          ]
+        },
+        {
+          "id": "LAN/variation-history-and-records/corpus-methods-and-text-sampling",
+          "title": "Corpus methods and text sampling",
+          "lessons": [
+            "LAN24"
+          ]
+        }
+      ]
+    }
+  ],
+  "DIA": [
+    {
+      "id": "DIA/deduction-and-criticism",
+      "title": "Deduction and criticism",
+      "children": [
+        {
+          "id": "DIA/deduction-and-criticism/connectives-conditions-and-valid-inference",
+          "title": "Connectives, conditions and valid inference",
+          "lessons": [
+            "DIA02",
+            "DIA03",
+            "DIA14"
+          ]
+        },
+        {
+          "id": "DIA/deduction-and-criticism/proof-falsification-and-analogy",
+          "title": "Proof, falsification and analogy",
+          "lessons": [
+            "DIA04",
+            "DIA15",
+            "DIA16"
+          ]
+        },
+        {
+          "id": "DIA/deduction-and-criticism/argument-reconstruction-and-objections",
+          "title": "Argument reconstruction and objections",
+          "lessons": [
+            "DIA01",
+            "DIA17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIA/evidence-and-causal-inference",
+      "title": "Evidence and causal inference",
+      "children": [
+        {
+          "id": "DIA/evidence-and-causal-inference/rival-explanations-and-experimental-design",
+          "title": "Rival explanations and experimental design",
+          "lessons": [
+            "DIA05",
+            "DIA10",
+            "DIA11"
+          ]
+        },
+        {
+          "id": "DIA/evidence-and-causal-inference/sampling-testimony-and-selection",
+          "title": "Sampling, testimony and selection",
+          "lessons": [
+            "DIA18",
+            "DIA19",
+            "DIA20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIA/classical-ethics-and-philosophical-dialogue",
+      "title": "Classical ethics and philosophical dialogue",
+      "children": [
+        {
+          "id": "DIA/classical-ethics-and-philosophical-dialogue/the-cave-education-and-public-responsibility",
+          "title": "The cave, education and public responsibility",
+          "lessons": [
+            "DIA06",
+            "DIA08",
+            "DIA09"
+          ]
+        },
+        {
+          "id": "DIA/classical-ethics-and-philosophical-dialogue/socratic-questioning-and-the-purposes-of-a-practice",
+          "title": "Socratic questioning and the purposes of a practice",
+          "lessons": [
+            "DIA07",
+            "DIA21"
+          ]
+        },
+        {
+          "id": "DIA/classical-ethics-and-philosophical-dialogue/duties-consequences-and-moral-reasons",
+          "title": "Duties, consequences and moral reasons",
+          "lessons": [
+            "DIA23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIA/institutions-and-public-judgment",
+      "title": "Institutions and public judgment",
+      "children": [
+        {
+          "id": "DIA/institutions-and-public-judgment/distribution-and-review",
+          "title": "Distribution and review",
+          "lessons": [
+            "DIA12",
+            "DIA13"
+          ]
+        },
+        {
+          "id": "DIA/institutions-and-public-judgment/voting-authority-and-collective-choice",
+          "title": "Voting authority and collective choice",
+          "lessons": [
+            "DIA22",
+            "DIA24"
+          ]
+        },
+        {
+          "id": "DIA/institutions-and-public-judgment/shared-resources-and-collective-action",
+          "title": "Shared resources and collective action",
+          "lessons": [
+            "DIA25"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+MUS14|MUS02|extends|Seven steady subdivisions support different beat hierarchies depending on the order of their accents.
+MUS14|MUS03|distinguishes|Compound meter repeats groups of three in its default division while a seven-unit additive bar mixes twos and a three.
+MUS14|GYM08|transfers|Marking cumulative time before each unequal group gives a dancer a repeatable place to enter the shared cycle.
+MUS15|MUS14|distinguishes|Grouping by addition describes 4+2+2 but the laghu and drutam gestures mark different positions from abstract accents.
+MUS15|GYM08|applies|The next cycle begins only after eight counts, so moving a sung entrance need not change the hand cycle's phase.
+MUS15|LAN06|applies|A cue such as “after the clap” needs its position in the eight-count cycle because several claps can satisfy the literal description.
+MUS16|MUS06|extends|Comparing written intervals explains why moving every pitch of a motive by the same musical interval can leave its contour intact.
+MUS16|HAR06|distinguishes|Equal temperament makes E-sharp and F share a pitch frequency in the example while the written letters preserve different interval names.
+MUS16|PLN05|analogy|Moving a lower endpoint to the next octave changes the measured interval within a fixed span. A planar reflection also requires stating which points move and which frame remains fixed.
+MUS17|MUS16|applies|The stacked third spellings recover C as the root regardless of whether E is the lowest written note.
+MUS17|MUS07|distinguishes|The same triad in two inversions describes different vertical layouts and gives no count of independent melodic lines by itself.
+MUS17|LAN03|analogy|Reordering the pitch classes leaves membership unchanged in a triad, while rearranging words can change attachment. The comparison exposes two different meanings of structural order.
+MUS18|MUS08|extends|The same melodic landing on C can create different phrase-ending expectations above tonic C and submediant A.
+MUS18|MUS17|applies|Identifying the bass and full voicing distinguishes a C-major arrival from an A-minor chord sharing its upper C.
+MUS18|DIA03|illustrates|Arrival on the tonic scale degree in the melody is insufficient for a dominant-to-tonic cadence because the underlying chord can be vi.
+MUS19|MUS06|applies|The sentence's continuation fragments the basic idea after it has appeared intact twice.
+MUS19|MUS08|applies|The strength of each cadence separates a single trajectory from the two related phrases of a parallel period.
+MUS19|DIA05|applies|Two models explain eight bars equally well by length. Locating a mid-course cadence would distinguish the illustrated period from the illustrated sentence.
+MUS20|MUS06|extends|The ostinato keeps its exact onset and pitch sequence as the upper motive changes register and rhythmic detail.
+MUS20|MUS07|applies|Following the bass and upper onsets independently reveals variation even when one layer repeats verbatim.
+MUS20|NUM04|applies|A four-onset bass cycle returns every fourth beat, allowing changes in different layers to be compared at the same cycle position.
+MUS21|MUS12|distinguishes|Foot boundaries track the stress pattern while line breaks and sentence syntax can fall at different positions.
+MUS21|MUS13|extends|A performer can make the break before door audible or carry the adjective across the break without changing what it modifies.
+MUS21|LAN03|applies|The uncompleted adjective lit prompts a provisional reading whose noun attachment is settled by door on the next line.
+MUS22|MUS12|applies|Finding the stressed syllable locates where to begin comparing the sounds of a full rhyme.
+MUS22|MUS13|extends|A public reading supplies the actual vowels when a written rhyme's effect depends on a speaker's pronunciation.
+MUS22|LAN11|transfers|Listening to the final sounds before trusting spelling helps in both rhyme judgment and the classification of regular plural endings.
+MUS23|MUS06|applies|Shared phrase starts and endings support aligning two variants before judging their inserted notes.
+MUS23|MUS09|extends|Preserving who performed and who transcribed a version makes the source of an account about musical tradition inspectable.
+MUS23|DIA02|applies|The inscription of an eighth note supports a claim about an editor's notation. A claim about exactly how long the player held it needs separate evidence.
+MUS24|MUS16|applies|The major second must be named with its letter distance and quality before the part is written in the inverse direction.
+MUS24|HAR06|applies|Under equal temperament, the two-semitone shift has the same ratio at any register even though it changes the hertz gap.
+MUS24|LAN06|applies|The score's instrument label supplies the reference frame needed to interpret a bare written pitch name.
+MUS25|MUS12|applies|Identifying the two syllables before inspecting the notes prevents treating every pitch change as another textual unit.
+MUS25|MUS13|extends|Comparing a one-note and a five-note setting of sky shows why musical duration and spoken stress need separate descriptions.
+MUS25|LAN08|applies|A listener-focused account preserves the unchanged words while explaining where the music prolongs their vowels.
+GYM14|GYM03|extends|A route average pools elapsed time and travel. Short signed windows reveal when adjacent intervals differ and use displaced position as the numerator.
+GYM14|NUM07|applies|Position calibration bounds inform the velocity estimate because uncertainty in two positions enters their difference before division by elapsed time.
+GYM14|AST07|transfers|Celestial monitoring and motion tracking both observe samples. The time gap limits what either record can establish about motion between observations.
+GYM15|GYM14|develops_into|Position differences estimate the interval's velocity. Comparing velocities over another interval gives a signed rate of change of velocity.
+GYM15|GYM11|distinguishes|A platform can supply the direction of acceleration and a velocity record the direction of movement. During slowing, those signs can differ.
+GYM15|NUM02|applies|Velocity is already distance per time. Dividing its change by another time gives distance per squared time, which checks the proposed acceleration.
+GYM16|GYM05|develops_into|Arc length and angle describe the same rotation geometrically. Dividing each by the same time connects tangential speed and angular velocity.
+GYM16|PLN07|applies|Radians connect rotational angle to the traversed arc without an extra conversion factor. The relation predicts the different speeds on two circles.
+GYM16|HAR01|transfers|For a steady repetitive rotation, each cycle is 2π radians. Multiplying cycles per second by 2π converts frequency to angular velocity magnitude.
+GYM17|GYM11|applies|Both force calculations use a center-of-mass acceleration along a stated axis. The sled example uses a known applied force to infer the remainder.
+GYM17|GYM04|distinguishes|Acceleration gives instantaneous net force for constant mass, while momentum change gives the average force over the selected interval.
+GYM17|DIA05|applies|Several mechanisms can produce a negative force residual. A changed slope or load supplies a comparison that can distinguish particular explanations.
+GYM18|GYM08|extends|The shared cycle provides a reference for signing phase differences. Combining measurements across the wrap requires circular coordinates.
+GYM18|PLN07|applies|Angles of 355° and 5° designate nearby rays. Vector components respect their closeness when the arithmetic midpoint of their labels would not.
+GYM18|AST10|transfers|A chart angle and a movement phase share a circular coordinate. Their meaningful differences must account for the full-turn wrap.
+GYM19|GYM18|distinguishes|Circular phase summarizes positions within a repeating cycle. Event lags additionally answer which matched event arrived first in seconds.
+GYM19|MUS01|applies|An audible pulse supplies a timing reference for both partners, making the common rhythm an alternative explanation of their agreement.
+GYM19|DIA10|applies|Shifting one cue while holding the other fixed changes predictions for independent metronome following and for following a partner.
+GYM20|GYM07|applies|The sign and size of the miss are knowledge of results. An observed release or movement trace supplies distinct evidence about performance.
+GYM20|NUM05|applies|The denominator stays two attempts in both summaries. Changing from signed values to magnitudes changes the quantity averaged.
+GYM20|DIA05|applies|Two motion errors can yield the same reported miss. A movement observation or a comparison can distinguish proposed causes.
+GYM21|GYM06|extends|Responses after restoring a mapping can reveal adjustment over minutes. A delayed test asks the separate question of retention.
+GYM21|GYM12|applies|Fixing the test delay, feedback and order makes post-perturbation changes easier to distinguish from practice or order effects.
+GYM21|DIA11|applies|A randomized ordering of perturbation and comparison conditions can reduce systematic order effects when the designer carries over comparable task demands.
+GYM22|GYM17|distinguishes|Net force governs center-of-mass acceleration, while one force can do work even when opposing forces balance during steady motion.
+GYM22|GYM04|distinguishes|Work multiplies the along-motion force by displacement. Impulse integrates force over time and measures a momentum change.
+GYM22|NUM02|applies|Newtons times metres give joules for work when the distance measures motion along the force. Unit agreement alone does not replace that geometric condition.
+GYM23|GYM22|develops_into|First account for work on the loads. A specified time window then converts that mechanical output to average power.
+GYM23|NUM01|applies|Two blocks can have the same work and different work-to-time ratios. Naming both quantities prevents confusing a rate with a total.
+GYM23|NUM05|applies|To combine power values from unequal intervals, their duration determines each weight because total work is summed over total time.
+GYM24|SOL06|applies|A camera projects a depth-changing movement onto a plane. A reference on the floor cannot restore missing depth for a raised point.
+GYM24|PLN06|transfers|The reference and tracked segment share a local scale under the stated imaging geometry. Proportional sides justify applying the conversion in that region.
+GYM24|GYM14|applies|A physical distance estimate must precede a physical velocity estimate. An uncalibrated video yields pixels per second.
+GYM25|GYM24|extends|A calibration turns a reading into a distance estimate. Paired checks establish whether two calibrated systems agree on the same trials.
+GYM25|NUM07|applies|Agreement to a practical tolerance requires comparing paired differences against measurement bounds, using the original distance unit.
+GYM25|DIA10|applies|A known reference gives opposed predictions when either device might cause an offset. Repeating the original comparison alone cannot resolve that choice.
+GYM26|GYM25|applies|Tracking one instrument preserves a comparison only while its calibration is stable. A reference check can detect drift that resembles performance decline.
+GYM26|NUM06|applies|The percentage drop uses the first block as its denominator. An equal absolute recovery later may have a different relative percentage if measured from the last block.
+GYM26|DIA05|applies|The performance trend is compatible with multiple causes. Separate measurements and discriminating tests are needed before attributing it to a mechanism.
+GYM27|GYM22|extends|Work on the exercise apparatus belongs in the useful output. Metabolic cost includes other activity and generally cannot be inferred from the load's displacement.
+GYM27|GYM23|applies|Integrating mechanical power over the same time interval gives work for the efficiency numerator. A changed time window breaks that comparison.
+GYM27|LAN03|applies|The term net modifies the energy input after the baseline is subtracted. Explicit scope prevents applying that subtraction to the mechanical numerator.
+GYM28|GYM09|extends|An agreed pause can make one part of restraint observable in practice. It supplies weaker evidence than a conclusion about the whole disposition.
+GYM28|DIA07|applies|The rule should be judged by what it enables for both participants. Counting responses gives narrower evidence than an argument about whom the practice should serve.
+GYM28|LAN06|applies|An instruction to pause at a partner's signal depends on knowing who signals and what event counts. Separate failure to receive a cue from behavior after receiving it.
+GYM29|GYM08|applies|A common temporal reference makes it possible to compare timing even when the movement that marks the beat changes.
+GYM29|GYM28|extends|Specify the cue and observable action for each response mode before evaluating performance against a common rule.
+GYM29|DIA12|applies|A shared timing target can coexist with different response modes. Whether that is a fair accommodation depends on the ability the exercise is meant to assess.
+GYM30|GYM29|extends|Access to a practice activity and agreement to be recorded are distinct. A report must identify who appears in each denominator.
+GYM30|DIA13|applies|People outside the recorded group may experience the task differently. Their absence limits how findings may justify a decision affecting the entire class.
+GYM30|NUM09|applies|The fraction six of eight conditions on permission and recorded outcomes. A rate for all participants would require results in the excluded group or an explicit model for missingness.
+GYM31|GYM26|extends|Repeated performance measures describe fatigability in the task. Tracking reported effort alongside them reveals when the two observed trajectories differ.
+GYM31|GYM20|distinguishes|Outcome measures and self-reported ratings answer different questions. Differences are interpretable only with the scale and outcome each summary uses.
+GYM31|DIA03|applies|A partial recovery in one task outcome is insufficient to establish full recovery across all measurements. A decision rule must name what it requires.
+NUM13|NUM14|requires|Reduce numerator and denominator by their greatest common divisor before testing the denominator's prime factors. Without reduction, 3/6 would misleadingly appear to contain a factor of 3.
+NUM13|NUM15|distinguishes|A repeating decimal such as 0.2333… and an irrational length both resist a finite exact decimal, but the repeating pattern still represents a ratio of integers.
+NUM13|PLN08|applies|A terminating decimal can report an exact rational value or a rounded measurement. A geometric proof needs that distinction before using the printed digits as side lengths.
+NUM14|NUM04|applies|The greatest common divisor isolates the shared unit in two periods. Multiplying the periods and dividing by that divisor gives their least common multiple.
+NUM14|MUS02|applies|A shared whole number of pulses determines whether two blocks can be subdivided equally. Meter additionally depends on which pulses receive emphasis.
+NUM14|SOL04|transfers|The remainder method preserves common integer slice thicknesses when two heights are in the same unit. Equal slice thickness still leaves each cross-section's area to be measured.
+NUM15|NUM07|distinguishes|An exact irrational diagonal can lie inside arbitrarily tight rational measurement bounds. Uncertainty in a physical measurement concerns the interval, while irrationality concerns the mathematical value.
+NUM15|PLN03|applies|The right-triangle rule makes the square's diagonal a square root. Parity of integer squares then rules out a rational exact result.
+NUM15|DIA02|applies|Assuming a lowest-terms fraction and deriving that both terms are even contradicts a premise of the assumption. Rounded decimal examples alone cannot make that deduction.
+NUM16|NUM04|extends|The least common multiple remains the repeat interval, and the greatest-common-divisor test now determines whether any event coincidence actually belongs to it.
+NUM16|NUM14|requires|The difference of the offsets must be a multiple of the greatest common divisor before a shared exact time can exist.
+NUM16|AST07|applies|A recurring exposure schedule can miss an astronomical event phase indefinitely. Checking offsets and periods shows which exact phases are observable rather than assuming longer observation always helps.
+NUM17|NUM08|applies|Assigning names to ordered lists overcounts each unordered group equally when the roles are interchangeable. The equal-size classes justify dividing by the number of orders.
+NUM17|NUM26|distinguishes|Counting ordered pairs and calculating a probability in sequential sampling agree only when the equally likely outcomes use the same definition and replacement rule.
+NUM17|DIA11|applies|Choosing an unordered matched pair and assigning a treatment to one member of that pair are different steps. Labeling the treated role changes which assignments exist.
+NUM18|NUM05|requires|Adding two group totals before pooling assumes that no individual contributes twice. If membership overlaps, the shared observations must be identified for the intended population.
+NUM18|NUM08|applies|A union count preserves the distinct set members. The intersection adjustment repairs double counting introduced by adding the two separate group sizes.
+NUM18|LAN04|applies|Scope determines which people a participation statement counts. At least one of the two groups is a union, while participation in both groups is an intersection.
+NUM19|NUM08|applies|An induction counts the extra items that the next stage introduces, then proves the regrouping formula preserves that total at every stage.
+NUM19|NUM21|distinguishes|Arithmetic and geometric rules give explicit formulas for two particular recurrences. Induction verifies a proposed formula against its own recurrence rather than inferring the rule from a short prefix.
+NUM19|PLN08|applies|A staircase diagram illustrates a particular triangular count. Demonstrating the arbitrary next row supplies the general argument that an individual measured drawing cannot establish.
+NUM20|NUM03|applies|Elimination separates a fixed component from a per-unit amount when the independently observed totals impose distinct linear constraints.
+NUM20|GYM10|applies|Two support reactions can constrain a stationary setup through total force and torque. A rescaled copy of the force equation cannot replace the moment constraint.
+NUM20|PLN10|analogy|A redundant range in a survey and a scaled copy of a linear equation leave previous possibilities unresolved. The new measurement has to make a different prediction across those possibilities.
+NUM21|NUM06|applies|A fixed percentage change multiplies the new base each step, and a fixed absolute change adds to it. The common first increment cannot identify the mechanism.
+NUM21|HAR06|transfers|Equal steps in equal temperament apply a fixed ratio of frequencies. Equal increments in hertz would produce a different set of steps and generally fail the same octave comparisons.
+NUM21|DIA05|applies|Two growth rules can predict the same first observation. Choose a later observation where multiplying and adding make different predictions.
+NUM22|NUM03|extends|A fixed charge and per-unit charge form an affine model after a stated threshold. Below that threshold, the quoted bill alone cannot recover the input.
+NUM22|LAN03|requires|The scope of a condition determines which formula applies. A reader must know whether the phrase 'up to 15 minutes' includes the boundary before substituting the duration.
+NUM22|DIA03|illustrates|Paying the flat fee is compatible with several durations. The observation is insufficient to infer a specific duration even when the threshold rule itself is known.
+NUM23|NUM20|applies|Solving an equation or optimizing a function only identifies an algebraic candidate. The feasible range must still be checked against the original constraints.
+NUM23|PLN02|applies|Holding a rectangle's perimeter fixed lets one side determine the other. The product of those lengths changes even when the boundary total stays 48 m.
+NUM23|SOL02|transfers|Both rectangle enclosure and solid surface-to-volume comparisons depend on what is fixed. Changing the objective or geometric constraints changes which shape is preferable.
+NUM24|NUM21|extends|A geometric sequence supplies the model at integer steps. A constant exponential model extends it to fractional steps, with the logarithm recovering the number of steps from a positive ratio.
+NUM24|AST14|transfers|Magnitude differences encode logarithms of flux ratios. A growth-time use of logarithms has the same inverse structure but measures elapsed time rather than contrast in brightness.
+NUM24|HAR02|transfers|A frequency ratio of two represents one octave. Taking a base-two logarithm of a positive frequency ratio gives the corresponding number of octave intervals.
+NUM25|NUM05|extends|Expected value weights every possible outcome by its probability instead of pooling observed measurements directly. Variance then weights the distances from that expected level.
+NUM25|NUM27|distinguishes|Variance strongly weights large departures from the mean. Median absolute deviation summarizes typical observed spread and gives a different account when there is an extreme event.
+NUM25|DIA12|limits|An equal expected distribution across two plans can conceal who bears a concentrated risk. A public justification must decide whether that exposure matters.
+NUM26|NUM09|applies|The second draw's denominator is the collection remaining once the first draw is known. Recording the condition makes the update from five to four objects explicit.
+NUM26|NUM10|applies|A second signal contributes new odds only through its conditional probability given the first. Event definitions that remove marked objects demonstrate why the unconditional factor can be wrong.
+NUM26|DIA11|applies|Repeated uniform draws and assignment without replacement induce different dependencies. Preserve the assignment procedure when reasoning about the possible group outcomes.
+NUM27|NUM05|distinguishes|The mean tracks the total per observation and therefore changes when one large duration drops. The median can remain unchanged while that total changes substantially.
+NUM27|GYM13|applies|Comparing the distribution of practice misses includes both a typical miss and its extremes. Robust central summaries can be reported with the worst miss when an unusual failure affects the decision.
+NUM27|DIA13|limits|A stable typical waiting time can coexist with a severe delay borne by a small group. Reporting the tail preserves evidence that may change the public judgment.
+NUM28|NUM12|distinguishes|A standard error measures sampling variation around a specified population proportion. Standardizing to a target population changes whose outcomes are represented before sampling uncertainty is considered.
+NUM28|DIA11|applies|Random assignment and random sampling establish different claims. A narrow interval among volunteers does not by itself support inference to people who could not volunteer.
+NUM28|GYM12|applies|Delayed transfer claims require knowing which learners returned for the new task. Missing outcomes after delay can change the represented group even when the original cohort was large.
+NUM29|NUM07|distinguishes|Keeping more valid arithmetic digits reduces numerical rounding error. It does not narrow the uncertainty of an input measurement represented by a bound.
+NUM29|AST06|applies|A small parallax angle or difference can be sensitive to rounding before an inversion. Separate the measurement's uncertainty from numerical cancellation when comparing estimates.
+NUM29|PLN08|applies|An algebraic identity proves two exact formulas equal under stated conditions. A finite-precision computation requires checking whether every intermediate difference retains the needed digits.
+NUM30|NUM07|applies|A root bracket is a constructive bound. Its width records the worst midpoint error without treating all locations in the interval as equally probable.
+NUM30|NUM23|distinguishes|A bracket finds a zero of a continuous expression, while an optimum can sit at a constraint boundary. Check which mathematical condition encodes the requested outcome.
+NUM30|SOL01|applies|An unknown side length whose cube gives a measured volume yields a monotone root problem for positive lengths. Bracketing makes the accuracy of the inferred side explicit.
+PLN13|PLN05|applies|Translating one parallel line across a transversal preserves its direction and the equal alternate angle.
+PLN13|PLN07|requires|The supplementary pair represents a half turn, which distinguishes it from the equal alternate pair.
+PLN13|DIA03|applies|The angle correspondence supports both an implication and its converse only after the geometric conditions are named.
+PLN14|PLN08|extends|Fixing the base and both rays is another proof of uniqueness besides the three-length comparison.
+PLN14|PLN01|distinguishes|Angles alone allow every uniform scale before the measured base selects one size.
+PLN14|DIA03|applies|Two angles and the included side are sufficient for a triangle under a feasible angle sum, while the mirror remains possible without a side-of-line constraint.
+PLN15|PLN07|extends|The central turn identifies the intercepted arc whose half gives the angle seen from the rim.
+PLN15|PLN09|analogy|Both results describe sets of locations sharing a measurement, but the equal-angle set here runs along a circle arc rather than a bisector.
+PLN15|AST10|distinguishes|A central angular separation between longitudes and an inscribed angle along a chord depend on different observer locations in the model.
+PLN16|PLN07|extends|Instead of measuring an arc, the secant compares a near and far intercept on the same circular boundary.
+PLN16|PLN03|applies|The right angle between a radius and a tangent supports recovering tangent length from the center-to-point distance.
+PLN16|NUM03|distinguishes|The fixed product makes one intercept inversely related to the other for a fixed exterior point.
+PLN17|PLN03|extends|The orthogonal residual is the shortest leg among paths to points on a line, and its length uses the Euclidean norm.
+PLN17|PLN09|applies|The zero dot product also describes a perpendicular bisector when the anchor is the segment midpoint.
+PLN17|GYM02|analogy|A moment arm is a perpendicular distance to a force line, so the same projection separates perpendicular lever distance from an arbitrary segment length.
+PLN18|PLN01|extends|Uniform scaling is a special affine map whose determinant gives exactly the square of its length scale.
+PLN18|PLN05|distinguishes|An orientation-preserving unit determinant can coexist with a shear that changes distances, unlike a rigid motion.
+PLN18|SOL09|applies|A shear of stacked levels preserves each horizontal cross-sectional area and explains the equal volume.
+PLN19|PLN09|extends|The fixed sum of focal distances defines a different locus from equality of distances to two markers.
+PLN19|PLN03|applies|At the perpendicular bisector, a right triangle between focus, center and ellipse gives the semiminor axis.
+PLN19|AST04|distinguishes|An orbital ellipse describes spatial shape, while equal swept areas add a separate relation between position and time.
+PLN20|PLN02|extends|A single boundary walk gives enclosure area for any simple polygon and does not assume a rectangle or relate area uniquely to perimeter.
+PLN20|PLN05|applies|The signed area flips after reflection because a reflected walk has the opposite orientation.
+PLN20|NUM08|applies|Cyclically choosing a new start changes the regrouping of terms while preserving every edge contribution once.
+PLN21|PLN20|requires|The hull vertices must be traversed in boundary order before the signed polygon sum can measure the enclosure.
+PLN21|PLN17|applies|Projecting points onto a proposed outward normal identifies the extreme points on a supporting line.
+PLN21|DIA03|distinguishes|Containment in the convex hull is necessary for a point to belong to the original region but does not prove membership in a concave enclosure.
+PLN22|PLN13|analogy|Both arguments use the geometry of adjacent angles, with a full turn at a tiling vertex and a half turn along a transversal.
+PLN22|PLN02|applies|A repeated equal-area polygon covers the plane only when its shape also permits a boundary with no gaps or overlaps.
+PLN22|NUM04|applies|The count around a vertex is an integer compatibility condition on angle increments completing a full turn.
+SOL13|SOL05|applies|A point-to-plane clearance is a useful screening distance, while a finite opening still requires a boundary check.
+SOL13|PLN17|extends|Orthogonality fixes the point on a plane closest to a given point as it fixes the perpendicular foot on a line.
+SOL13|NUM02|requires|Dividing the equation residual by the normal length leaves distance invariant when the same plane equation is rescaled.
+SOL14|SOL06|distinguishes|A rotated object may change its projected outline without any change in its three-dimensional shape.
+SOL14|PLN12|extends|A fixed-axis rotation acts on the perpendicular plane, but spatial turns about distinct axes need not commute.
+SOL14|LAN06|requires|A command to rotate clockwise is interpretable only when the axis direction and viewpoint are supplied.
+SOL15|SOL03|extends|An unfolded net represents which faces remain joined, so routes crossing a retained hinge can be measured in its plane.
+SOL15|PLN03|applies|After a valid unfolding, perpendicular coordinate differences give the path length by the Pythagorean theorem.
+SOL15|GYM05|analogy|As with a route stated for a moving body, interpreting steps across a fold requires a frame for each face.
+SOL16|SOL04|applies|Among all planar sections of a sphere, precisely the cuts through the center give great circles.
+SOL16|PLN07|extends|Radius times the central angle gives length along the selected great circle rather than a chord through the interior.
+SOL16|AST10|distinguishes|Longitude difference agrees with spherical central angle on the equator, while latitude changes that relation elsewhere.
+SOL17|NUM02|requires|The product of semiaxis lengths gives cubic units, and the dimensionless factor 4π/3 converts that product to ellipsoid volume.
+SOL17|SOL09|applies|Each horizontal section scales in area by the first two factors before the change in height supplies the third.
+SOL17|PLN18|extends|An area determinant describes how each horizontal ellipse grows, and the perpendicular stretch enters separately in the volume.
+SOL18|SOL04|extends|The radius as a function of section height exposes different surfaces even when they share a cut.
+SOL18|PLN19|applies|Conic geometry describes ellipses and other planar traces that help classify the parent surface.
+SOL18|DIA10|applies|The section at z=1 separates the two explicit models because they predict different traces at that plane.
+SOL19|SOL08|applies|The scalar triple product gives parallelepiped volume, and one sixth combines the triangular base and pyramid height factors.
+SOL19|SOL13|applies|The first two vectors determine a base normal whose projection of the third vector provides signed height.
+SOL19|NUM08|distinguishes|Swapping vertex order preserves which vertices occur and volume magnitude while changing the orientation sign.
+SOL20|SOL11|extends|Exchanging the vertex and face terms leaves their contribution to the Euler characteristic unchanged.
+SOL20|SOL12|distinguishes|A triangular face of the octahedron corresponds to a cubic vertex of degree three, while the cube's quadrilateral faces do not obey the triangular face count.
+SOL20|NUM08|applies|The edge correspondence gives a one-to-one count even though the incidence roles of vertices and faces reverse.
+SOL21|SOL11|extends|The boundary identification changes the surface being counted, unlike splitting a face of an existing fixed surface.
+SOL21|SOL12|extends|Dividing each square cell along a diagonal adds one edge and one face each time and puts the same torus count into triangular form.
+SOL21|NUM04|applies|Periodic indexing handles the two wraparounds by assigning a shared index to matching seam locations.
+SOL22|SOL06|extends|A second calibrated view provides a relationship between positions in the images that a single projected outline lacks.
+SOL22|AST06|analogy|A known baseline translates apparent displacements into distance in both stereo imaging and stellar parallax, using different observation coordinates.
+SOL22|NUM07|applies|Reciprocal depth maps the disparity interval in reverse endpoint order, producing asymmetric uncertainty about the nominal value.
+AST15|PLN07|applies|A 24-hour turn on the celestial equator corresponds to 360 degrees. Arc arithmetic gives the short separation even when the coordinate labels cross zero.
+AST15|LAN06|transfers|To compare two right ascensions, use the same origin and frame. A contextual expression likewise needs a resolved reference before comparison.
+AST15|AST09|contrasts|Right ascension is measured along the celestial equator. The longitude of the historical zodiac chart is measured along the ecliptic, so conversion needs a different geometric plane.
+AST16|LAN06|applies|Local altitude depends on the observer’s horizon. The site is the unspoken reference that must be supplied when someone asks how high a star will be.
+AST16|SOL06|applies|An upper transit converts celestial declination to a local horizon altitude by observing along the meridian. The same direction has another projected altitude when the horizon plane changes.
+AST16|AST02|transfers|Solar declination follows a yearly cycle. Upper-transit altitude at one latitude translates that change into a prediction about midday elevation and shadow length.
+AST17|AST03|develops|A tidily labelled civil clock measures elapsed solar convention time. A sidereal clock marks which right ascension crosses the meridian, explaining the gradual change at a fixed civil hour.
+AST17|AST15|requires|Converting longitude degrees to right-ascension hours supplies compatible units before adding the observer’s longitude offset to Greenwich sidereal time.
+AST17|NUM02|applies|The factor 15 degrees per sidereal hour converts longitude to an angle expressed in hours. Subtracting ordinary civil time from that coordinate would mix quantities.
+AST18|AST01|distinguishes|New phase roughly locates the Moon between Earth and Sun. An eclipse additionally requires overlap in the local sky because the Moon’s orbit tilts out of the ecliptic plane.
+AST18|PLN07|applies|Adding the two apparent radii gives the separation at disk tangency in the small-angle comparison. Shorter separations allow an overlap.
+AST18|SOL06|applies|The same spatial alignment projects to different apparent separations from different locations. That dependence explains why a local result cannot be copied to another observer.
+AST19|AST07|requires|A transit is easier to detect with a cadence that samples the brief loss of light. Sampling at an identical orbital phase can repeatedly miss the transit.
+AST19|PLN01|applies|For similar projected disks, the area fraction is the square of the radius fraction. Taking a square root recovers the size ratio under the light-curve model.
+AST19|NUM02|applies|Convert parts per million to a fraction before applying a square root. Then scale the dimensionless result by the stellar radius in the desired length unit.
+AST20|SOL06|applies|Parallel starlight sees a planet’s projected disk, whereas the global energy average belongs to the full spherical surface. Their area ratio supplies the factor of four.
+AST20|NUM05|applies|Average absorbed watts over all square metres of the sphere. Averaging over only the illuminated disk would give a different denominator and a different quantity.
+AST20|AST02|extends|Seasonal illumination redistributes sunlight over latitude and time. A global power average addresses a different question from a location’s noon flux or seasonal day length.
+AST21|AST13|requires|The radius comparison uses emitted bolometric luminosity. Two stars with the same received flux may have different luminosities if their distances differ.
+AST21|SOL01|applies|Increasing the stellar radius by four scales emitting area by sixteen. The area factor, rather than the volume factor, balances the lower energy emitted per unit surface area.
+AST21|NUM03|applies|Hold luminosity fixed while temperature changes. The relation pairs a fourth-power temperature term with a square radius term, so the radius changes by the inverse square of temperature.
+AST22|AST21|requires|Plot luminosities and temperatures for multiple cluster members to locate where stars turn away from the main sequence. A single plotted star does not locate the population boundary.
+AST22|NUM03|applies|Divide the fuel proxy proportional to stellar mass by a luminosity proxy proportional to mass to the 3.5 power. The quotient has an exponent of −2.5.
+AST22|DIA03|limits|A common formation age is a premise of the simple turnoff inference. A plot with mixed ages requires membership and population evidence before assigning one cluster age.
+AST23|SOL07|applies|A white dwarf’s density starts with mass divided by its total volume. A comparison with Earth uses equal volumes only after fixing the radius in both examples.
+AST23|SOL01|applies|At fixed mass a radius change affects average density through the cube of radius. Thus small changes in the measured radius matter strongly for compact remnants.
+AST23|AST22|extends|A cluster’s turnoff gives an age context for remnants left by earlier-evolving stars. It does not by itself identify a particular compact star or its progenitor.
+AST24|AST05|extends|Keplerian decline in speed provides the comparison after enclosed mass stops growing. A galaxy can support an extended distribution, so the enclosed mass can differ between two orbital radii.
+AST24|DIA05|applies|A measurement beyond the inner radius distinguishes declining speed under the fixed-mass model from roughly constant speed under an extended-mass model.
+AST24|NUM03|applies|In the spherical circular-orbit relation, holding speed constant makes inferred mass proportional to radius. Holding mass constant instead changes the speed with the inverse square root of radius.
+AST25|AST12|transfers|A measured wavelength shift first yields a dimensionless redshift in both applications. The low-redshift galaxy relation adds a cosmological distance inference with its own assumptions.
+AST25|NUM02|applies|Dividing a recession speed in km/s by a slope in km/s per Mpc leaves Mpc. This unit cancellation makes the meaning of the measured slope explicit.
+AST25|DIA03|limits|Small redshift and motion largely attributable to expansion are two conditions for the simple distance model. If either condition fails, the one-line estimate needs a different model.
+AST26|PLN07|applies|The aperture formula returns radians. Converting to arcseconds makes a meaningful comparison with angular source separation and the measured seeing width.
+AST26|HAR11|transfers|A finite optical aperture limits discrimination of nearby angles. A finite recording interval similarly limits discrimination of nearby frequencies through a different measurement window.
+AST26|AST06|applies|A resolved image and a precise fitted position are distinct instrument requirements. Stellar parallax uses positional changes over a baseline and needs an uncertainty specific to the estimated position.
+AST27|AST13|requires|Earth-received flux comparisons depend on calibrated detector responses. Unequal raw counts can reflect flat-field sensitivity rather than the incoming light ratio.
+AST27|NUM03|applies|The model combines an additive baseline with multiplicative sensitivity. The baseline is removed before reversing the scale so the two corrections act on the terms that generated the counts.
+AST27|NUM07|applies|Bias, dark and flat estimates have measurement uncertainty. Multiple calibration frames and a defective-pixel mask help prevent an unreliable calibration from masquerading as a faint signal.
+AST28|AST16|applies|The upper-transit altitude calculated from declination and latitude gives a simple reproducible check on how the scale shifts between two observing locations.
+AST28|SOL06|applies|The rete and engraved plate encode a projected sky on a flat instrument. Changing the observation latitude changes the projection of the horizon geometry recorded on the plate.
+AST28|LAN06|transfers|The plate’s latitude specifies the site reference for words such as above and below the local horizon. The same star has different meanings for those descriptions at another site.
+AST29|AST08|extends|Separating the observed astronomical event from a historical interpretation also makes it possible to count surviving documents separately from the events those documents describe.
+AST29|DIA10|applies|Independent confirmation is evidence only when the transmission routes are established. Agreement between two catalogue descriptions can motivate a provenance check before inferring distinct witnesses.
+AST29|NUM09|applies|Counting reports gives two and counting dated events gives one in this pair. The answer depends on choosing the denominator that corresponds to the research question.
+AST30|AST25|extends|The same fractional wavelength change defines redshift at high and low values. The large-redshift radiation example uses the scale-factor relation instead of the low-redshift distance approximation.
+AST30|HAR02|transfers|At fixed light speed frequency is inversely proportional to wavelength. A common wavelength multiplier divides all frequencies by the same factor and preserves their ratios.
+AST30|NUM03|applies|At fixed observed radiation temperature, the emission temperature in this model is proportional to one plus redshift. The addition by one sets the unchanged scale at zero redshift.
+HAR13|HAR04|distinguishes|Adding intensities is justified for uncorrelated sources while nearby coherent tones can produce an audible beat in instantaneous pressure.
+HAR13|NUM01|applies|A level difference describes an intensity ratio after undoing the logarithm, so two 70 dB readings cannot be added as raw numbers.
+HAR13|AST14|analogy|Both acoustic decibels and astronomical magnitudes encode ratios with additive differences, but increasing stellar magnitude corresponds to decreasing flux.
+HAR14|HAR13|applies|The one-ninth intensity ratio for tripled distance corresponds to a 9.54 dB decrease at a common reference.
+HAR14|SOL02|applies|The square of a sphere's radius controls spreading area, so multiplying radius by three divides intensity by nine at fixed source power.
+HAR14|AST13|transfers|Acoustic intensity and received starlight both follow geometric spreading when isotropy and negligible loss apply.
+HAR15|HAR07|extends|Removing the 100 Hz component changes the partial makeup without removing the common harmonic spacing between the other components.
+HAR15|MUS07|distinguishes|Three harmonically related components can support one perceived pitch, so a spectrum's peak count does not count independent lines.
+HAR15|NUM04|applies|Integer cycle counts of three, four and five identify the first common recurrence of the three ideal components.
+HAR16|HAR01|applies|Sound speed converts the measured path difference to an arrival time whose value can be compared with an acoustic period.
+HAR16|GYM08|analogy|The earlier event determines the sign of an arrival-time offset, as it does for two dancers moving at identical tempos but different phases.
+HAR16|PLN10|distinguishes|A single arrival difference can leave multiple source directions compatible with the observation, just as symmetric ranging leaves two candidate positions until another measurement is added.
+HAR17|HAR05|extends|The fixed-end mode formula explains how pitch changes at constant length when tension or mass per length changes.
+HAR17|NUM02|applies|Tension divided by mass per unit length has velocity-squared dimensions, and dividing its square root by string length yields a rate.
+HAR17|GYM02|distinguishes|Tension enters the string's wave-speed calculation directly while torque also needs a force's perpendicular distance from a pivot.
+HAR18|HAR09|applies|The two rigid boundaries impose pressure antinodes and a half wavelength for the first axial room mode.
+HAR18|SOL04|applies|Isolating the room's length direction makes an axial mode a one-dimensional profile through an otherwise three-dimensional space.
+HAR18|DIA05|applies|A midpoint and near-wall comparison at the predicted frequency helps distinguish one axial pressure pattern from a uniformly louder source.
+HAR19|HAR18|distinguishes|A long reverberant decay measures persistence after excitation, while an axial mode explains a frequency-specific pressure pattern across space.
+HAR19|SOL05|distinguishes|A common room volume allows different amounts and arrangements of absorbing area, so it does not determine the decay time on its own.
+HAR19|NUM01|applies|At fixed volume, doubling equivalent absorption halves the Sabine estimate. It is a ratio comparison with unchanged units.
+HAR20|HAR12|extends|Zero padding cannot separate alternative physical tones when the recorded sample sequences are exactly equal.
+HAR20|AST07|transfers|Regular sampling can make different physical recurrences look alike in sky observations and audio, so changed acquisition times can separate rival patterns.
+HAR20|DIA05|applies|The two rival tone frequencies predict identical data at one sample rate and distinct data at the specified higher rate.
+HAR21|HAR11|extends|Bin spacing describes grid locations while the observation window controls the shape sampled around each true frequency.
+HAR21|HAR12|distinguishes|A taper redistributes the spectral response of the same finite record. Padding samples that response more densely without changing the taper's acquired duration.
+HAR21|AST11|distinguishes|A spread around a line can reflect the instrument or analysis response rather than several distinct physical lines.
+HAR22|HAR04|extends|Coherent signals at one frequency retain their phase difference at a point, whereas slightly differing frequencies make the phase difference drift and create beats.
+HAR22|GYM08|transfers|Equal rates can still yield opposed timing. At a sound receiver a half-cycle difference lets equal pressure contributions cancel.
+HAR22|PLN03|applies|Path lengths from the two sources determine their difference at a receiver. A change in receiver position can therefore reverse a local interference outcome.
+HAR23|HAR03|applies|The 3:2 fundamental ratio makes the lower tone's third partial meet the upper tone's second partial exactly in the ideal case.
+HAR23|HAR04|applies|A slight change in the top note separates the two nearly coincident partials, so their frequency difference sets the slow beat.
+HAR23|MUS06|distinguishes|Transposing the equal-tempered fifth up an octave preserves the motive’s interval while doubling the partials’ beat frequency from about 1.49 to 2.98 Hz.
+HAR24|HAR06|extends|A logarithmic cent scale expresses the equal-tempered fifth as 700 cents and resolves the small excess of a pure fifth.
+HAR24|NUM01|applies|Doubling both endpoints preserves their ratio, so the cents stay fixed while the additive hertz difference doubles.
+HAR24|AST14|analogy|Both scales turn ratios into differences. Cents increase with upward frequency ratios, while magnitude increases as measured flux decreases.
+LAN13|LAN11|requires|The plural prediction begins by identifying the stem-final sound, which is a phonological contrast rather than a spelling difference.
+LAN13|LAN15|transfers|A controlled difference in one form property can test contrast in speech and signs, using different articulators in the two modalities.
+LAN13|HAR07|distinguishes|A sound contrast that distinguishes two words and a difference in harmonic envelope at one pitch answer different identification questions.
+LAN14|HAR07|applies|Vocal tract resonances redistribute energy across harmonics and make different vowel qualities possible at one fundamental pitch.
+LAN14|HAR11|limits|A short recording can constrain reliable estimation of spectral structure, so pitch and formant estimates need their own measurement conditions.
+LAN14|LAN13|distinguishes|Measured properties of an utterance support a phonetic description, while a minimal pair supplies evidence about lexical contrast.
+LAN15|GYM05|transfers|Separate a hand's movement from its orientation when recording properties of a signing motion, while lexical contrast requires linguistic evidence.
+LAN15|LAN08|applies|Describe the test with the signed language and signing community named so a reader can preserve its actual scope.
+LAN15|LAN21|distinguishes|One contrast establishes a distinction within a variety. A historical comparison requires recurring correspondences between varieties.
+LAN16|LAN03|transfers|Changing the reach of an affix or modifier can change the interpretation even when the surface string is preserved.
+LAN16|LAN11|distinguishes|Alternative derivational structures account for distinct meanings, while phonologically conditioned plural endings can express the same morpheme.
+LAN16|PLN12|analogy|Composing two operations in opposite orders can change the result. The geometric and morphological cases use different operations and state an order explicitly.
+LAN17|LAN01|requires|Evaluating composition requires identifying which expressions act as units before assigning relations among them.
+LAN17|LAN03|applies|Movement can test a proposed grouping behind an attachment reading without deciding which reading a speaker intended.
+LAN17|DIA04|limits|A diagnostic failing under restricted syntax need not falsify the underlying grouping unless the test conditions apply.
+LAN18|LAN04|requires|Entailment involving classes and existence depends on the scope of operators, as do claims with different orders of quantifiers.
+LAN18|DIA02|applies|The steel-hinge situation makes the negated premise true and its proposed conclusion false, defeating that form of inference.
+LAN18|DIA04|applies|The steel hinge gives a concrete counterexample to unrestricted replacement of a specific class with a general class under negation.
+LAN19|LAN05|distinguishes|A suggested conclusion and an indirect request both depend on context, but they concern different consequences of an utterance.
+LAN19|LAN07|requires|Classifying a statement as a request or promise requires distinguishing the act from permission, ability or an imposed duty.
+LAN19|DIA03|limits|Recognizing a request does not supply the necessary authority or evidence that anyone carried it out.
+LAN20|LAN08|applies|A paired design changes the audience and counts whether the speaker adapts choices while preserving the intended message.
+LAN20|NUM05|requires|Contraction rates require counts of eligible opportunities rather than raw totals across unequal samples.
+LAN20|DIA11|extends|The same-writer blocks control individual writing tendencies, while other task differences remain possible explanations.
+LAN21|LAN13|requires|Transcribe contrasting sounds consistently before counting recurrent correspondences across comparable words.
+LAN21|AST11|transfers|A recurring pattern across several aligned observations supplies stronger identification evidence than a single resemblance.
+LAN21|DIA05|applies|A new matched word can test whether the proposed correspondence predicts more than the items used to notice it.
+LAN22|LAN08|applies|A public appeal can make stakes clear to its audience while preserving which evidence supports which claim.
+LAN22|DIA01|requires|Analyze the finishing-time argument separately from the speaker's credibility and the audience's reason to care.
+LAN22|MUS09|transfers|The framing of a public argument and a story can both direct attention toward what people should value, which is distinct from proof of a factual claim.
+LAN23|LAN13|requires|Identify the pronunciation's phonemes before comparing sound count with written characters.
+LAN23|LAN11|applies|The spelling of a stem and the pronunciation of its plural suffix need separate observations.
+LAN23|NUM02|transfers|A count of characters and a count of phonemes use distinct units even when both counts describe the same word.
+LAN24|LAN20|applies|Define text registers before interpreting a difference in normalized word rates between collections.
+LAN24|NUM05|requires|Normalize corpus hits using eligible tokens so unequal collection sizes do not dominate the comparison.
+LAN24|AST07|transfers|Record how the sample was obtained before attributing a pattern to the underlying object or population.
+DIA14|DIA02|applies|Matching columns for all input assignments makes substitution deductively valid in the stated propositional model.
+DIA14|LAN03|requires|Resolve which conjunction or claim a negation governs before assigning a formula and computing its column.
+DIA14|DIA15|distinguishes|Enumerating the four Boolean assignments is exhaustive for two propositions, while a proof over even integers needs a general argument.
+DIA15|DIA04|distinguishes|A counterexample can defeat a universal theorem, while representative examples alone cannot establish it.
+DIA15|LAN04|requires|Universal generalization needs one arbitrary domain member, unlike an existential assertion that needs only a suitable witness.
+DIA15|NUM08|applies|Divisibility by two survives summing even integers, which the regrouping of integer factors makes explicit.
+DIA16|DIA04|applies|A box with cubically scaling volume gives a counterexample to carrying a square scaling factor over from plane area.
+DIA16|PLN01|applies|Similarity supplies one length multiplier in each independent direction and explains the factor of four for planar area.
+DIA16|SOL01|limits|The third linear factor changes the volume ratio, identifying exactly what in the plane analogy cannot transfer.
+DIA17|DIA01|requires|State and distinguish each proponent's premises, inference and decision criterion before replying.
+DIA17|DIA13|applies|Making the loss of a walk-up option explicit gives affected residents a reason or factual premise they can contest.
+DIA17|LAN08|applies|Fairly restating the objections for a public audience must preserve whether each claim is about measured time or the value of access.
+DIA18|DIA11|distinguishes|Random allocation addresses assignment within a study, while sampling frame coverage constrains to whom findings can generalize.
+DIA18|NUM05|requires|A townwide estimate weights each group's rate by its share of residents rather than its share of the respondents.
+DIA18|AST07|transfers|A sample restricted by a directory or an observing schedule can omit systematically different parts of its target.
+DIA19|DIA05|applies|A new count and the dated original entries can discriminate between a recording error and a change in what was counted.
+DIA19|NUM10|requires|A repeated report originating in the same record cannot supply a second independent likelihood contribution.
+DIA19|LAN06|requires|Retain observation date along with source so a claim about the plans is not mistaken for one about today's installations.
+DIA20|DIA10|requires|Specify the selection process before treating an apparent relationship as evidence for a causal explanation.
+DIA20|NUM09|applies|Conditioning on admission restricts the roster to a different denominator from the full population.
+DIA20|NUM11|distinguishes|Selection on either clearance and pooling across strata can both change associations through distinct changes to who is compared.
+DIA21|DIA03|distinguishes|Even a criterion that is necessary and sufficient for approval under a rule may leave the direction of explanation unsettled.
+DIA21|DIA07|transfers|Examine whether public approval is the source of a standard or whether an independent public purpose is supposed to guide the institution.
+DIA21|LAN10|applies|Separating whether approval constitutes a status from why approval occurs removes a contested premise from the question.
+DIA22|DIA03|applies|A majority of attendees is insufficient if the charter makes a larger share of all seats necessary.
+DIA22|LAN07|requires|A statement that a proposal received votes differs from a statement authorizing anyone to carry it out.
+DIA22|NUM09|applies|Use the denominator specified in the synthetic charter rather than silently switching from seats to attendees.
+DIA23|DIA12|transfers|The stated ethical criterion can change the recommended policy even when decision makers agree about the measured effects.
+DIA23|DIA07|applies|Compare a practice's stated purpose with the interests served by the rule and by each proposed means.
+DIA23|LAN07|requires|Distinguish an act being possible from its being permissible under the relevant duty.
+DIA24|DIA12|applies|Choosing a decision procedure for a cyclic profile requires a public reason as well as a correct vote count.
+DIA24|NUM08|distinguishes|The pairwise margin survives reordering the voters, while the agenda can change which comparison determines the outcome.
+DIA24|DIA22|extends|Certifying each pairwise vote under the rule does not determine which pair is compared last.
+DIA25|DIA12|applies|An equal cap and different shares based on documented dependencies express separate judgments about relevant equality.
+DIA25|DIA13|applies|A shared record lets interested parties challenge a limit when replenishment estimates or burdens change.
+DIA25|NUM03|requires|Total withdrawal rises with the number of users, while the measured weekly replenishment is a fixed component of this example.

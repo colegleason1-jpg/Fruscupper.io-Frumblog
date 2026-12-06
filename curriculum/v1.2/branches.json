@@ -1,0 +1,327 @@
+{
+  "MUS-C": {
+    "id": "MUS-C",
+    "discipline": "MUS",
+    "name": "Species counterpoint",
+    "question": "How can two voices preserve their melodic identities while meeting a shared vertical constraint?",
+    "sequence": [
+      "MUS07",
+      "MUS10",
+      "MUS11"
+    ],
+    "inquiry_ids": [
+      "X17",
+      "X20",
+      "X24"
+    ],
+    "scope_nodes": 14,
+    "scope_links": 25
+  },
+  "MUS-P": {
+    "id": "MUS-P",
+    "discipline": "MUS",
+    "name": "Poetic prosody and performance",
+    "question": "When does a break in a metrical pattern change the meaning of a line?",
+    "sequence": [
+      "MUS02",
+      "MUS12",
+      "MUS13"
+    ],
+    "inquiry_ids": [
+      "X25"
+    ],
+    "scope_nodes": 6,
+    "scope_links": 8
+  },
+  "GYM-B": {
+    "id": "GYM-B",
+    "discipline": "GYM",
+    "name": "Mechanics of bodily balance",
+    "question": "What can a stationary platform tell us about a performer, and which inference fails during movement?",
+    "sequence": [
+      "GYM02",
+      "GYM10",
+      "GYM11"
+    ],
+    "inquiry_ids": [
+      "X15",
+      "X26"
+    ],
+    "scope_nodes": 9,
+    "scope_links": 16
+  },
+  "GYM-L": {
+    "id": "GYM-L",
+    "discipline": "GYM",
+    "name": "Motor learning and the design of practice",
+    "question": "How can a teacher tell what a learner retains, transfers, or merely does while prompted?",
+    "sequence": [
+      "GYM06",
+      "GYM12",
+      "GYM13"
+    ],
+    "inquiry_ids": [
+      "X05",
+      "X20",
+      "X27",
+      "X35"
+    ],
+    "scope_nodes": 19,
+    "scope_links": 36
+  },
+  "NUM-B": {
+    "id": "NUM-B",
+    "discipline": "NUM",
+    "name": "Conditional probability and Bayesian evidence",
+    "question": "What changes when a signal is used to infer its source?",
+    "sequence": [
+      "NUM05",
+      "NUM09",
+      "NUM10"
+    ],
+    "inquiry_ids": [
+      "X06",
+      "X13",
+      "X19",
+      "X36"
+    ],
+    "scope_nodes": 18,
+    "scope_links": 33
+  },
+  "NUM-S": {
+    "id": "NUM-S",
+    "discipline": "NUM",
+    "name": "Stratification and standardized comparisons",
+    "question": "How can a comparison answer a fair question about different case mixes?",
+    "sequence": [
+      "NUM05",
+      "NUM11",
+      "NUM12"
+    ],
+    "inquiry_ids": [
+      "X06",
+      "X13",
+      "X19",
+      "X27",
+      "X36"
+    ],
+    "scope_nodes": 21,
+    "scope_links": 40
+  },
+  "PLN-L": {
+    "id": "PLN-L",
+    "discipline": "PLN",
+    "name": "Geometric loci and survey inference",
+    "question": "Which measurements identify a point, and which leave a reflection ambiguity?",
+    "sequence": [
+      "PLN03",
+      "PLN09",
+      "PLN10"
+    ],
+    "inquiry_ids": [
+      "X07",
+      "X28"
+    ],
+    "scope_nodes": 10,
+    "scope_links": 15
+  },
+  "PLN-S": {
+    "id": "PLN-S",
+    "discipline": "PLN",
+    "name": "Symmetry and composition of isometries",
+    "question": "What survives two reflections, and what depends on the order of the mirrors?",
+    "sequence": [
+      "PLN05",
+      "PLN11",
+      "PLN12"
+    ],
+    "inquiry_ids": [
+      "X14",
+      "X29"
+    ],
+    "scope_nodes": 8,
+    "scope_links": 16
+  },
+  "SOL-V": {
+    "id": "SOL-V",
+    "discipline": "SOL",
+    "name": "Volume by slicing and dissection",
+    "question": "What determines volume when a solid’s profile changes with height?",
+    "sequence": [
+      "SOL04",
+      "SOL09",
+      "SOL10"
+    ],
+    "inquiry_ids": [
+      "X16",
+      "X30"
+    ],
+    "scope_nodes": 10,
+    "scope_links": 15
+  },
+  "SOL-T": {
+    "id": "SOL-T",
+    "discipline": "SOL",
+    "name": "Polyhedral topology and mesh incidence",
+    "question": "What can surface connectivity establish without knowing edge lengths?",
+    "sequence": [
+      "SOL03",
+      "SOL11",
+      "SOL12"
+    ],
+    "inquiry_ids": [
+      "X31"
+    ],
+    "scope_nodes": 6,
+    "scope_links": 8
+  },
+  "AST-S": {
+    "id": "AST-S",
+    "discipline": "AST",
+    "name": "Stellar spectroscopy and motion",
+    "question": "How much of a star’s motion can be recovered from a spectrum?",
+    "sequence": [
+      "AST07",
+      "AST11",
+      "AST12"
+    ],
+    "inquiry_ids": [
+      "X08",
+      "X21",
+      "X32",
+      "X34"
+    ],
+    "scope_nodes": 14,
+    "scope_links": 26
+  },
+  "AST-P": {
+    "id": "AST-P",
+    "discipline": "AST",
+    "name": "Stellar photometry and distance",
+    "question": "When can an apparent contrast be translated into an intrinsic contrast?",
+    "sequence": [
+      "AST06",
+      "AST13",
+      "AST14"
+    ],
+    "inquiry_ids": [
+      "X02",
+      "X11",
+      "X28",
+      "X33"
+    ],
+    "scope_nodes": 16,
+    "scope_links": 26
+  },
+  "HAR-R": {
+    "id": "HAR-R",
+    "discipline": "HAR",
+    "name": "Resonators and acoustic boundary conditions",
+    "question": "Which features of a resonance series identify the physical model that produced it?",
+    "sequence": [
+      "HAR05",
+      "HAR09",
+      "HAR10"
+    ],
+    "inquiry_ids": [
+      "X15",
+      "X22",
+      "X34"
+    ],
+    "scope_nodes": 13,
+    "scope_links": 21
+  },
+  "HAR-F": {
+    "id": "HAR-F",
+    "discipline": "HAR",
+    "name": "Spectral estimation and finite observation",
+    "question": "Which features of a spectrum come from the signal, and which come from the measurement?",
+    "sequence": [
+      "HAR04",
+      "HAR11",
+      "HAR12"
+    ],
+    "inquiry_ids": [
+      "X08",
+      "X32",
+      "X34"
+    ],
+    "scope_nodes": 14,
+    "scope_links": 26
+  },
+  "LAN-P": {
+    "id": "LAN-P",
+    "discipline": "LAN",
+    "name": "Pragmatics of presupposition",
+    "question": "How can the assumptions built into a question be uncovered and repaired?",
+    "sequence": [
+      "LAN05",
+      "LAN09",
+      "LAN10"
+    ],
+    "inquiry_ids": [
+      "X36"
+    ],
+    "scope_nodes": 7,
+    "scope_links": 10
+  },
+  "LAN-M": {
+    "id": "LAN-M",
+    "discipline": "LAN",
+    "name": "Morphology at the sound boundary",
+    "question": "How can one grammatical operation change its pronunciation in a systematic way?",
+    "sequence": [
+      "LAN01",
+      "LAN11",
+      "LAN12"
+    ],
+    "inquiry_ids": [
+      "X35"
+    ],
+    "scope_nodes": 6,
+    "scope_links": 8
+  },
+  "DIA-E": {
+    "id": "DIA-E",
+    "discipline": "DIA",
+    "name": "Causal reasoning and experimental judgment",
+    "question": "Which observation can distinguish a proposed cause from its competitors?",
+    "sequence": [
+      "DIA05",
+      "DIA10",
+      "DIA11"
+    ],
+    "inquiry_ids": [
+      "X05",
+      "X08",
+      "X16",
+      "X21",
+      "X27",
+      "X28",
+      "X32",
+      "X35"
+    ],
+    "scope_nodes": 31,
+    "scope_links": 58
+  },
+  "DIA-J": {
+    "id": "DIA-J",
+    "discipline": "DIA",
+    "name": "Distributive justice and public justification",
+    "question": "How can a community justify a rule to the people affected when an aggregate result conceals their circumstances?",
+    "sequence": [
+      "DIA08",
+      "DIA12",
+      "DIA13"
+    ],
+    "inquiry_ids": [
+      "X04",
+      "X13",
+      "X20",
+      "X24",
+      "X36"
+    ],
+    "scope_nodes": 21,
+    "scope_links": 45
+  }
+}
