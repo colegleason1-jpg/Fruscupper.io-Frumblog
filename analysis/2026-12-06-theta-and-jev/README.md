@@ -6,6 +6,10 @@ THETA-0 is Frumscupper’s deterministic decision workbench. A reader selects ev
 
 Their comparable design choice is that software can consume a decision directly. Their principal difference is how meaning enters a decision. In THETA’s working tasks, the graph, a rule, a numerical model or a source likelihood gives the decision an explicit interpretation. Jev’s training gives a shared model a much broader ability to assign probabilities to a new plain-language question and supplied answer options. A larger THETA curriculum can improve coverage. Building that broad interpretation and calibrating it on new environments are separate undertakings.
 
+## What is live
+
+On December 6, Frumscupper.io reported c95ce34 and eight published dispatches. The new public mobile browser check verified 22 conversation turns, the published swarm essay, cited reading and a return from drafting to a corrected P50/P90 decision. A separately pinned evaluator passed its seven turns. The deployed workbench reads curriculum v1.1. The expanded v1.2 data and the 8/40/100-resident evidence exchange are research branches. [Public conversation receipt](../../releases/c95ce34907c9f3a97e9465d198aff0465c94fb0e/public-green.json) · [Independent browser receipt](../../releases/c95ce34907c9f3a97e9465d198aff0465c94fb0e/independent-green.json) · [Published dispatch](https://frumscupper.io/#dispatch/the-education-of-a-swarm)
+
 ## The working components
 
 | Component | What it actually does | Boundary of the evidence |
