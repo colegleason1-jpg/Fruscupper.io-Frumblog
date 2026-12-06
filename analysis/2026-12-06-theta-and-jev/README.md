@@ -45,6 +45,17 @@ TypeSafe documents that a single state can support many questions in parallel. J
 
 An independent API evaluation reports 82.7% on 12,032 MMLU-Pro multiple-choice questions and 76.5% on GPQA Diamond. On its multiple-choice portion of Humanity’s Last Exam, accuracy was 21.9% with average selected confidence around 63%. These are measurements on particular datasets and API versions. THETA has no matched score on those tests. Jev has no verified score on THETA’s 768 revised-evidence cases or its transaction and solver checks. Dividing THETA’s system-level scores by 85 or comparing byte-model perplexity directly to Jev’s decision accuracy would assign work to the wrong component. [Independent benchmark results](https://jevresearch.github.io/Jev-Research/) · [TypeSafe’s training description](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
 
+## One direct comparison on published inputs
+
+Hume published 96 reference-card requests and Jev 1.13 responses. Two templates, two card values, six option orderings, two card placements and two repetitions account for the trials. The task asks software to select the option whose condition matches a supplied fact. I replayed the same state, instructions and options against THETA candidate c95ce34 in fresh workbench sessions. One representation used ordinary prose and another used the question JSON. I counted an explicit selected key. A clarification or a reply repeating every label selects none.
+
+| Reference-card placement | Archived Jev choices correct | THETA workbench, prose | THETA workbench, JSON |
+| --- | ---: | ---: | ---: |
+| In the shared state | 48/48 | 0 choices returned in 48 | 0 choices returned in 48 |
+| Inside the option list | 39/48 | 0 choices returned in 48 | 0 choices returned in 48 |
+
+THETA requested clarification on every version. The existing Jev API can interpret a newly described choice schema. THETA’s natural-language workbench does not yet expose an equivalent general-purpose choice operation. This assesses the interfaces available to a caller on two task templates. The result gives no estimate of THETA’s accuracy once a dedicated choice adapter is supplied. Jev probability outputs come from Hume’s archived run, and the THETA results come from the local candidate. No independent Jev replay was performed. [Published inputs and Jev answers](https://archerhume.com/research/jev/followup-trials.json) · [Per-trial decisions](reference-card.json) · [Reproduction code](reference-card.mjs)
+
 ## Practical scope and the next discriminating test
 
 Today a person can use Frumscupper’s workbench to read a dispatch, inspect a source, compare allocations, adjust a funding target, ask for tail risk and obtain a reproducible trace. The curriculum and resident experiments extend that design toward sourced tutoring, evidence review, and teams that revise an operating decision when a measurement changes. New operational domains need their own observables, units, objective, costs and real outcome checks. A resident that proposes and tests a reusable tool would extend the research toward the Society and its proposed model-creation workflow. Broad autonomous discovery and a general emergent-intelligence finding still require independent transfer evidence.
