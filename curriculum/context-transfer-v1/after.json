@@ -1,0 +1,376 @@
+{
+  "mode": "current",
+  "manifest_sha256": "35918d9105bf32f7ca953511bc5ae2056666227069c49ff0d19e9d49f7b06634",
+  "corpus_sha256": "916448fff56522d5d68854dccea454bf02fd7576bb08603b038ce8ddfdba14cf",
+  "matrix_episodes": 972,
+  "matrix_turns": 12636,
+  "completed": 972,
+  "checks": {
+    "matrix/audience": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/finish draft": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/change domain": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/bind short fact": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/compose cited draft": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/run tool": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/working percentage": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/correct earlier tool": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/resume inquiry and revise": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/transfer percentage to solver": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/resume finished draft": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/reset": {
+      "passed": 972,
+      "total": 972
+    },
+    "matrix/reset isolates context": {
+      "passed": 972,
+      "total": 972
+    },
+    "photos/platform": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/capabilities": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/reader known": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/usable invitation": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/switch to Plato": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/specific fact": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/elliptical fact": {
+      "passed": 1,
+      "total": 1
+    },
+    "photos/compose prior draft": {
+      "passed": 1,
+      "total": 1
+    },
+    "controls/unknown object": {
+      "passed": 1,
+      "total": 1
+    },
+    "controls/orphan": {
+      "passed": 1,
+      "total": 1
+    },
+    "controls/percent": {
+      "passed": 1,
+      "total": 1
+    },
+    "controls/invalid rate": {
+      "passed": 1,
+      "total": 1
+    },
+    "controls/missing rate": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "photos": {
+    "id": "founder-photos",
+    "turns": 8,
+    "failed": []
+  },
+  "controls": [
+    {
+      "id": "unsupported",
+      "turns": 1,
+      "failed": []
+    },
+    {
+      "id": "fresh session",
+      "turns": 1,
+      "failed": []
+    },
+    {
+      "id": "units",
+      "turns": 2,
+      "failed": []
+    },
+    {
+      "id": "ambiguity",
+      "turns": 1,
+      "failed": []
+    }
+  ],
+  "transcript": [
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "audience",
+      "query": "Draft a message to my friend about Theta-0",
+      "pass": true,
+      "reply": "What would you like your friend to do about Theta-0?",
+      "sources": []
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "finish draft",
+      "query": "I want them to try Theta-0",
+      "pass": true,
+      "reply": "Hey! Would you try Theta-0?",
+      "sources": []
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "change domain",
+      "query": "Tell me a fact about An entrance everyone can hear",
+      "pass": true,
+      "reply": "Draw the six equal slots of the phrase.\n\nSource: Simple Meter and Time Signatures.",
+      "sources": [
+        "curriculum-x01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "bind short fact",
+      "query": "A fact",
+      "pass": true,
+      "reply": "Draw the six equal slots of the phrase.\n\nSource: Simple Meter and Time Signatures.",
+      "sources": [
+        "curriculum-x01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "compose cited draft",
+      "query": "Put that fact in the message",
+      "pass": true,
+      "reply": "Hey! Would you try Theta-0? Draw the six equal slots of the phrase.",
+      "sources": [
+        "curriculum-x01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "run tool",
+      "query": "Apply MUS01 bpm=120",
+      "pass": true,
+      "reply": "At 120 named beats per minute, one beat takes 60 ÷ 120 = 0.5 seconds. Identify the note value that receives the beat.",
+      "sources": [
+        "curriculum-mus01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "working percentage",
+      "query": "What is 15% of 200?",
+      "pass": true,
+      "reply": "Computed on CPU: 30",
+      "sources": []
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "correct earlier tool",
+      "query": "Back to the exercise. Change bpm=80",
+      "pass": true,
+      "reply": "At 80 named beats per minute, one beat takes 60 ÷ 80 = 0.75 seconds. Identify the note value that receives the beat.",
+      "sources": [
+        "curriculum-mus01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "resume inquiry and revise",
+      "query": "Back to the inquiry. What changed?",
+      "pass": true,
+      "reply": "The director changes the cue to “meet two seconds after the common downbeat,” and one group still enters a quarter second late.\n\nThe wording now identifies the instant. Measure the phase offset of the late group. Its rate can be correct even when its entrance is late.\n\nClarity of language solves one failure. The timing observation identifies a different failure that survives the rewrite.",
+      "sources": [
+        "curriculum-x01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "transfer percentage to solver",
+      "query": "Back to the calculation. Cut the budget by that percentage and compare P90",
+      "pass": true,
+      "reply": "Cutting the scenario budget by 15% takes it from 240,000 to 204,000. The optimized policy’s residual risk moves from 17.16 to 19.15 points at P50 and from 27.84 to 29.52 at P90.",
+      "sources": []
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "resume finished draft",
+      "query": "Back to the draft",
+      "pass": true,
+      "reply": "Hey! Would you try Theta-0? Draw the six equal slots of the phrase.",
+      "sources": [
+        "curriculum-x01"
+      ]
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "reset",
+      "query": "Start over",
+      "pass": true,
+      "reply": "We can start fresh. What would you like to work on?",
+      "sources": []
+    },
+    {
+      "id": "X01/MUS01/my friend",
+      "mark": "reset isolates context",
+      "query": "Back to the draft",
+      "pass": true,
+      "reply": "Which draft should I return to? Give me its topic or starting values.",
+      "sources": []
+    },
+    {
+      "id": "founder-photos",
+      "mark": "platform",
+      "query": "What’s frumscupper",
+      "pass": true,
+      "reply": "Frumscupper is a workbench for managing AI across scale. Its published examples show how to route work to specialists or allocate an engineering budget. Which would you like to explore?",
+      "sources": [
+        "dispatch-andrew-router",
+        "dispatch-capital-allocation"
+      ]
+    },
+    {
+      "id": "founder-photos",
+      "mark": "capabilities",
+      "query": "What can you do",
+      "pass": true,
+      "reply": "What are you trying to get done? I can help you plan the next step, compare two options, draft a message, or find a dispatch that answers your question. Tell me the result you want.",
+      "sources": []
+    },
+    {
+      "id": "founder-photos",
+      "mark": "reader known",
+      "query": "Draft a message to send to my friend about theta-0",
+      "pass": true,
+      "reply": "What would you like your friend to do about theta-0?",
+      "sources": []
+    },
+    {
+      "id": "founder-photos",
+      "mark": "usable invitation",
+      "query": "My friend will I want them to try theta-0",
+      "pass": true,
+      "reply": "Hey! Would you try theta-0?",
+      "sources": []
+    },
+    {
+      "id": "founder-photos",
+      "mark": "switch to Plato",
+      "query": "Tell me about plato",
+      "pass": true,
+      "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+      "sources": [
+        "curriculum-dia06"
+      ]
+    },
+    {
+      "id": "founder-photos",
+      "mark": "specific fact",
+      "query": "Tell me a fact about plato",
+      "pass": true,
+      "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+      "sources": [
+        "curriculum-dia06"
+      ]
+    },
+    {
+      "id": "founder-photos",
+      "mark": "elliptical fact",
+      "query": "A fact",
+      "pass": true,
+      "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+      "sources": [
+        "curriculum-dia06"
+      ]
+    },
+    {
+      "id": "founder-photos",
+      "mark": "compose prior draft",
+      "query": "Put that fact in the message",
+      "pass": true,
+      "reply": "Hey! Would you try theta-0? In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.",
+      "sources": [
+        "curriculum-dia06"
+      ]
+    },
+    {
+      "id": "unsupported",
+      "mark": "unknown object",
+      "query": "Tell me a fact about xylqv undiscovered splorv",
+      "pass": true,
+      "reply": "I could not find a sourced fact about “xylqv undiscovered splorv” in this curriculum.",
+      "sources": []
+    },
+    {
+      "id": "fresh session",
+      "mark": "orphan",
+      "query": "Put that fact in the message",
+      "pass": true,
+      "reply": "Which draft and which earlier finding should I use?",
+      "sources": []
+    },
+    {
+      "id": "units",
+      "mark": "percent",
+      "query": "What is 12% of 50?",
+      "pass": true,
+      "reply": "Computed on CPU: 6",
+      "sources": []
+    },
+    {
+      "id": "units",
+      "mark": "invalid rate",
+      "query": "Cut the budget by 200%",
+      "pass": true,
+      "reply": "A budget cut must be between 0% and 100%.",
+      "sources": []
+    },
+    {
+      "id": "ambiguity",
+      "mark": "missing rate",
+      "query": "Cut the budget by that percentage and compare P90",
+      "pass": true,
+      "reply": "What percentage should I take off the current scenario budget?",
+      "sources": []
+    }
+  ]
+}

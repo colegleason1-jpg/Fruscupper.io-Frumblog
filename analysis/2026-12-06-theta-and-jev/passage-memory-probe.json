@@ -1,0 +1,106 @@
+{
+  "fixture": "passage-probe-v1",
+  "questions": 15,
+  "passages": 21,
+  "seeds": 128,
+  "budget": 4,
+  "trialsPerPolicy": 1920,
+  "hits": {
+    "ranked": 1664,
+    "white": 1681,
+    "pink": 1683
+  },
+  "rows": [
+    {
+      "query": "What must survive when dollars are rewritten as thousands?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Which intervention earns more from the first increment?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Where is a risk point assigned a dollar value?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Which state variables move across discrete steps?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "What happens to risk reduction when no funds are committed?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "How can I reproduce the simulation?",
+      "ranked": 0,
+      "white": 0,
+      "pink": 0
+    },
+    {
+      "query": "How many destinations may the small router choose from?",
+      "ranked": 0,
+      "white": 17,
+      "pink": 19
+    },
+    {
+      "query": "How many correct calls did the quantized router make?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Can a routing score tell me how long a person waited?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Which identity must survive an origin restart?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "How should cold and warm article delivery be timed?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "What should a staging recovery rehearsal reopen?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "How is a block signed and its transaction tree checked?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Where did the rest of the redeemed credits go?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    },
+    {
+      "query": "Where can I download the settings and results of a completed tail run?",
+      "ranked": 128,
+      "white": 128,
+      "pink": 128
+    }
+  ],
+  "head": "d018e0822f652467982fccbecca0ca75abdfcabdee2f2e12db982c736d03310d"
+}

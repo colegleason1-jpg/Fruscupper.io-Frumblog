@@ -1,0 +1,242 @@
+{
+  "families": 9,
+  "fully_completed": 9,
+  "turns": 27,
+  "correct_turns": 27,
+  "results": [
+    {
+      "id": "missing action then new topic",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Draft a note to my team about the field report",
+          "passed": true,
+          "reply": "What would you like your team to do about the field report?",
+          "sources": []
+        },
+        {
+          "query": "I want them to review the field report",
+          "passed": true,
+          "reply": "Hi team! Would you review the field report?",
+          "sources": []
+        },
+        {
+          "query": "What is 7% of 90?",
+          "passed": true,
+          "reply": "Computed on CPU: 6.3",
+          "sources": []
+        },
+        {
+          "query": "Return to the message",
+          "passed": true,
+          "reply": "Hi team! Would you review the field report?",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "same shocks after two corrections",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Calculate 12% of 250",
+          "passed": true,
+          "reply": "Computed on CPU: 30",
+          "sources": []
+        },
+        {
+          "query": "Give me a fact about the cave",
+          "passed": true,
+          "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+          "sources": [
+            "curriculum-dia06"
+          ]
+        },
+        {
+          "query": "Go back to the calculation. Cut the budget by that rate and compare P90",
+          "passed": true,
+          "reply": "Cutting the scenario budget by 12% takes it from 240,000 to 211,200. The optimized policy’s residual risk moves from 17.16 to 17.16 points at P50 and from 27.84 to 27.84 at P90.",
+          "sources": []
+        },
+        {
+          "query": "Actually, make it 25% instead",
+          "passed": true,
+          "reply": "Cutting the scenario budget by 25% takes it from 240,000 to 180,000. The optimized policy’s residual risk moves from 17.16 to 23.84 points at P50 and from 27.84 to 33.15 at P90.",
+          "sources": []
+        },
+        {
+          "query": "Change the cut to 0%",
+          "passed": true,
+          "reply": "Cutting the scenario budget by 0% takes it from 240,000 to 240,000. The optimized policy’s residual risk moves from 17.16 to 17.16 points at P50 and from 27.84 to 27.84 at P90.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "incomplete author claim",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Give me a fact about Plato’s mobile phone number",
+          "passed": true,
+          "reply": "I could not find a sourced fact about “Plato's mobile phone number” in this curriculum.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "unknown pronoun after reset",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Tell me a fact about Plato",
+          "passed": true,
+          "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+          "sources": [
+            "curriculum-dia06"
+          ]
+        },
+        {
+          "query": "Forget that",
+          "passed": true,
+          "reply": "We can start fresh. What would you like to work on?",
+          "sources": []
+        },
+        {
+          "query": "A fact",
+          "passed": true,
+          "reply": "What topic would you like a sourced fact about?",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "remember name through geometry",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Call me River",
+          "passed": true,
+          "reply": "Good to meet you, River. What are you working on?",
+          "sources": []
+        },
+        {
+          "query": "Tell me a fact about the cave",
+          "passed": true,
+          "reply": "In Republic VII the prisoners acquire genuine skill at forecasting the appearances available to them.\n\nSource: Plato, Republic VII.",
+          "sources": [
+            "curriculum-dia06"
+          ]
+        },
+        {
+          "query": "What’s my name?",
+          "passed": true,
+          "reply": "You asked me to call you River.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "silhouette in natural words",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Tell me about the identical silhouettes",
+          "passed": true,
+          "reply": "Record which direction was observed.\n\nSource: DOE Fundamentals Handbook, Engineering Symbology, Prints, and Drawings.",
+          "sources": [
+            "curriculum-x03"
+          ]
+        },
+        {
+          "query": "Suppose the side view changes. What do you revise?",
+          "passed": true,
+          "reply": "The recorded comparison assumes this observation. The side view is circular. A curator then asks whether the object is solid all the way through.\n\nThe side view supports the sphere over the proposed straight cylinder. External views still permit a hollow sphere. Mass plus a material-density assumption would add a different kind of evidence.\n\nA test can settle a choice between named candidates while leaving other properties open. If your observation differs, describe what you saw so we can distinguish the cases.",
+          "sources": [
+            "curriculum-x03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed source and short draft",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Compose a note to my colleague about the experiment",
+          "passed": true,
+          "reply": "What would you like your colleague to do about the experiment?",
+          "sources": []
+        },
+        {
+          "query": "I want them to repeat the experiment",
+          "passed": true,
+          "reply": "Hi! Would you repeat the experiment?",
+          "sources": []
+        },
+        {
+          "query": "Give me a fact about stellar spectroscopy",
+          "passed": true,
+          "reply": "Compare several absorption or emission wavelengths with a laboratory pattern under an appropriate shift.\n\nSource: Spectroscopy in Astronomy.",
+          "sources": [
+            "curriculum-ast11"
+          ]
+        },
+        {
+          "query": "Work that finding into my note",
+          "passed": true,
+          "reply": "Hi! Would you repeat the experiment? Compare several absorption or emission wavelengths with a laboratory pattern under an appropriate shift.",
+          "sources": [
+            "curriculum-ast11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "informal reference to earlier inputs",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Apply AST12 rest_nm=600 observed_nm=600.12",
+          "passed": true,
+          "reply": "The fractional wavelength shift is 0.0002. Using c ≈ 300000 km/s, the radial velocity is approximately 60 km/s with recession positive. Identification and wavelength calibration must hold.",
+          "sources": [
+            "curriculum-ast12"
+          ]
+        },
+        {
+          "query": "What is 3% of 900?",
+          "passed": true,
+          "reply": "Computed on CPU: 27",
+          "sources": []
+        },
+        {
+          "query": "Use 599.94 nm for the observation instead",
+          "passed": true,
+          "reply": "The fractional wavelength shift is -0.0001. Using c ≈ 300000 km/s, the radial velocity is approximately -30 km/s with recession positive. Identification and wavelength calibration must hold.",
+          "sources": [
+            "curriculum-ast12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unavailable evidence",
+      "passed": true,
+      "turns": [
+        {
+          "query": "Explain X99",
+          "passed": true,
+          "reply": "There is no X99 in this edition. Give me a record ID or a topic.",
+          "sources": []
+        },
+        {
+          "query": "Put that fact in the message",
+          "passed": true,
+          "reply": "Which draft and which earlier finding should I use?",
+          "sources": []
+        }
+      ]
+    }
+  ]
+}

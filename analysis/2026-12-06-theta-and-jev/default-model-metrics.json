@@ -1,0 +1,459 @@
+{
+  "ssm": {
+    "knowledgeDensityK": 0.6974,
+    "queueLoadQ": 0.1111,
+    "tailLatencyMsL": 13.19,
+    "operationalNpvV": 86.12,
+    "spectralRadius": 0.82,
+    "stepTrajectory": [
+      {
+        "step": 0,
+        "K": 0.6835,
+        "Q": 0.221,
+        "L": 28.51,
+        "V": 70.63
+      },
+      {
+        "step": 1,
+        "K": 0.6863,
+        "Q": 0.175,
+        "L": 24.04,
+        "V": 78.65
+      },
+      {
+        "step": 2,
+        "K": 0.6886,
+        "Q": 0.1482,
+        "L": 20.77,
+        "V": 81.75
+      },
+      {
+        "step": 3,
+        "K": 0.6905,
+        "Q": 0.1326,
+        "L": 18.42,
+        "V": 83.38
+      },
+      {
+        "step": 4,
+        "K": 0.6921,
+        "Q": 0.1235,
+        "L": 16.75,
+        "V": 84.35
+      },
+      {
+        "step": 5,
+        "K": 0.6934,
+        "Q": 0.1182,
+        "L": 15.58,
+        "V": 84.97
+      },
+      {
+        "step": 6,
+        "K": 0.6944,
+        "Q": 0.1151,
+        "L": 14.76,
+        "V": 85.37
+      },
+      {
+        "step": 7,
+        "K": 0.6953,
+        "Q": 0.1133,
+        "L": 14.18,
+        "V": 85.63
+      },
+      {
+        "step": 8,
+        "K": 0.696,
+        "Q": 0.1123,
+        "L": 13.79,
+        "V": 85.82
+      },
+      {
+        "step": 9,
+        "K": 0.6966,
+        "Q": 0.1116,
+        "L": 13.51,
+        "V": 85.95
+      },
+      {
+        "step": 10,
+        "K": 0.697,
+        "Q": 0.1113,
+        "L": 13.32,
+        "V": 86.05
+      },
+      {
+        "step": 11,
+        "K": 0.6974,
+        "Q": 0.1111,
+        "L": 13.19,
+        "V": 86.12
+      }
+    ]
+  },
+  "pinn": {
+    "epochs": 280,
+    "initialTotalLoss": 0.003499,
+    "finalTotalLoss": 0.000369,
+    "dataLoss": 0.000166,
+    "odeResidualLoss": 0.000616,
+    "concavityLoss": 0,
+    "monotonicityLoss": 0,
+    "npvConservationLoss": 0.000024,
+    "boundaryErrorAtZero": 0,
+    "monotonicityPassRate": 100,
+    "concavityPassRate": 100,
+    "parameterCount": 85,
+    "trainingTimeMs": 65.53
+  },
+  "convergence": {
+    "status": "Converged",
+    "lossReductionPct": 89.45,
+    "lossReductionFactor": 9.48,
+    "lateEpochDelta": -0.000026,
+    "lateEpochRelativeDriftPct": 6.58,
+    "plateauWindowEpochs": 49,
+    "meanAbsoluteCurveResidualPts": 0.322,
+    "maxAbsoluteCurveResidualPts": 0.57,
+    "meanOdeSlopeError": 0.0178,
+    "gates": {
+      "boundaryExact": true,
+      "odeConverged": true,
+      "monotonicityCompliant": true,
+      "concavityCompliant": true,
+      "totalLossDropped": true
+    }
+  },
+  "simulation_calibration": {
+    "sampleCount": 36,
+    "mleVolatilitySigma": 0.1807,
+    "elasticityBeta": 0.1147,
+    "elasticityCiLow": 0.0516,
+    "elasticityCiHigh": 0.1709,
+    "empiricalCorrelation": [
+      [
+        1,
+        0.8299,
+        0.5419,
+        0.2926
+      ],
+      [
+        0.8299,
+        1,
+        0.4691,
+        0.2235
+      ],
+      [
+        0.5419,
+        0.4691,
+        1,
+        0.3747
+      ],
+      [
+        0.2926,
+        0.2235,
+        0.3747,
+        1
+      ]
+    ],
+    "repairReport": {
+      "repairApplied": false,
+      "minEigenvalueBefore": 0.163946,
+      "minEigenvalueAfter": 0.163946,
+      "frobeniusShift": 0,
+      "maxDiagonalDeviation": 0,
+      "repairedMatrix": [
+        [
+          1,
+          0.8299,
+          0.5419,
+          0.2926
+        ],
+        [
+          0.8299,
+          1,
+          0.4691,
+          0.2235
+        ],
+        [
+          0.5419,
+          0.4691,
+          1,
+          0.3747
+        ],
+        [
+          0.2926,
+          0.2235,
+          0.3747,
+          1
+        ]
+      ]
+    }
+  },
+  "frozen_benchmark": {
+    "suiteId": "THETA0-BENCH-v2.0",
+    "version": "2.0.0-frozen",
+    "frozenChecksum": "fnv1a-82d3c4de",
+    "totalCases": 20,
+    "passedCases": 20,
+    "overallScore": 100,
+    "axisScores": [
+      {
+        "axis": "Fuzzy Recall & Telemetry",
+        "passed": 4,
+        "total": 4,
+        "score": 100
+      },
+      {
+        "axis": "SSM + PINN PDE Convergence",
+        "passed": 4,
+        "total": 4,
+        "score": 100
+      },
+      {
+        "axis": "Linear & Nonlinear Parity",
+        "passed": 4,
+        "total": 4,
+        "score": 100
+      },
+      {
+        "axis": "Calibration & PSD Repair",
+        "passed": 4,
+        "total": 4,
+        "score": 100
+      },
+      {
+        "axis": "QMC & Copula P50/P90",
+        "passed": 4,
+        "total": 4,
+        "score": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "FR-01",
+        "axis": "Fuzzy Recall & Telemetry",
+        "title": "Single-transposition typo recovery (cloudfalre)",
+        "passed": true,
+        "score": 100,
+        "detail": "Matched 1 dispatches with Damerau distance 1."
+      },
+      {
+        "id": "FR-02",
+        "axis": "Fuzzy Recall & Telemetry",
+        "title": "Frumscupper taxonomy query expansion (kv-cache -> distillation)",
+        "passed": true,
+        "score": 100,
+        "detail": "Frumscupper taxonomy expanded kv-cache across 2 dispatches."
+      },
+      {
+        "id": "FR-03",
+        "axis": "Fuzzy Recall & Telemetry",
+        "title": "Arithmetic & percentage expression evaluation (15% of 100000)",
+        "passed": true,
+        "score": 100,
+        "detail": "Evaluated deterministically to 15000."
+      },
+      {
+        "id": "FR-04",
+        "axis": "Fuzzy Recall & Telemetry",
+        "title": "Human-in-the-loop transactional CAS guard blocks stale proposal",
+        "passed": true,
+        "score": 100,
+        "detail": "Transactional CAS lock blocked stale snapshot overwrite."
+      },
+      {
+        "id": "SP-01",
+        "axis": "SSM + PINN PDE Convergence",
+        "title": "Frumscupper 4-state SSM spectral radius contractive (< 1.0)",
+        "passed": true,
+        "score": 100,
+        "detail": "ρ(A)=0.82, K=0.6974, Q=0.1111, L=13.19ms."
+      },
+      {
+        "id": "SP-02",
+        "axis": "SSM + PINN PDE Convergence",
+        "title": "Hard zero-boundary ansatz ΔR(0) = 0 exactness",
+        "passed": true,
+        "score": 100,
+        "detail": "Boundary residual |y_hat(0)| = 0."
+      },
+      {
+        "id": "SP-03",
+        "axis": "SSM + PINN PDE Convergence",
+        "title": "Analytical ODE derivative residual + multi-term loss convergence",
+        "passed": true,
+        "score": 100,
+        "detail": "Total 0.003499→0.000369; ODE residual=0.000616."
+      },
+      {
+        "id": "SP-04",
+        "axis": "SSM + PINN PDE Convergence",
+        "title": "Monotonicity (>=95%), concavity (>=90%), & normalized RMSE < 0.05",
+        "passed": true,
+        "score": 100,
+        "detail": "Mono 100%, Concav 100%, RMSE 0.0129."
+      },
+      {
+        "id": "LN-01",
+        "axis": "Linear & Nonlinear Parity",
+        "title": "Linear, ParameterPower, & AllocationConcave response parity + scale domain",
+        "passed": true,
+        "score": 100,
+        "detail": "Linear=10, ParamPower=2, Concave=8, domain check=true."
+      },
+      {
+        "id": "LN-02",
+        "axis": "Linear & Nonlinear Parity",
+        "title": "Outer-tangent piecewise linearization upper-bounds concave curve",
+        "passed": true,
+        "score": 100,
+        "detail": "7-tangent outer envelope min slack = -4.73e-8."
+      },
+      {
+        "id": "LN-03",
+        "axis": "Linear & Nonlinear Parity",
+        "title": "Exact MILP enforces ADR-001 unit invariance & captures $18k bundle discount",
+        "passed": true,
+        "score": 100,
+        "detail": "Day/yr Δ=0.00e+0, MILP bundle discount=$18,000."
+      },
+      {
+        "id": "LN-04",
+        "axis": "Linear & Nonlinear Parity",
+        "title": "Exact MILP declines negative-NPV marginal expansion node",
+        "passed": true,
+        "score": 100,
+        "detail": "Declined [Downstream Customer Fulfillment]; optimal NPV=$661,569."
+      },
+      {
+        "id": "CR-01",
+        "axis": "Calibration & PSD Repair",
+        "title": "PSD spectral repair fixes indefinite matrix while keeping unit diagonal",
+        "passed": true,
+        "score": 100,
+        "detail": "λ_min -0.940603 → 0.000016, max diag dev 0."
+      },
+      {
+        "id": "CR-02",
+        "axis": "Calibration & PSD Repair",
+        "title": "Jacobi symmetric eigensolver conserves trace Σλ_i = 4.000",
+        "passed": true,
+        "score": 100,
+        "detail": "Trace(R) = Σλ_i = 4.000000."
+      },
+      {
+        "id": "CR-03",
+        "axis": "Calibration & PSD Repair",
+        "title": "Empirical MLE sigma recovers telemetry volatility regime",
+        "passed": true,
+        "score": 100,
+        "detail": "MLE volatility σ_hat = 0.1807 across 36 telemetry periods."
+      },
+      {
+        "id": "CR-04",
+        "axis": "Calibration & PSD Repair",
+        "title": "Moving-block bootstrap brackets elasticity beta within 95% CI",
+        "passed": true,
+        "score": 100,
+        "detail": "Elasticity β=0.1147, 95% block CI [0.0516, 0.1709]."
+      },
+      {
+        "id": "QM-01",
+        "axis": "QMC & Copula P50/P90",
+        "title": "Halton QMC + Antithetic preserves E[m]≈1.0 and reduces P90 SE vs PRNG",
+        "passed": true,
+        "score": 100,
+        "detail": "E[m]=0.9999, QMC P90 SE=±0.15 vs PRNG ±0.398 (2.66× reduction)."
+      },
+      {
+        "id": "QM-02",
+        "axis": "QMC & Copula P50/P90",
+        "title": "Full quantile & tail ordering P10 <= P50 <= P90 <= P95 <= CVaR95",
+        "passed": true,
+        "score": 100,
+        "detail": "P10=5.39 <= P50=14.82 <= P90=23.67 <= P95=26.07 <= CVaR95=28.28."
+      },
+      {
+        "id": "QM-03",
+        "axis": "QMC & Copula P50/P90",
+        "title": "Student-t (ν=4) copula widens tail risk while keeping E[m]=1.0",
+        "passed": true,
+        "score": 100,
+        "detail": "Student-t(ν=4) E[m]=1, CVaR95=28.44 vs Lognormal 28.28."
+      },
+      {
+        "id": "QM-04",
+        "axis": "QMC & Copula P50/P90",
+        "title": "Bit-identical QMC & MILP-coupled replay under fixed seed",
+        "passed": true,
+        "score": 100,
+        "detail": "Bit-identical QMC + P50/P90/P95 replay under fixed seed 9001."
+      }
+    ],
+    "runtimeMs": 124.52
+  },
+  "example_policies": [
+    {
+      "id": "baseline-unhedged",
+      "p50": 54.98,
+      "p90": 57.96,
+      "p95": 58.79,
+      "expectedShortfall95": 59.55,
+      "p90StandardError": 0.026,
+      "iterations": 2048,
+      "shockFamily": "lognormal",
+      "seed": 11,
+      "samplingMode": "qmc-antithetic"
+    },
+    {
+      "id": "p50-median-buffer",
+      "p50": 30.28,
+      "p90": 39.33,
+      "p95": 41.77,
+      "expectedShortfall95": 44.18,
+      "p90StandardError": 0.176,
+      "iterations": 2048,
+      "shockFamily": "lognormal",
+      "seed": 112,
+      "samplingMode": "qmc-antithetic"
+    },
+    {
+      "id": "p90-tail-hardened",
+      "p50": 15.32,
+      "p90": 26.7,
+      "p95": 29.44,
+      "expectedShortfall95": 32.37,
+      "p90StandardError": 0.22,
+      "iterations": 2048,
+      "shockFamily": "lognormal",
+      "seed": 213,
+      "samplingMode": "qmc-antithetic"
+    },
+    {
+      "id": "dual-source-decoupled",
+      "p50": 15.49,
+      "p90": 24.37,
+      "p95": 27.01,
+      "expectedShortfall95": 29.54,
+      "p90StandardError": 0.166,
+      "iterations": 2048,
+      "shockFamily": "lognormal",
+      "seed": 314,
+      "samplingMode": "qmc-antithetic"
+    },
+    {
+      "id": "milp-exact-optimal",
+      "p50": 17.15,
+      "p90": 27.73,
+      "p95": 30.15,
+      "expectedShortfall95": 32.98,
+      "p90StandardError": 0.162,
+      "iterations": 2048,
+      "shockFamily": "lognormal",
+      "seed": 415,
+      "samplingMode": "qmc-antithetic"
+    }
+  ]
+}

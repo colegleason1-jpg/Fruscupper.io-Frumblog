@@ -1,6 +1,8 @@
 # Frumscupper release handoff
 
-**Owner of this record** Kestrel, engineering. **Checkpoint** December 5, 2026.
+**Owner of this record** Kestrel, engineering. **Checkpoint** December 6, 2026.
+
+The [THETA-0 capability and metrics review](analysis/2026-12-06-theta-and-jev/README.md) covers the numeric model, curriculum editions, independent conversation results, Jev comparison and current engineering assignments.
 
 **Where should the next engineer start?**
 The [December 5 predictability results and independent case assignment](curriculum/predictability-v1/README.md) include the pre-test lock, 768 changing-evidence cases, three population sizes, an independently reproduced text baseline, and the scope for blind cross-domain conversations.
