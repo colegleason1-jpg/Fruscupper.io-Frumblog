@@ -5,9 +5,9 @@ import {readFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {completeObservation} from '../../src/theta0/observation.ts';
 
-const [name, file, product, mode = 'default'] = process.argv.slice(2);
+
+const [name, file, product, mode = 'default', foldArg] = process.argv.slice(2);
 const config = {
   iris: ['0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc','sepal length,sepal width,petal length,petal width'],
   seeds: ['1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f','area,perimeter,compactness,length,width,asymmetry,groove length'],
@@ -26,16 +26,22 @@ const rows = [...new Set(raw.toString().trim().split(/\r?\n/).map(s=>s.trim()).f
   const label = name==='wine' ? parts.shift() : parts.pop();
   return {id:hash(line),values:[...parts.map(Number),label]};
 });
-const isTest = r => parseInt(r.id.slice(0,2),16)<64;
-const history = rows.filter(r=>!isTest(r)).sort((a,b)=>a.id.localeCompare(b.id));
-const testRows = rows.filter(isTest), d = columns.length-1;
+const fold = foldArg===undefined ? null : Number(foldArg);
+if (fold!==null) assert.ok(Number.isInteger(fold) && fold>=0 && fold<4);
+const balanced = [...rows].sort((a,b)=>a.id.localeCompare(b.id)).slice(0,144);
+if (fold!==null) assert.equal(balanced.length,144);
+const sample = fold===null ? rows : balanced;
+const foldIds = new Set(fold===null ? [] : balanced.slice(fold*36,(fold+1)*36).map(r=>r.id));
+const isTest = r => fold===null ? parseInt(r.id.slice(0,2),16)<64 : foldIds.has(r.id);
+const history = sample.filter(r=>!isTest(r)).sort((a,b)=>a.id.localeCompare(b.id));
+const testRows = sample.filter(isTest), d = columns.length-1;
 const avg = v=>v.reduce((a,b)=>a+b,0)/v.length;
 const means = columns.slice(0,d).map((_,i)=>avg(history.map(h=>h.values[i])));
 const scales = means.map((m,i)=>Math.sqrt(avg(history.map(h=>(h.values[i]-m)**2))));
 const labels = [...new Set(history.map(h=>h.values[d]))].sort();
 const priors = labels.map(l=>avg(history.map(h=>Number(h.values[d]===l))));
 const candidateSha = execFileSync('git',['-C',product,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const report = {name,mode,product:candidateSha,digest,history:history.length,test:testRows.length,arms:{},serialMismatches:0,geometries:{},cases:[]};
+const report = {name,fold,mode,product:candidateSha,digest,history:history.length,test:testRows.length,arms:{},serialMismatches:0,geometries:{},cases:[]};
 function score(arm, output, actual, hidden) {
   const s = report.arms[arm] ??= {returned:0,correct:0,brierSum:0,errorSum:0,numericCells:0};
   if (!output) return;
@@ -52,7 +58,7 @@ const stream = mode==='feedback';
 if (stream) testRows.sort((a,b)=>a.id.localeCompare(b.id));
 for (const {id,values:actual} of testRows) {
   const order = means.map((_,i)=>i).sort((a,b)=>hash(id+'/'+a).localeCompare(hash(id+'/'+b)));
-  const cut = Math.ceil(d/2), visible = order.slice(0,cut), hidden = order.slice(cut);
+  const cut = fold===null ? Math.ceil(d/2) : d-2, visible = order.slice(0,cut), hidden = order.slice(cut);
   visible.sort((a,b)=>a-b);
   const row = actual.map((v,i)=>visible.includes(i) ? v : null);
   const table = {columns,row,history};
@@ -78,6 +84,7 @@ for (const {id,values:actual} of testRows) {
     score(arm,predictions,actual,hidden);
   }
   if (output) {
+    const {completeObservation} = await load('src/theta0/observation.ts');
     const serial = completeObservation(answer.focus.table,{serial:true,adaptive:mode==='adaptive'}).predictions;
     report.serialMismatches += Number(JSON.stringify(output)!==JSON.stringify(serial));
     for (const p of output) report.geometries[p.geometry] = (report.geometries[p.geometry]??0)+1;

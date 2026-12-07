@@ -51,6 +51,8 @@ export interface SSMStateSnapshot {
 }
 
 export interface PINNTrainingConfig {
+  hiddenUnits?: 12 | 24 | 32;
+  interactionInputs?: boolean;
   epochs: number;
   learningRate: number;
   odeWeight: number;
@@ -108,7 +110,7 @@ export interface PINNConvergenceSummary {
 }
 
 export interface PINNWeights {
-  w1: number[][]; // [hidden][5]
+  w1: number[][]; // [hidden][5 or 7]
   b1: number[]; // [hidden]
   w2: number[]; // [hidden]
   b2: number;
