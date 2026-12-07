@@ -47,12 +47,16 @@ function score(arm, output, actual, hidden) {
     s.errorSum += Math.abs(actual[i]-predicted)/scales[i]; s.numericCells++;
   }
 }
+const past = [];
+const stream = mode==='feedback';
+if (stream) testRows.sort((a,b)=>a.id.localeCompare(b.id));
 for (const {id,values:actual} of testRows) {
   const order = means.map((_,i)=>i).sort((a,b)=>hash(id+'/'+a).localeCompare(hash(id+'/'+b)));
   const cut = Math.ceil(d/2), visible = order.slice(0,cut), hidden = order.slice(cut);
   const row = actual.map((v,i)=>visible.includes(i) ? v : null);
   const table = {columns,row,history};
-  const answer = await runWorkbenchTurn((mode==='adaptive' ? 'Fit row ' : 'Complete row ')+JSON.stringify(table),[],TAXONOMY_PRESETS['frumscupper-ai'],[]);
+  const query = (mode==='adaptive' ? 'Fit row ' : 'Complete row ')+JSON.stringify(stream && past.length ? row : table);
+  const answer = await runWorkbenchTurn(query,[],TAXONOMY_PRESETS['frumscupper-ai'],past);
   const output = answer.response.completion?.predictions;
   score('workbench',output,actual,hidden);
   // Independently compute both controls without using the candidate's fitting or ranking code.
@@ -66,9 +70,26 @@ for (const {id,values:actual} of testRows) {
     score(arm,predictions,actual,hidden);
   }
   if (output) {
-    const serial = completeObservation(table,{serial:true,adaptive:mode==='adaptive'}).predictions;
+    const serial = completeObservation(answer.focus.table,{serial:true,adaptive:mode==='adaptive'}).predictions;
     report.serialMismatches += Number(JSON.stringify(output)!==JSON.stringify(serial));
     for (const p of output) report.geometries[p.geometry] = (report.geometries[p.geometry]??0)+1;
+  }
+  if (stream) {
+    assert.ok(output);
+    const observed = await runWorkbenchTurn('Observe row '+JSON.stringify({id,values:actual}),[],TAXONOMY_PRESETS['frumscupper-ai'],[answer]);
+    assert.equal(observed.focus.table.history.length,history.length+report.cases.length+1);
+    assert.equal(observed.response.outcome.length,hidden.length+1);
+    for (const metric of observed.response.outcome) {
+      const expected = actual[columns.indexOf(metric.column)];
+      assert.equal(metric.observed,expected);
+      if (typeof expected==='number') assert.equal(metric.absoluteError,Math.abs(metric.predicted-expected));
+      else {
+        const p = output.find(v=>v.column===metric.column).probabilities;
+        assert.equal(metric.correct,expected===metric.predicted);
+        assert.ok(Math.abs(metric.brier-labels.reduce((s,l)=>s+(p[l]-Number(l===expected))**2,0))<1e-12);
+      }
+    }
+    past.splice(0,past.length,observed);
   }
   report.cases.push({id,visible,actual:hidden.concat(d).map(i=>actual[i]),fields:hidden.concat(d).map(i=>columns[i]),
     predicted:output ? hidden.concat(d).map(i=>output.find(p=>p.column===columns[i]).value) : null,

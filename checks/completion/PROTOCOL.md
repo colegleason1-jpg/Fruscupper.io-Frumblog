@@ -11,3 +11,7 @@ Iris, R. A. Fisher, UCI Machine Learning Repository, [doi:10.24432/C56C76](https
 ## Decision after the first transfer
 
 The frozen adaptive version 0eaf0bd tied the five-neighbour control on Iris label accuracy and lost one label on Wine. Both tables favored the control for numeric MAE. Use the simpler reader by default and retain adaptive geometry as an explicit experiment. Replay both revisions on their original rows and apply the same split, class mask, numeric mask and scoring to one new table, Seeds (Charytanowicz et al., UCI, [doi:10.24432/S5H30K](https://doi.org/10.24432/S5H30K), CC BY 4.0). Freeze the new default before evaluating Seeds. Report all three tables even if the simpler choice loses on Seeds.
+
+## Sequential feedback replay
+
+With prediction code fixed at d4ff301, sort each table's masked test rows by their source digest. Compare the default workbench using the original history with a second workbench that receives the true outcome only after each prediction. The feedback arm starts with the same history, supplies the complete first packet once, then uses row-only queries and Observe row receipts. Verify every receipt against the answer key, including the expanded history size. Keep the original training scales for scoring throughout. The test rows and their static metrics are now known to the engineer. This is an engineering replay on public cases. A prospective independently held stream is a separate transfer test.
