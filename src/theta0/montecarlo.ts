@@ -8,11 +8,15 @@ import type {
   CascadedOptionSummary,
   DomainTaxonomy,
   FrumscupperCorpusTelemetry,
+  MILPSolveSummary,
   SamplingMode,
   ShockFamily,
 } from './types';
 
-function mulberry32(seed: number): () => number {
+// Pitch is the only sprite input to the shock distribution. Existing callers may pass their full snapshot.
+type ShockTelemetry = FrumscupperCorpusTelemetry | { orientation: { pitchDeg: number } };
+
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a |= 0;
@@ -215,27 +219,29 @@ export const CASCADED_OPTION_TEMPLATES: OptionTemplate[] = [
   },
 ];
 
-export function buildMilpOptimalTemplate(
-  taxonomy: DomainTaxonomy
-): OptionTemplate {
-  const milp = solveExactMILP({
-    taxonomy,
-    responseKind: 'allocation-concave',
-    budget: 240_000,
-  });
-  const scales: [number, number, number, number] = [
-    milp.allocations[0]?.scale ?? 0.85,
-    milp.allocations[1]?.scale ?? 0.85,
-    milp.allocations[2]?.scale ?? 0.65,
-    milp.allocations[3]?.scale ?? 0,
+interface SolverScenario {
+  summary: MILPSolveSummary;
+  budget: number;
+}
+
+export function buildMilpOptimalTemplate(taxonomy: DomainTaxonomy, scenario?: SolverScenario): OptionTemplate {
+  const budget = scenario?.budget ?? 240_000;
+  const milp = scenario?.summary ?? solveExactMILP({ taxonomy, budget });
+  function scaleFor(id: string): number {
+    const node = milp.allocations.find((allocation) => allocation.nodeId === id);
+    if (!node) throw new Error('Missing solver allocation for ' + id);
+    return node.scale;
+  }
+  const scales: OptionTemplate['scales'] = [
+    scaleFor('upstream_source'), scaleFor('sub_assembly'), scaleFor('regional_hub'), scaleFor('final_delivery'),
   ];
   return {
     id: 'milp-exact-optimal',
     name: 'Exact MILP Optimal Bundle Policy',
-    targetQuantile: `MILP NPV ${milp.objectiveNPV.toLocaleString()} (Bundle -$${(
+    targetQuantile: `Scenario NPV ${milp.objectiveNPV.toLocaleString()} (Bundle -$${(
       milp.bundleDiscountEarned / 1000
     ).toFixed(0)}k)`,
-    capitalCostIndex: Number((milp.netCapital / 240_000).toFixed(2)),
+    capitalCostIndex: budget > 0 ? Number((milp.netCapital / budget).toFixed(2)) : 0,
     scales,
     cascadeCoupling: 0.15,
     correlationMatrix: [
@@ -503,7 +509,7 @@ export function runCascadedMonteCarloOption(params: {
   shockFamily?: ShockFamily;
   samplingMode?: SamplingMode;
   calibration?: CalibrationFitReport;
-  telemetry?: FrumscupperCorpusTelemetry;
+  telemetry?: ShockTelemetry;
 }): CascadedOptionSummary {
   const t0 = performance.now();
   const iterations = Math.max(1000, Math.min(25_000, params.iterations ?? 2000));
@@ -652,6 +658,7 @@ export function runCascadedMonteCarloOption(params: {
 }
 
 export function runAllCascadedMonteCarloOptions(params: {
+  solverScenario?: SolverScenario;
   taxonomy: DomainTaxonomy;
   iterations?: number;
   sigma?: number;
@@ -659,10 +666,10 @@ export function runAllCascadedMonteCarloOptions(params: {
   shockFamily?: ShockFamily;
   samplingMode?: SamplingMode;
   calibration?: CalibrationFitReport;
-  telemetry?: FrumscupperCorpusTelemetry;
+  telemetry?: ShockTelemetry;
 }): CascadedOptionSummary[] {
   const cal = params.calibration ?? calibrateEmpiricalTelemetry();
-  const milpTemplate = buildMilpOptimalTemplate(params.taxonomy);
+  const milpTemplate = buildMilpOptimalTemplate(params.taxonomy, params.solverScenario);
   const allTemplates: OptionTemplate[] = [
     ...CASCADED_OPTION_TEMPLATES,
     milpTemplate,

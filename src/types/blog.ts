@@ -1,6 +1,7 @@
 export type PostCategory = 'Distillation' | 'Architecture' | 'Release Notes';
 
 export interface BlogPost {
+  revision?: string;
   id: string;
   slug: string;
   title: string;

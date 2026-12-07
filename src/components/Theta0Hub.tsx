@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -9,7 +9,11 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import type { BlogPost } from '../types/blog';
-import { runTheta0Query, type Theta0Action, type Theta0Response } from '../theta0/engine';
+import { runTheta0Turn, type Theta0Action } from '../theta0/engine';
+import { chooseAlternative, withSiteStatus, type DialogueTurn } from '../theta0/conversation';
+import { runWorkbenchTurn } from '../curriculum/workbenchTurn';
+import { readPublicSiteStatus } from '../theta0/siteStatus';
+import { calculate } from '../theta0/dialogueMath';
 import {
   calibrateEmpiricalTelemetry,
   jacobiEigen,
@@ -51,6 +55,8 @@ import { Theta0AnalysisView } from './Theta0AnalysisView';
 
 interface Theta0HubProps {
   posts: BlogPost[];
+  catalogStatus: 'loading' | 'ready' | 'error';
+  onRetryCatalog: () => void;
   taxonomy: DomainTaxonomy;
   onTaxonomyChange: (next: DomainTaxonomy) => void;
   telemetry: FrumscupperCorpusTelemetry;
@@ -71,10 +77,9 @@ type HubTab =
   | 'benchmark'
   | 'model-card';
 
-interface Turn {
+interface Turn extends DialogueTurn {
   id: string;
   query: string;
-  response: Theta0Response;
   proposal?: CopilotProposal | null;
   proposalApplied?: boolean;
   previousSnapshot?: CopilotStateSnapshot;
@@ -82,16 +87,22 @@ interface Turn {
 }
 
 const STARTER_PROMPTS = [
+  'What’s the current state of Frumscupper.io?',
+  'How can Frumscupper help a software team?',
+  'Which policy has the lowest P90?',
+  'Trace funding at 50%',
+  'Compare 128 funding levels for 75% of the full response',
   'Summarize hugging face',
-  'Search cloudfalre hosting',
-  'filter Architecture',
-  'ssm pinn',
-  'milp solver',
+  'Study how two rhythms share a pulse',
+  'Test a masked Seeds row',
+  'Reveal the Seeds row',
   '15% of 100000',
 ];
 
 export const Theta0Hub: React.FC<Theta0HubProps> = ({
   posts,
+  catalogStatus,
+  onRetryCatalog,
   taxonomy,
   onTaxonomyChange,
   telemetry,
@@ -106,11 +117,14 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
 
   // Console state
   const [input, setInput] = useState('');
+  const nextTurnId = useRef(0);
+  const pendingStudy = useRef(false);
+  const [studyBusy, setStudyBusy] = useState(false);
   const [turns, setTurns] = useState<Turn[]>(() => [
     {
       id: 'init',
       query: 'help',
-      response: runTheta0Query('help', posts, taxonomy),
+      ...runTheta0Turn('help', posts, taxonomy),
     },
   ]);
 
@@ -187,9 +201,11 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
     [pinnEpochs, odeWeight, npvWeight, pinnSeed, telemetry]
   );
 
+  const pitchDeg = telemetry.orientation.pitchDeg;
   const monteCarloOptions = useMemo(
     () =>
       runAllCascadedMonteCarloOptions({
+        solverScenario: { summary: milpSummary, budget: milpBudget },
         taxonomy,
         iterations: mcIterations,
         sigma: mcSigma,
@@ -197,17 +213,19 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
         shockFamily: mcShockFamily,
         samplingMode: mcSamplingMode,
         calibration,
-        telemetry,
+        telemetry: { orientation: { pitchDeg } },
       }),
     [
       taxonomy,
+      milpSummary,
+      milpBudget,
       mcIterations,
       mcSigma,
       mcSeed,
       mcShockFamily,
       mcSamplingMode,
       calibration,
-      telemetry,
+      pitchDeg,
     ]
   );
 
@@ -239,29 +257,49 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
     [pinnArtifact, benchmarkReport, monteCarloOptions, taxonomy, calibration, milpSummary]
   );
 
-  const submitPrompt = (text: string) => {
+  const waitingForCatalog = (text: string) => catalogStatus === 'loading'
+    && !/^(?:help|commands|\?)$/i.test(text.trim()) && !calculate(text);
+
+  const submitPrompt = async (text: string) => {
     const trimmed = text.trim();
-    if (!trimmed) return;
+    if (!trimmed || waitingForCatalog(trimmed) || pendingStudy.current) return;
     triggerHaptic('tap', true);
     setIsThinking(true);
     onOrientationChange({
       ...telemetry.orientation,
       azimuthDeg: (telemetry.orientation.azimuthDeg + 60) % 360,
     });
-    window.setTimeout(() => setIsThinking(false), 550);
 
-    const response = runTheta0Query(trimmed, posts, taxonomy);
+    pendingStudy.current = true;
+    setStudyBusy(true);
+    let result: DialogueTurn;
+    try {
+      result = await runWorkbenchTurn(trimmed, posts, taxonomy, turns, {
+        options: monteCarloOptions, model: pinnArtifact, orientation: telemetry.orientation, budget: milpBudget,
+        solver: { taxonomy, responseKind, calibration, telemetry },
+      });
+    } finally {
+      pendingStudy.current = false;
+      setStudyBusy(false);
+    }
     const proposal = buildStateProposal(trimmed, currentState);
+    const id = 'query-' + ++nextTurnId.current;
     setTurns((prev) => [
       ...prev,
       {
-        id: `${Date.now()}-${prev.length}`,
+        id,
         query: trimmed,
-        response,
+        ...result,
         proposal,
       },
     ]);
-    setInput('');
+    setInput(current => current.trim() === trimmed ? '' : current);
+    window.setTimeout(() => setIsThinking(false), 550);
+    if (result.readSite) {
+      void readPublicSiteStatus().then(status => {
+        setTurns(history => history.map(turn => turn.id === id ? withSiteStatus(turn, status, posts) : turn));
+      });
+    }
   };
 
   const handleApplyProposal = (turnId: string, proposal: CopilotProposal) => {
@@ -415,7 +453,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               Theta-0 (θ₀) Engine
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600">
-              Couples a Frumscupper AI-scale 4-state SSM, multi-term ODE/NPV Physics-Informed Neural Network, exact discrete MILP + concave outer-tangent solvers, Higham PSD covariance repair, and Halton QMC + Student-t copula P50/P90 cascades under a human-in-the-loop gate.
+              Explore how a four-node system responds to funding and correlated shocks. The workbench uses the public corpus, your controls, and synthetic operating assumptions. Andrew-1 evaluates agent routing separately.
             </p>
           </div>
           <div className="hidden sm:flex shrink-0 flex-col items-center">
@@ -424,7 +462,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               angleDeg={telemetry.orientation.azimuthDeg}
               pitchDeg={telemetry.orientation.pitchDeg}
               rollDeg={telemetry.orientation.rollDeg}
-              activeAnimation={isThinking ? 'think-sweep' : 'listen-ring'}
+              activeAnimation={isThinking ? { motion: 'sweep', durationMs: 550 } : { motion: 'pulse', durationMs: 900 }}
               size={72}
             />
             <span className="mt-1 font-mono text-[10px] text-zinc-500 tabular-nums">
@@ -540,24 +578,42 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                 <label htmlFor="theta0-input" className="sr-only">
                   Ask Theta-0 Engine
                 </label>
-                <input
+                <textarea
                   id="theta0-input"
-                  type="text"
+                  aria-describedby={catalogStatus === 'ready' ? undefined : 'theta-catalog-status'}
+                  rows={1}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                      event.preventDefault();
+                      event.currentTarget.form?.requestSubmit();
+                    }
+                  }}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder='Try "filter Architecture", "ssm pinn", "milp solver", "qmc p90", "15% of 100000"...'
+                  placeholder="Ask Theta-0 a question"
                   className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-[#1E3A8A] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 whitespace-nowrap shrink-0"
+                disabled={studyBusy || waitingForCatalog(input)}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A]/90 whitespace-nowrap shrink-0 disabled:opacity-50"
               >
                 Run Query
                 <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
+            <p className="mt-2 text-xs text-zinc-600">Study a topic or compare two curriculum records. After an inquiry, ask “What changed?” or “Show connections.” Enter “Complete row” for a table prediction example.</p>
 
+            {catalogStatus !== 'ready' && (
+              <p id="theta-catalog-status" role="status" className="mt-2 text-sm text-zinc-600">
+                {catalogStatus === 'loading' ? 'Loading published dispatches. You can type your question now.' : (
+                  <>Published dispatches are unavailable. Local calculations are available.{' '}
+                    <button type="button" className="underline" onClick={onRetryCatalog}>Retry dispatches</button>
+                  </>
+                )}
+              </p>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="text-xs text-zinc-500">Try:</span>
               {STARTER_PROMPTS.map((prompt) => (
@@ -565,7 +621,8 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => submitPrompt(prompt)}
-                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] whitespace-nowrap"
+                  disabled={studyBusy || waitingForCatalog(prompt)}
+                  className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-[#1E3A8A] hover:text-[#1E3A8A] text-left disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -586,9 +643,52 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   </span>
                 </div>
 
-                <p className="mt-4 text-base leading-relaxed text-zinc-900">
+                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-zinc-900">
                   {turn.response.reply}
                 </p>
+
+                {!!turn.response.sources?.length && (
+                  <div aria-label="Supporting dispatches" className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {turn.response.sources.map(post => post.id.startsWith('curriculum-') ? (
+                      <details key={post.id} className="w-full text-sm">
+                        <summary className="cursor-pointer text-[#1E3A8A]">{post.id.slice(11).toUpperCase()} · {post.title}</summary>
+                        <p className="mt-2">{post.summary}</p><p className="whitespace-pre-line">{post.body}</p>
+                        {post.externalRef && <a className="underline" href={post.externalRef.url} target="_blank" rel="noreferrer">{post.externalRef.label}</a>}
+                      </details>
+                    ) : (
+                      <button key={post.id} type="button" onClick={() => onSelectPost(post)}
+                        className="text-left text-xs text-[#1E3A8A] hover:underline">
+                        {post.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {turn.alternatives.length > 0 && (
+                  <details className="mt-4 text-sm">
+                    <summary className="cursor-pointer font-medium text-[#1E3A8A]">Not what you meant?</summary>
+                    <ul className="mt-2 space-y-2">
+                      {turn.alternatives.map((item, index) => (
+                        <li key={item.label}>
+                          <button type="button" className="text-left text-[#1E3A8A] hover:underline"
+                            onClick={() => setTurns(prev => [...prev, {
+                              ...chooseAlternative(turn, index), id: 'choice-' + Date.now() + '-' + prev.length, query: item.label,
+                            }])}>
+                            {item.label}
+                          </button>
+                          <p className="mt-0.5 text-sm text-zinc-700">{item.response.reply}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+
+                {turn.trace.length > 0 && (
+                  <details className="mt-3 text-xs text-zinc-600">
+                    <summary className="cursor-pointer">How Theta answered</summary>
+                    {turn.trace.map(line => <p key={line} className="mt-1">{line}</p>)}
+                  </details>
+                )}
 
                 {turn.proposal && (
                   <div className="mt-4 rounded-lg border border-zinc-200 bg-[#FAFAFA] p-4">
@@ -733,7 +833,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono">
                     ŷ(x) = x · softplus(MLP(x, K, Q, β, d))
                   </code>{' '}
-                  couples live corpus knowledge density K={pinnArtifact.ssm.knowledgeDensityK} and cluster queue saturation Q={pinnArtifact.ssm.queueLoadQ} into analytical ODE residuals.
+                  uses corpus-derived knowledge density K={pinnArtifact.ssm.knowledgeDensityK} and modeled queue load Q={pinnArtifact.ssm.queueLoadQ} in the ODE residuals.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -885,13 +985,13 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-100 pb-5">
               <div>
                 <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-                  SCRCAE Full Mathematical Parity · Linear / Power / Concave Tangent MILP
+                  Supply-chain scenario · Four-node allocation
                 </p>
                 <h2 className="mt-1 font-serif text-2xl font-semibold text-zinc-950">
                   Exact Discrete MILP &amp; Response Model Comparison
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600">
-                  Evaluates MonetaryNPVObjective (5-year discounted annuity) with prerequisite cascade caps, $18k upstream+assembly bundle discount, and automatic declining of negative-NPV marginal nodes.
+                  These example dollars price four hypothetical interventions. The model assumes $4,200 per risk point, a five-year horizon, and an $18,000 bundle discount. The selected funding fractions also drive the solver policy in the risk simulation.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -912,7 +1012,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   </select>
                 </label>
                 <label className="text-xs text-zinc-600">
-                  Budget:
+                  Scenario budget (USD)
                   <select
                     aria-label="MILP Capital Budget"
                     value={milpBudget}
@@ -922,6 +1022,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                     }}
                     className="ml-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 font-mono text-xs text-zinc-900"
                   >
+                    <option value={76000}>$76k</option>
                     <option value={160000}>$160k</option>
                     <option value={240000}>$240k</option>
                     <option value={320000}>$320k</option>
@@ -932,13 +1033,13 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
 
             <div className="mt-5 grid gap-3 sm:grid-cols-4">
               <div className="rounded border border-zinc-100 bg-[#FAFAFA] p-3">
-                <p className="text-[11px] text-zinc-500 uppercase">5-Yr Objective NPV</p>
+                <p className="text-[11px] text-zinc-500 uppercase">Modeled five-year NPV</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-[#1E3A8A] tabular-nums">
                   ${milpSummary.objectiveNPV.toLocaleString()}
                 </p>
               </div>
               <div className="rounded border border-zinc-100 bg-[#FAFAFA] p-3">
-                <p className="text-[11px] text-zinc-500 uppercase">Net Capital / Bundle</p>
+                <p className="text-[11px] text-zinc-500 uppercase">Scenario spend and discount</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-zinc-950 tabular-nums">
                   ${milpSummary.netCapital.toLocaleString()}
                 </p>
@@ -1253,7 +1354,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
               {baselineOption?.p90RiskPts} pts (unhedged) down to {decoupledOption?.p90RiskPts} pts
               (CVaR₉₅ = {decoupledOption?.expectedShortfall95Pts} pts), while the discrete{' '}
               <strong>{milpMcOpt?.name}</strong> achieves P90 = {milpMcOpt?.p90RiskPts} pts while preserving{' '}
-              {p90Option?.seReductionFactor}× lower P90 standard error vs naive PRNG.
+              {milpMcOpt?.seReductionFactor}× lower P90 standard error vs naive PRNG.
             </div>
           </section>
         </div>
@@ -1499,7 +1600,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                   Theta-0 Hugging Face Model Card (README.md)
                 </h2>
                 <p className="mt-1 max-w-2xl text-xs leading-relaxed text-zinc-600">
-                  Redacts proprietary partner names, internal PriceBook rates, facility locations, private HF weights, and Telegram-gated endpoints while publishing live SSM, PINN, MILP, PSD, and QMC metrics.
+                  Exports the model settings and results for this synthetic scenario. The dollar figures use the public example price book.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">

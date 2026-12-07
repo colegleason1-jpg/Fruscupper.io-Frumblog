@@ -192,17 +192,20 @@ export function analyticalOdeDerivative(
   return alpha * (term1 + term2);
 }
 
-const INPUT_DIM = 5; // [x, K_norm, Q_norm, beta, depth]
-const HIDDEN_DIM = 12;
+function coordinates(x: number, k: number, q: number, beta: number, depth: number, inputs: number) {
+  const v = [x,k,q,beta,depth];
+  if (inputs===7) v.push((1-beta)*Math.log(x+0.025),depth*(1-x));
+  return v;
+}
 
-function initWeights(seed: number): PINNWeights {
+function initWeights(seed: number, width: number, inputs: number): PINNWeights {
   const rand = mulberry32(seed);
   const w1: number[][] = [];
   const b1: number[] = [];
   const w2: number[] = [];
-  for (let h = 0; h < HIDDEN_DIM; h++) {
+  for (let h = 0; h < width; h++) {
     const row: number[] = [];
-    for (let i = 0; i < INPUT_DIM; i++) {
+    for (let i = 0; i < inputs; i++) {
       row.push((rand() * 2 - 1) * 0.42);
     }
     w1.push(row);
@@ -210,6 +213,26 @@ function initWeights(seed: number): PINNWeights {
     w2.push((rand() * 2 - 1) * 0.32);
   }
   return { w1, b1, w2, b2: 0.25 };
+}
+
+const curveKnowledge = (ssm: SSMStateSnapshot) => Math.min(0.9, Math.max(0.35, ssm.knowledgeDensityK));
+const curveQueue = (ssm: SSMStateSnapshot) => Math.min(0.85, Math.max(0.15, ssm.queueLoadQ));
+
+export function predictScenarioCurve(weights: PINNWeights, ssm: SSMStateSnapshot, scale: number): number {
+  return predictPINN(weights, scale, curveKnowledge(ssm), curveQueue(ssm), 0.85, 0.35).y;
+}
+
+export function traceFunding(model: PINNModelArtifact, percent: number) {
+  const {weights,ssm}=model, scale=percent/100;
+  const k=curveKnowledge(ssm), q=curveQueue(ssm);
+  const prediction=predictPINN(weights,scale,k,q,0.85,0.35);
+  const inputs=coordinates(scale,k,q,0.85,0.35,weights.w1[0].length);
+  const names=['funding','knowledge','queue','exponent','cascade depth','exponent × log funding','depth × unfunded fraction'];
+  const units=prediction.hAct.map((activation,i)=>({
+    unit:i+1,activation,outputWeight:weights.w2[i],contribution:activation*weights.w2[i]
+  }));
+  return {inputs:inputs.map((value,i)=>({name:names[i],value})),units,bias:weights.b2,
+    raw:prediction.rawOut,response:prediction.y,parameters:model.metrics.parameterCount};
 }
 
 /**
@@ -232,14 +255,15 @@ export function predictPINN(
   const beta = cascadeDepth === undefined ? qNormOrBeta : exponentOrDepth;
   const depth = cascadeDepth === undefined ? exponentOrDepth : cascadeDepth;
 
-  const features = [x, k, q, beta, depth];
-  const hAct = new Array<number>(HIDDEN_DIM);
+  const width = weights.w1.length, inputs = weights.w1[0].length;
+  const features = coordinates(x,k,q,beta,depth,inputs);
+  const hAct = new Array<number>(width);
   let rawOut = weights.b2;
 
-  for (let h = 0; h < HIDDEN_DIM; h++) {
+  for (let h = 0; h < width; h++) {
     let z = weights.b1[h];
     const row = weights.w1[h];
-    for (let i = 0; i < INPUT_DIM; i++) {
+    for (let i = 0; i < inputs; i++) {
       z += row[i] * features[i];
     }
     const act = Math.tanh(z);
@@ -263,6 +287,8 @@ function accumulateGradients(
   gradW2: number[],
   state: { gradB2: number }
 ): void {
+  const width = weights.w1.length, inputs = weights.w1[0].length;
+  const projected = coordinates(...features,inputs);
   const x = features[0];
   const { rawOut, hAct } = predictPINN(
     weights,
@@ -276,17 +302,19 @@ function accumulateGradients(
   const dLossDRaw = dLossDy * dYdRaw;
 
   state.gradB2 += dLossDRaw;
-  for (let h = 0; h < HIDDEN_DIM; h++) {
+  for (let h = 0; h < width; h++) {
     gradW2[h] += dLossDRaw * hAct[h];
     const dZ = dLossDRaw * weights.w2[h] * (1 - hAct[h] * hAct[h]);
     gradB1[h] += dZ;
-    for (let i = 0; i < INPUT_DIM; i++) {
-      gradW1[h][i] += dZ * features[i];
+    for (let i = 0; i < inputs; i++) {
+      gradW1[h][i] += dZ * projected[i];
     }
   }
 }
 
 export const DEFAULT_PINN_CONFIG: PINNTrainingConfig = {
+  hiddenUnits: 32,
+  interactionInputs: true,
   epochs: 280,
   learningRate: 0.038,
   odeWeight: 0.32,
@@ -389,20 +417,21 @@ export function trainTheta0PINN(
   };
 
   const ssm = computeFrumscupperSSM(telemetry, 0.72);
-  const weights = initWeights(config.seed);
+  const width = config.hiddenUnits ?? 12, inputs = config.interactionInputs ? 7 : 5;
+  const weights = initWeights(config.seed,width,inputs);
   const rand = mulberry32(config.seed + 99);
 
   // Adam momentum buffers
-  const mW1 = Array.from({ length: HIDDEN_DIM }, () =>
-    new Array<number>(INPUT_DIM).fill(0)
+  const mW1 = Array.from({ length: width }, () =>
+    new Array<number>(inputs).fill(0)
   );
-  const vW1 = Array.from({ length: HIDDEN_DIM }, () =>
-    new Array<number>(INPUT_DIM).fill(0)
+  const vW1 = Array.from({ length: width }, () =>
+    new Array<number>(inputs).fill(0)
   );
-  const mB1 = new Array<number>(HIDDEN_DIM).fill(0);
-  const vB1 = new Array<number>(HIDDEN_DIM).fill(0);
-  const mW2 = new Array<number>(HIDDEN_DIM).fill(0);
-  const vW2 = new Array<number>(HIDDEN_DIM).fill(0);
+  const mB1 = new Array<number>(width).fill(0);
+  const vB1 = new Array<number>(width).fill(0);
+  const mW2 = new Array<number>(width).fill(0);
+  const vW2 = new Array<number>(width).fill(0);
   let mB2 = 0;
   let vB2 = 0;
   const beta1 = 0.9;
@@ -480,11 +509,11 @@ export function trainTheta0PINN(
   const sampleStep = Math.max(1, Math.floor(config.epochs / 28));
 
   for (let epoch = 0; epoch < config.epochs; epoch++) {
-    const gradW1 = Array.from({ length: HIDDEN_DIM }, () =>
-      new Array<number>(INPUT_DIM).fill(0)
+    const gradW1 = Array.from({ length: width }, () =>
+      new Array<number>(inputs).fill(0)
     );
-    const gradB1 = new Array<number>(HIDDEN_DIM).fill(0);
-    const gradW2 = new Array<number>(HIDDEN_DIM).fill(0);
+    const gradB1 = new Array<number>(width).fill(0);
+    const gradW2 = new Array<number>(width).fill(0);
     const state = { gradB2: 0 };
 
     // 1. Data MSE + NPV Conservation Residual
@@ -662,7 +691,7 @@ export function trainTheta0PINN(
     vB2 = beta2 * vB2 + (1 - beta2) * state.gradB2 * state.gradB2;
     weights.b2 -= (lr * (mB2 / b1Corr)) / (Math.sqrt(vB2 / b2Corr) + eps);
 
-    for (let h = 0; h < HIDDEN_DIM; h++) {
+    for (let h = 0; h < width; h++) {
       mW2[h] = beta1 * mW2[h] + (1 - beta1) * gradW2[h];
       vW2[h] = beta2 * vW2[h] + (1 - beta2) * gradW2[h] * gradW2[h];
       weights.w2[h] -=
@@ -673,7 +702,7 @@ export function trainTheta0PINN(
       weights.b1[h] -=
         (lr * (mB1[h] / b1Corr)) / (Math.sqrt(vB1[h] / b2Corr) + eps);
 
-      for (let i = 0; i < INPUT_DIM; i++) {
+      for (let i = 0; i < inputs; i++) {
         mW1[h][i] = beta1 * mW1[h][i] + (1 - beta1) * gradW1[h][i];
         vW1[h][i] =
           beta2 * vW1[h][i] + (1 - beta2) * gradW1[h][i] * gradW1[h][i];
@@ -683,8 +712,8 @@ export function trainTheta0PINN(
     }
   }
 
-  const evalK = Math.min(0.9, Math.max(0.35, ssm.knowledgeDensityK));
-  const evalQ = Math.min(0.85, Math.max(0.15, ssm.queueLoadQ));
+  const evalK = curveKnowledge(ssm);
+  const evalQ = curveQueue(ssm);
 
   let monoPass = 0;
   let concavPass = 0;
@@ -702,7 +731,7 @@ export function trainTheta0PINN(
     const physicsTargetPts =
       physicalFrumscupperResponse(s, evalK, evalQ, 0.85, 0.35) * 100;
     const pinnPredictedPts =
-      predictPINN(weights, s, evalK, evalQ, 0.85, 0.35).y * 100;
+      predictScenarioCurve(weights, ssm, s) * 100;
     const odeSlopeTarget =
       s === 0 ? 0 : analyticalOdeDerivative(s, evalK, evalQ, 0.85, 0.35);
     const xm = Math.max(0, s - 0.015);
@@ -744,7 +773,7 @@ export function trainTheta0PINN(
     concavityPassRate: Number(
       ((concavPass / (probes - 2)) * 100).toFixed(1)
     ),
-    parameterCount: HIDDEN_DIM * INPUT_DIM + HIDDEN_DIM + HIDDEN_DIM + 1,
+    parameterCount: width * (inputs+2) + 1,
     trainingTimeMs: Number((performance.now() - t0).toFixed(2)),
   };
 

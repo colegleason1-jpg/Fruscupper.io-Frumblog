@@ -6,6 +6,41 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+.sprite-stage {
+  background-color: #f4f6fa;
+  background-image: radial-gradient(circle, #b8c3d3 0.7px, transparent 0.9px);
+  background-size: 14px 14px;
+}
+
+.sprite-stage button, .sprite-stage .tabular-nums {
+  background-color: #f4f6fa;
+  padding-inline: 0.5rem;
+}
+
+.sprite-card:focus-within { border-color: #94a3b8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite-motion-hover { animation: sprite-hover ease-in-out; }
+  .sprite-motion-press { animation: sprite-press ease-in-out; }
+  .sprite-motion-relay { animation: sprite-relay ease-in-out; }
+  .sprite-motion-pulse { animation: sprite-pulse ease-out; }
+  .sprite-motion-sweep { animation: sprite-sweep ease-in-out; }
+  .sprite-motion-unfold { animation: sprite-unfold ease-out; }
+  .sprite-motion-snap { animation: sprite-snap ease-out; }
+}
+
+@keyframes sprite-hover { 50% { transform: translateY(-7%); } }
+@keyframes sprite-press { 45% { transform: translateY(5%) scale(1.1, 0.77); } 75% { transform: scale(0.97, 1.04); } }
+@keyframes sprite-relay { 30% { transform: translateX(-6%); } 65% { transform: translateX(10%); } }
+@keyframes sprite-pulse { 45% { transform: scale(1.12); filter: drop-shadow(0 0 3px #829ecc); } }
+@keyframes sprite-sweep { 28% { transform: rotate(-14deg); } 72% { transform: rotate(13deg); } }
+@keyframes sprite-unfold { 20% { transform: scaleX(0.72); } 70% { transform: scaleX(1.06); } }
+@keyframes sprite-snap { 28% { transform: translateY(-4%) rotate(-6deg); } 58% { transform: translateY(3%) rotate(3deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

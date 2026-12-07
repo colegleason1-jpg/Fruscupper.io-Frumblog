@@ -71,16 +71,16 @@ export const PlatformView: React.FC<PlatformViewProps> = ({
           </div>
           <div className="min-w-0 md:col-span-8">
             <p className="text-sm leading-relaxed text-zinc-600">
-              Most model artifacts and evaluation datasets remain private while iterations are active. Publish distilled write-ups here so collaborators and future users can follow benchmark progress and link directly to public model cards as they open up.
+              Andrew-1 routes a request to a specialist. Its public model card includes the weights, test sets and individual routing misses. The dispatch archive follows those results alongside the work of the wider Frumscupper roster.
             </p>
             <div className="mt-4">
               <a
-                href="https://huggingface.co"
+                href="https://huggingface.co/OGlaisin/frumscupper-andrew-1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E3A8A] hover:underline underline-offset-4"
               >
-                Open Hugging Face
+                Read the Andrew-1 model card
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

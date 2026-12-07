@@ -160,8 +160,8 @@ export function renderMarkdownToBlocks(markdown: string): MarkdownBlock[] {
       continue;
     }
 
-    if (trimmed.startsWith('### ')) {
-      blocks.push({ type: 'h3', text: trimmed.slice(4).trim() });
+    if (/^#{3,6} /.test(trimmed)) {
+      blocks.push({ type: 'h3', text: trimmed.replace(/^#{3,6} /, '').trim() });
       i++;
       continue;
     }
@@ -212,7 +212,7 @@ export function renderMarkdownToBlocks(markdown: string): MarkdownBlock[] {
     while (
       i < lines.length &&
       lines[i].trim() &&
-      !lines[i].trim().startsWith('#') &&
+      !/^#{1,6} /.test(lines[i].trim()) &&
       !lines[i].trim().startsWith('```') &&
       !lines[i].trim().startsWith('> ') &&
       !/^[-*]\s+/.test(lines[i].trim()) &&

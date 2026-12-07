@@ -3,11 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Header, type ActiveRoute } from './components/Header';
 import { PostIndex } from './components/PostIndex';
 import { ArticleView } from './components/ArticleView';
-import { PostComposer } from './components/PostComposer';
 import { PlatformView } from './components/PlatformView';
 import { DeployGuide } from './components/DeployGuide';
 import { AuthView } from './components/AuthView';
@@ -15,7 +14,6 @@ import { Theta0Hub } from './components/Theta0Hub';
 import { SpriteStudio } from './components/SpriteStudio';
 import { ChainWalletView } from './components/ChainWalletView';
 import { AdminChainControl } from './components/AdminChainControl';
-import { SEED_POSTS } from './data/seedPosts';
 import type { BlogPost } from './types/blog';
 import type { Theta0Action } from './theta0/engine';
 import type { ChainAccountRole } from './theta0/blockchain';
@@ -30,13 +28,30 @@ import {
   type CopilotStateSnapshot,
 } from './utils/lowCompute';
 
+const PostComposer = lazy(() =>
+  import('./components/PostComposer').then(({ PostComposer }) => ({ default: PostComposer }))
+);
+
+const screens = [
+  'dispatches', 'distillations', 'assistant', 'chain', 'sprites', 'platform', 'deploy', 'compose', 'login',
+] as const;
+type Screen = (typeof screens)[number];
+
+function currentFragment(): string {
+  return window.location.hash.slice(1) || 'dispatches';
+}
+
 export default function App() {
-  const [posts, setPosts] = useState<BlogPost[]>(SEED_POSTS);
-  const [customIds, setCustomIds] = useState<Set<string>>(new Set());
-  const [route, setRoute] = useState<ActiveRoute>('dispatches');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const catalogRequest = useRef(0);
+  const [fragment, setFragment] = useState(currentFragment);
+  const editing = fragment.startsWith('edit/');
+  const route: ActiveRoute = editing ? 'compose' : screens.find((screen) => screen === fragment) ?? 'article';
+  const [selectedCategory, setSelectedCategory] = useState<string>(() =>
+    currentFragment() === 'distillations' ? 'Distillation' : 'All'
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [activePostId, setActivePostId] = useState<string | null>(null);
   const [activeTaxonomy, setActiveTaxonomy] = useState<DomainTaxonomy>(() =>
     cloneTaxonomy(TAXONOMY_PRESETS['frumscupper-ai'])
   );
@@ -61,21 +76,18 @@ export default function App() {
   } | null>(null);
 
   const fetchPosts = useCallback(async () => {
+    const request = ++catalogRequest.current;
+    setCatalogStatus(status => status === 'error' ? 'loading' : status);
     try {
-      const res = await fetch('/api/posts');
-      if (!res.ok) return;
-      const data = (await res.json()) as {
-        posts?: BlogPost[];
-        customIds?: string[];
-      };
-      if (Array.isArray(data.posts)) {
-        setPosts(data.posts);
-      }
-      if (Array.isArray(data.customIds)) {
-        setCustomIds(new Set(data.customIds));
-      }
+      const res = await fetch('/api/posts', { signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) throw new Error();
+      const data = (await res.json()) as { posts?: BlogPost[] };
+      if (!Array.isArray(data.posts)) throw new Error();
+      if (request !== catalogRequest.current) return;
+      setPosts(data.posts);
+      setCatalogStatus('ready');
     } catch {
-      // Fallback to seed posts already loaded in state
+      if (request === catalogRequest.current) setCatalogStatus('error');
     }
   }, []);
 
@@ -115,15 +127,34 @@ export default function App() {
     const packId = params.get('pack_id') || '';
     if (sid) {
       setPendingStripeReturn({ sessionId: sid, packId });
-      setRoute('chain');
+      setFragment('chain');
       window.history.replaceState({}, '', `${window.location.pathname}#chain`);
     }
   }, [fetchPosts, fetchAuthStatus]);
 
-  const activePost = useMemo(
-    () => posts.find((p) => p.id === activePostId) ?? null,
-    [posts, activePostId]
-  );
+  useEffect(() => {
+    const syncLocation = () => {
+      const next = currentFragment();
+      setFragment(next);
+      if (next === 'distillations') setSelectedCategory('Distillation');
+      if (next === 'dispatches') setSelectedCategory('All');
+    };
+    window.addEventListener('hashchange', syncLocation);
+    window.addEventListener('popstate', syncLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncLocation);
+      window.removeEventListener('popstate', syncLocation);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [fragment]);
+
+  const activePost = useMemo(() => {
+    const slug = fragment.replace(/^(?:dispatch|edit)\//, '');
+    return posts.find((post) => encodeURIComponent(post.slug) === slug || post.id === slug) ?? null;
+  }, [posts, fragment]);
 
   const corpusTelemetry = useMemo<FrumscupperCorpusTelemetry>(() => {
     if (posts.length === 0) {
@@ -153,6 +184,15 @@ export default function App() {
     };
   }, [posts, selectedCategory, searchQuery, activeSpriteId, orientation]);
 
+  function navigate(next: Screen | `dispatch/${string}` | `edit/${string}`) {
+    if (currentFragment() === next) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    window.history.pushState(null, '', `#${next}`);
+    setFragment(next);
+  }
+
   const handleNavigate = (
     target:
       | 'dispatches'
@@ -163,43 +203,35 @@ export default function App() {
       | 'platform'
       | 'deploy'
   ) => {
-    setActivePostId(null);
     if (target === 'distillations') {
       setSelectedCategory('Distillation');
-      setRoute('distillations');
+      navigate('distillations');
     } else if (target === 'dispatches') {
       setSelectedCategory('All');
-      setRoute('dispatches');
+      navigate('dispatches');
     } else {
-      setRoute(target);
+      navigate(target);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleOpenAuth = (mode: ChainAccountRole = 'public') => {
-    setActivePostId(null);
     setAuthInitialMode(mode);
     void fetchAuthStatus(null);
-    setRoute('login');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    navigate('login');
   };
 
   const handleOpenComposerOrLogin = () => {
-    setActivePostId(null);
     if (authToken && authRole === 'admin') {
-      setRoute('compose');
+      navigate('compose');
     } else if (authToken && authRole === 'public') {
-      setRoute('chain');
+      navigate('chain');
     } else {
       handleOpenAuth('public');
     }
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleSelectPost = (post: BlogPost) => {
-    setActivePostId(post.id);
-    setRoute('article');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    navigate(`dispatch/${encodeURIComponent(post.slug)}`);
   };
 
   const handlePublishSuccess = (post: BlogPost) => {
@@ -208,12 +240,9 @@ export default function App() {
         b.date.localeCompare(a.date)
       )
     );
-    setCustomIds((prev) => new Set(prev).add(post.id));
     setSelectedCategory('All');
     setSearchQuery('');
-    setActivePostId(post.id);
-    setRoute('article');
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    navigate(`dispatch/${encodeURIComponent(post.slug)}`);
   };
 
   const handleBlueskySynced = (imported: BlogPost[]) => {
@@ -226,36 +255,19 @@ export default function App() {
         b.date.localeCompare(a.date)
       );
     });
-    setCustomIds((prev) => {
-      const next = new Set(prev);
-      for (const p of imported) next.add(p.id);
-      return next;
-    });
   };
 
-  const handleDeletePost = async (id: string) => {
-    if (!authToken) {
-      setRoute('login');
-      return;
+  const handleDeletePost = async (post: BlogPost) => {
+    const res = await fetch(`/api/posts/${encodeURIComponent(post.id)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${authToken}`, 'If-Match': '"' + post.revision + '"' },
+    });
+    if (!res.ok) {
+      if (res.status === 412 || res.status === 404) await fetchPosts();
+      throw new Error((await res.json()).error || 'Unable to delete this dispatch.');
     }
-    try {
-      const res = await fetch(`/api/posts/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${authToken}` },
-      });
-      if (res.ok) {
-        setPosts((prev) => prev.filter((p) => p.id !== id));
-        setCustomIds((prev) => {
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
-        setActivePostId(null);
-        setRoute('dispatches');
-      }
-    } catch {
-      // Ignore transient network errors
-    }
+    setPosts(prev => prev.filter(p => p.id !== post.id));
+    navigate('dispatches');
   };
 
   const handleTheta0Action = (target: Theta0Action['target']) => {
@@ -287,22 +299,28 @@ export default function App() {
             requiresSetup={requiresSetup}
             envConfigured={envConfigured}
             initialMode={authInitialMode}
-            onCancel={() => setRoute('dispatches')}
+            onCancel={() => navigate('dispatches')}
             onAuthenticated={(token, username, role) => {
               setAuthToken(token);
               setAuthUser(username);
               setAuthRole(role);
               if (role === 'admin') {
                 setRequiresSetup(false);
-                setRoute('compose');
+                navigate('compose');
               } else {
-                setRoute('chain');
+                navigate('chain');
               }
             }}
           />
         )}
 
-        {route === 'compose' && authToken && authRole === 'admin' && (
+        {(route === 'dispatches' || route === 'distillations' || route === 'article' || editing) && catalogStatus !== 'ready' && (
+          <p role="status" className="mx-auto max-w-5xl px-6 py-8">
+            {catalogStatus === 'loading' ? 'Loading dispatches…' : <>Unable to load the published dispatches. <button className="underline" onClick={() => void fetchPosts()}>Retry</button></>}
+          </p>
+        )}
+        {editing && catalogStatus === 'ready' && !activePost && <p role="status" className="mx-auto max-w-5xl px-6 py-8">This dispatch no longer exists.</p>}
+        {route === 'compose' && authToken && authRole === 'admin' && (!editing || activePost) && (
           <div>
             <div className="border-b border-zinc-200 bg-white">
               <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-3">
@@ -336,7 +354,7 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setRoute('chain')}
+                  onClick={() => navigate('chain')}
                   className="text-xs font-medium text-[#1E3A8A] hover:underline"
                 >
                   Open My Public-Overlap Wallet →
@@ -345,17 +363,22 @@ export default function App() {
             </div>
 
             {adminSection === 'dispatches' ? (
-              <PostComposer
-                authToken={authToken}
-                onCancel={() => setRoute('dispatches')}
-                onPublishSuccess={handlePublishSuccess}
-                onBlueskySynced={handleBlueskySynced}
-              />
+              <Suspense fallback={<p role="status" className="p-6 text-sm">Opening the dispatch studio…</p>}>
+                <PostComposer
+                  key={editing ? activePost?.id : 'new'}
+                  post={editing ? activePost ?? undefined : undefined}
+                  authToken={authToken}
+                  onCancel={() => editing && activePost ? handleSelectPost(activePost) : navigate('dispatches')}
+                  onConflict={() => void fetchPosts()}
+                  onPublishSuccess={handlePublishSuccess}
+                  onBlueskySynced={handleBlueskySynced}
+                />
+              </Suspense>
             ) : (
               <div className="mx-auto max-w-5xl px-6 py-10 md:py-14">
                 <AdminChainControl
                   authToken={authToken}
-                  onOpenWalletView={() => setRoute('chain')}
+                  onOpenWalletView={() => navigate('chain')}
                 />
               </div>
             )}
@@ -372,13 +395,13 @@ export default function App() {
             onOpenAuth={handleOpenAuth}
             onOpenAdminControl={() => {
               setAdminSection('chain');
-              setRoute('compose');
+              navigate('compose');
             }}
             onSignOut={() => {
               setAuthToken(null);
               setAuthUser(null);
               setAuthRole(null);
-              setRoute('dispatches');
+              navigate('dispatches');
             }}
           />
         )}
@@ -386,6 +409,8 @@ export default function App() {
         {route === 'assistant' && (
           <Theta0Hub
             posts={posts}
+            catalogStatus={catalogStatus}
+            onRetryCatalog={fetchPosts}
             taxonomy={activeTaxonomy}
             onTaxonomyChange={setActiveTaxonomy}
             telemetry={corpusTelemetry}
@@ -408,18 +433,14 @@ export default function App() {
 
         {route === 'article' && activePost && (
           <ArticleView
+            key={activePost.id}
             post={activePost}
             allPosts={posts}
-            isCustomPost={
-              Boolean(authToken && authRole === 'admin') && customIds.has(activePost.id)
-            }
-            authToken={authToken}
-            onBack={() => {
-              setActivePostId(null);
-              setRoute('dispatches');
-            }}
+            authToken={authRole === 'admin' ? authToken : null}
+            onEditPost={() => { setAdminSection('dispatches'); navigate(`edit/${encodeURIComponent(activePost.slug)}`); }}
+            onBack={() => navigate('dispatches')}
             onSelectPost={handleSelectPost}
-            onDeletePost={(id) => void handleDeletePost(id)}
+            onDeletePost={() => handleDeletePost(activePost)}
           />
         )}
 
@@ -436,7 +457,7 @@ export default function App() {
         {(route === 'dispatches' ||
           route === 'distillations' ||
           (route === 'article' && !activePost) ||
-          (route === 'compose' && (!authToken || authRole !== 'admin'))) && (
+          (route === 'compose' && (!authToken || authRole !== 'admin'))) && catalogStatus === 'ready' && (
           <PostIndex
             posts={posts}
             allPostCount={posts.length}
@@ -445,16 +466,15 @@ export default function App() {
             taxonomy={activeTaxonomy}
             onCategoryChange={(cat) => {
               setSelectedCategory(cat);
-              setRoute(cat === 'Distillation' ? 'distillations' : 'dispatches');
+              navigate(cat === 'Distillation' ? 'distillations' : 'dispatches');
             }}
             onSearchChange={setSearchQuery}
-            onSelectPost={handleSelectPost}
             onOpenDeployGuide={() => handleNavigate('deploy')}
             onOpenAssistant={() => handleNavigate('assistant')}
             onPrimaryCompose={() => {
               if (authToken && authRole === 'admin') {
                 setAdminSection('dispatches');
-                setRoute('compose');
+                navigate('compose');
               } else {
                 handleOpenAuth('admin');
               }
@@ -507,7 +527,7 @@ export default function App() {
                   setAuthToken(null);
                   setAuthUser(null);
                   setAuthRole(null);
-                  setRoute('dispatches');
+                  navigate('dispatches');
                 }}
                 className="font-medium text-zinc-700 hover:text-zinc-950 hover:underline underline-offset-4"
               >

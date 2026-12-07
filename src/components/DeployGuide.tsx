@@ -1,168 +1,66 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
-export const DeployGuide: React.FC = () => {
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const copyText = async (id: string, value: string) => {
-    await navigator.clipboard.writeText(value);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1800);
-  };
-
+function Command({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12 md:py-16">
-      <section className="border-b border-zinc-200 pb-10">
-        <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-          Free Vercel Alternatives · Cloudflare Edge
-        </p>
-        <h1 className="mt-3 max-w-2xl font-serif text-4xl font-semibold tracking-tight text-zinc-950">
-          Host frumscupper.io free outside Vercel—fronted by Cloudflare.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600">
-          Since your Vercel free tier is maxed out and Fly.io retired its legacy always-free tier for new accounts, here are the two cleanest $0/month paths for running this React + Express app behind <span className="font-medium text-zinc-900">frumscupper.io</span> on Cloudflare.
-        </p>
-      </section>
-
-      <div className="divide-y divide-zinc-200">
-        <section className="grid gap-6 py-9 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-serif text-xl font-semibold text-zinc-950">
-              01. Hosting Comparison
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500">Pick your compute model</p>
-          </div>
-          <div className="min-w-0 space-y-3 text-sm leading-relaxed text-zinc-600 md:col-span-8">
-            <p>
-              <strong className="text-zinc-950">Render (Free Web Service) + Cloudflare Proxy:</strong> Runs this full-stack <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">server.ts</code> Node server directly with zero rewrites. Free tier sleeps after 15 minutes of inactivity (~20–30s cold wake), and upgrades cleanly to paid autoscaling later.
-            </p>
-            <p>
-              <strong className="text-zinc-950">Cloudflare Pages + Workers:</strong> 100% native on Cloudflare (100,000 free Worker requests/day, unlimited static bandwidth, zero cold starts, automatic edge autoscaling). Best if you want all compute inside Cloudflare.
-            </p>
-            <p>
-              <strong className="text-zinc-950">Note on Fly.io:</strong> Fly.io no longer offers a card-free always-free tier for new accounts (it uses pay-as-you-go billing with a small trial credit).
-            </p>
-          </div>
-        </section>
-
-        <section className="grid gap-6 py-9 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-serif text-xl font-semibold text-zinc-950">
-              02. Configure .env Secrets
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500">Never commit .env to Git</p>
-          </div>
-          <div className="min-w-0 space-y-4 md:col-span-8">
-            <p className="text-sm leading-relaxed text-zinc-600">
-              Copy <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">.env.example</code> to <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">.env</code> locally (or enter these in your host&apos;s Environment Secrets dashboard) so author login and optional Bluesky ATProto cross-posting use server-side environment credentials:
-            </p>
-            <div className="flex items-start justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-950 px-4 py-3 text-xs font-mono leading-relaxed text-zinc-100">
-              <pre className="min-w-0 overflow-x-auto">
-                <code>{`ADMIN_USERNAME=admin\nADMIN_PASSCODE=your-strong-passcode\nSESSION_SECRET=your-random-64-char-hex\nBSKY_IDENTIFIER=frumscupper.bsky.social\nBSKY_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx\nBSKY_SERVICE=https://bsky.social`}</code>
-              </pre>
-              <button
-                type="button"
-                aria-label="Copy env variables"
-                onClick={() =>
-                  void copyText(
-                    'env',
-                    'ADMIN_USERNAME=admin\nADMIN_PASSCODE=your-strong-passcode\nSESSION_SECRET=your-random-64-char-hex\nBSKY_IDENTIFIER=frumscupper.bsky.social\nBSKY_APP_PASSWORD=xxxx-xxxx-xxxx-xxxx\nBSKY_SERVICE=https://bsky.social'
-                  )
-                }
-                className="ml-3 shrink-0 rounded p-1 text-zinc-400 hover:text-white"
-              >
-                {copiedId === 'env' ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section className="grid gap-6 py-9 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-serif text-xl font-semibold text-zinc-950">
-              03. Deploy Node Server on Render
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500 tabular-nums">~4 minutes</p>
-          </div>
-          <div className="min-w-0 space-y-4 md:col-span-8">
-            <p className="text-sm leading-relaxed text-zinc-600">
-              Push this repo to GitHub, open <strong>Render → New → Web Service</strong>, select the repo, choose the <strong>Free</strong> instance type, and set:
-            </p>
-            <div className="rounded-lg border border-zinc-200 bg-white p-4">
-              <dl className="divide-y divide-zinc-100 text-sm">
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-zinc-500">Build Command</dt>
-                  <dd className="flex items-center gap-2 font-mono text-xs text-zinc-950">
-                    <span>npm install &amp;&amp; npm run build</span>
-                    <button
-                      type="button"
-                      aria-label="Copy build command"
-                      onClick={() =>
-                        void copyText('build', 'npm install && npm run build')
-                      }
-                      className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950"
-                    >
-                      {copiedId === 'build' ? (
-                        <Check className="h-3.5 w-3.5 text-[#1E3A8A]" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-zinc-500">Start Command</dt>
-                  <dd className="flex items-center gap-2 font-mono text-xs text-zinc-950">
-                    <span>NODE_ENV=production npm start</span>
-                    <button
-                      type="button"
-                      aria-label="Copy start command"
-                      onClick={() =>
-                        void copyText('start', 'NODE_ENV=production npm start')
-                      }
-                      className="rounded p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950"
-                    >
-                      {copiedId === 'start' ? (
-                        <Check className="h-3.5 w-3.5 text-[#1E3A8A]" />
-                      ) : (
-                        <Copy className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-zinc-500">Health Check Path</dt>
-                  <dd className="font-mono text-xs text-zinc-950">/api/health</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section className="grid gap-6 py-9 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <h2 className="font-serif text-xl font-semibold text-zinc-950">
-              04. Wire frumscupper.io in Cloudflare DNS
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500 tabular-nums">~3 minutes</p>
-          </div>
-          <div className="min-w-0 space-y-3 text-sm leading-relaxed text-zinc-600 md:col-span-8">
-            <p>
-              In Render, add <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">frumscupper.io</code> under <strong>Settings → Custom Domains</strong> to get your target hostname (e.g. <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">frumscupper-io.onrender.com</code>).
-            </p>
-            <p>
-              In <strong>Cloudflare Dashboard → frumscupper.io → DNS → Records</strong>, add a <strong>CNAME</strong> for <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">@</code> (root) and <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">www</code> pointing to that Render hostname with <strong>Proxy status: Proxied (orange cloud)</strong>, and set <strong>SSL/TLS → Encryption mode: Full (strict)</strong>.
-            </p>
-            <p>
-              Cloudflare now caches static assets globally, shields your origin, and lets you route <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">/api/*</code> or add Cloudflare Workers anytime without touching DNS again. If you use the admin-only Google Drive draft loader in production, add <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">frumscupper.io</code> and <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono text-xs">www.frumscupper.io</code> under <strong>Firebase Console → Authentication → Settings → Authorized domains</strong>.
-            </p>
-          </div>
-        </section>
-      </div>
+    <div className="border-b border-slate-200 py-3 last:border-0">
+      <dt className="text-xs text-slate-500">{label}</dt>
+      <dd className="mt-1 flex items-center justify-between gap-2 text-slate-950">
+        <code className="min-w-0 break-words font-mono text-sm">{value}</code>
+        <button type="button" aria-label={copied ? `Copied ${label}` : `Copy ${label}`}
+          className="rounded p-2 text-slate-600 hover:bg-slate-100"
+          onClick={async () => {
+            try { await navigator.clipboard.writeText(value); setCopied(true); }
+            catch { setCopied(false); }
+          }}>
+          {copied ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
+        </button>
+      </dd>
     </div>
   );
-};
+}
+
+export function DeployGuide() {
+  const row = 'grid gap-4 border-b border-slate-200 py-8 md:grid-cols-3 md:gap-8';
+  const heading = 'font-serif text-2xl font-semibold tracking-tight text-slate-950';
+  const link = 'font-medium text-[#1E3A8A] underline underline-offset-4';
+  return (
+    <article className="mx-auto max-w-5xl px-6 py-12 text-sm leading-relaxed text-slate-700 md:py-16">
+      <header className="border-b border-slate-300 pb-9">
+        <p className="text-xs font-medium tracking-widest text-slate-500 uppercase">Deploy guide</p>
+        <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-slate-950">Hosting Frumscupper on Render and Cloudflare</h1>
+        <p className="mt-4 max-w-2xl text-base">The free Render service runs Express and stores dogfood state in Postgres. Cloudflare provides DNS and can cache versioned assets once the origin certificate is ready.</p>
+      </header>
+      <section className={row}>
+        <h2 className={heading}>Build the origin</h2>
+        <div className="space-y-3 md:col-span-2">
+          <p>Create a Node web service from the repository. These commands build the React site and the Express server. The repository includes the Bun dependency lock. Node 24 and Bun 1.4.5 were used for the recovery build.</p>
+          <dl className="rounded-lg border border-slate-200 bg-white px-4">
+            <Command label="Build command" value="NODE_ENV=development bun install --frozen-lockfile && npm run build" />
+            <Command label="Start command" value="npm start" />
+            <Command label="Health check path" value="/api/health" />
+          </dl>
+        </div>
+      </section>
+      <section className={row}>
+        <h2 className={heading}>Preserve the ledger</h2>
+        <div className="space-y-3 md:col-span-2">
+          <p>The dogfood Blueprint uses one Free web instance and one Free Postgres database. The internal <code>DATABASE_URL</code> keeps dispatches, accounts, the ledger and validator across restarts. Free Postgres expires after 30 days. Export the database before that date.</p>
+          <p>Set <code>ADMIN_USERNAME</code>, <code>ADMIN_PASSCODE</code>, a random <code>SESSION_SECRET</code>, and the public <code>APP_URL</code> in the service environment. Configure optional connectors there as needed. The deployed dogfood profile uses test credits. Leave Stripe credentials empty.</p>
+          <p>Save a staging backup. Restore it into a fresh service and verify that the article, wallet balance, chain head and validator fingerprint still match.</p>
+          <a className={link} href="https://render.com/docs/free" target="_blank" rel="noreferrer">Render Free service limits</a>
+        </div>
+      </section>
+      <section className={row}>
+        <h2 className={heading}>Connect the domain</h2>
+        <div className="space-y-3 md:col-span-2">
+          <p>Add the custom domain on Render. In Cloudflare DNS, use the target Render supplies and select <strong>DNS only</strong>. Verify the domain in Render and wait for the origin TLS certificate. You can then enable the proxy and use <strong>Full (strict)</strong> encryption.</p>
+          <p>Keep authenticated API responses out of shared caches. If you enable the included scheduled Worker, point <code>ORIGIN_WATCHDOG_URL</code> at the origin’s <code>/api/watchdog</code> and configure the same <code>WATCHDOG_SECRET</code> on both services. The response reports the published corpus fingerprint and storage permissions.</p>
+          <p>For the optional Drive import, add the production hostname to the authorized domains in Firebase Authentication.</p>
+          <a className={link} href="https://render.com/docs/configure-cloudflare-dns" target="_blank" rel="noreferrer">Cloudflare DNS for Render custom domains</a>
+        </div>
+      </section>
+    </article>
+  );
+}
