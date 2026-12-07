@@ -1,0 +1,442 @@
+{
+  "version": "1.2.0",
+  "lessons": 233,
+  "inquiries": 36,
+  "sources": 192,
+  "concept_graph": {
+    "nodes": 233,
+    "unique_pairs": 580,
+    "connected_components": 1,
+    "component_sizes": [
+      233
+    ],
+    "isolates": [],
+    "minimum_degree": 2,
+    "average_degree": 4.979
+  },
+  "whole_graph": {
+    "nodes": 269,
+    "unique_pairs": 725,
+    "connected_components": 1,
+    "component_sizes": [
+      269
+    ],
+    "isolates": [],
+    "minimum_degree": 2,
+    "average_degree": 5.39
+  },
+  "cross_discipline_concept_pairs": 335,
+  "discipline_pair_counts": {
+    "AST–DIA": 12,
+    "AST–GYM": 4,
+    "AST–HAR": 12,
+    "AST–LAN": 8,
+    "AST–MUS": 1,
+    "AST–NUM": 22,
+    "AST–PLN": 11,
+    "AST–SOL": 12,
+    "DIA–GYM": 20,
+    "DIA–HAR": 5,
+    "DIA–LAN": 24,
+    "DIA–MUS": 7,
+    "DIA–NUM": 20,
+    "DIA–PLN": 10,
+    "DIA–SOL": 6,
+    "GYM–HAR": 5,
+    "GYM–LAN": 7,
+    "GYM–MUS": 6,
+    "GYM–NUM": 21,
+    "GYM–PLN": 10,
+    "GYM–SOL": 4,
+    "HAR–LAN": 4,
+    "HAR–MUS": 10,
+    "HAR–NUM": 9,
+    "HAR–PLN": 2,
+    "HAR–SOL": 5,
+    "LAN–MUS": 17,
+    "LAN–NUM": 8,
+    "LAN–PLN": 3,
+    "LAN–SOL": 3,
+    "MUS–NUM": 6,
+    "MUS–PLN": 3,
+    "NUM–PLN": 10,
+    "NUM–SOL": 14,
+    "PLN–SOL": 14
+  },
+  "per_discipline_lessons": {
+    "AST": 30,
+    "DIA": 25,
+    "GYM": 31,
+    "HAR": 24,
+    "LAN": 24,
+    "MUS": 25,
+    "NUM": 30,
+    "PLN": 22,
+    "SOL": 22
+  },
+  "relation_types": {
+    "analogy": 26,
+    "applies": 203,
+    "applies_concept": 145,
+    "contrasts": 1,
+    "develops": 1,
+    "develops_into": 39,
+    "distinguishes": 72,
+    "extends": 58,
+    "historical": 5,
+    "illustrates": 7,
+    "limits": 18,
+    "precedes": 1,
+    "requires": 58,
+    "responds_to": 1,
+    "transfers": 43,
+    "used_together": 47
+  },
+  "counting_rule": "Distinct unordered node pairs, with one stated relationship per pair. Sources, hyperlinks, query fixtures, self-links and reverse duplicates are excluded. Inquiries are counted only in the whole graph.",
+  "study_branches": 18,
+  "branches_by_discipline": {
+    "MUS": [
+      "MUS-C",
+      "MUS-P"
+    ],
+    "GYM": [
+      "GYM-B",
+      "GYM-L"
+    ],
+    "NUM": [
+      "NUM-B",
+      "NUM-S"
+    ],
+    "PLN": [
+      "PLN-L",
+      "PLN-S"
+    ],
+    "SOL": [
+      "SOL-V",
+      "SOL-T"
+    ],
+    "AST": [
+      "AST-S",
+      "AST-P"
+    ],
+    "HAR": [
+      "HAR-R",
+      "HAR-F"
+    ],
+    "LAN": [
+      "LAN-P",
+      "LAN-M"
+    ],
+    "DIA": [
+      "DIA-E",
+      "DIA-J"
+    ]
+  },
+  "inquiry_graphs": {
+    "X01": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 8
+    },
+    "X02": {
+      "nodes": 4,
+      "application_links": 3,
+      "concept_links_used": 2,
+      "explained_links_used": 5,
+      "independent_cycles": 2,
+      "all_internal_links": 5
+    },
+    "X03": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X04": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 8
+    },
+    "X05": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X06": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X07": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X08": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X09": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X10": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X11": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X12": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X13": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X14": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 8
+    },
+    "X15": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X16": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X17": {
+      "nodes": 4,
+      "application_links": 3,
+      "concept_links_used": 2,
+      "explained_links_used": 5,
+      "independent_cycles": 2,
+      "all_internal_links": 5
+    },
+    "X18": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X19": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X20": {
+      "nodes": 6,
+      "application_links": 5,
+      "concept_links_used": 4,
+      "explained_links_used": 9,
+      "independent_cycles": 4,
+      "all_internal_links": 10
+    },
+    "X21": {
+      "nodes": 4,
+      "application_links": 3,
+      "concept_links_used": 2,
+      "explained_links_used": 5,
+      "independent_cycles": 2,
+      "all_internal_links": 5
+    },
+    "X22": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X23": {
+      "nodes": 6,
+      "application_links": 5,
+      "concept_links_used": 4,
+      "explained_links_used": 9,
+      "independent_cycles": 4,
+      "all_internal_links": 9
+    },
+    "X24": {
+      "nodes": 6,
+      "application_links": 5,
+      "concept_links_used": 4,
+      "explained_links_used": 9,
+      "independent_cycles": 4,
+      "all_internal_links": 10
+    },
+    "X25": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X26": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X27": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X28": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X29": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X30": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X31": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X32": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X33": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X34": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X35": {
+      "nodes": 5,
+      "application_links": 4,
+      "concept_links_used": 3,
+      "explained_links_used": 7,
+      "independent_cycles": 3,
+      "all_internal_links": 7
+    },
+    "X36": {
+      "nodes": 6,
+      "application_links": 5,
+      "concept_links_used": 4,
+      "explained_links_used": 9,
+      "independent_cycles": 4,
+      "all_internal_links": 9
+    }
+  },
+  "inquiries_passing_local_rule": 36,
+  "subject_catalog": {
+    "subfields": 40,
+    "subject_groups": 123,
+    "lesson_topics": 233,
+    "groups_per_discipline": {
+      "MUS": 18,
+      "GYM": 18,
+      "NUM": 21,
+      "PLN": 16,
+      "SOL": 17,
+      "AST": 26,
+      "HAR": 16,
+      "LAN": 16,
+      "DIA": 15
+    }
+  }
+}

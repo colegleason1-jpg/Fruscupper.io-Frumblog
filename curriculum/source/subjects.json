@@ -1,0 +1,1068 @@
+{
+  "MUS": [
+    {
+      "title": "Rhythm and metric organization",
+      "children": [
+        {
+          "title": "Pulse, tempo and subdivision",
+          "lessons": [
+            "MUS01",
+            "MUS03"
+          ]
+        },
+        {
+          "title": "Accent, grouping and additive meter",
+          "lessons": [
+            "MUS02",
+            "MUS05",
+            "MUS14"
+          ]
+        },
+        {
+          "title": "Overlapping pulses and gestural time cycles",
+          "lessons": [
+            "MUS04",
+            "MUS15"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pitch organization and part writing",
+      "children": [
+        {
+          "title": "Interval spelling and instrumental transposition",
+          "lessons": [
+            "MUS16",
+            "MUS24"
+          ]
+        },
+        {
+          "title": "Triads, bass and tonal closure",
+          "lessons": [
+            "MUS08",
+            "MUS17",
+            "MUS18"
+          ]
+        },
+        {
+          "title": "Texture, voice motion and species counterpoint",
+          "lessons": [
+            "MUS07",
+            "MUS10",
+            "MUS11"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Musical form and composition",
+      "children": [
+        {
+          "title": "Motivic recurrence and bass-ground variation",
+          "lessons": [
+            "MUS06",
+            "MUS20"
+          ]
+        },
+        {
+          "title": "Sentence and period phrase models",
+          "lessons": [
+            "MUS19"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Poetic form and sung text",
+      "children": [
+        {
+          "title": "Scansion and performance stress",
+          "lessons": [
+            "MUS12",
+            "MUS13"
+          ]
+        },
+        {
+          "title": "Line breaks and rhyme",
+          "lessons": [
+            "MUS21",
+            "MUS22"
+          ]
+        },
+        {
+          "title": "Syllables, notes and text underlay",
+          "lessons": [
+            "MUS25"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tradition, interpretation and transmission",
+      "children": [
+        {
+          "title": "Story, imitation and educational purpose",
+          "lessons": [
+            "MUS09"
+          ]
+        },
+        {
+          "title": "Oral transmission and archival editing",
+          "lessons": [
+            "MUS23"
+          ]
+        }
+      ]
+    }
+  ],
+  "GYM": [
+    {
+      "title": "Biomechanics",
+      "children": [
+        {
+          "title": "Translational kinematics",
+          "lessons": [
+            "GYM03",
+            "GYM14",
+            "GYM15"
+          ]
+        },
+        {
+          "title": "Rotational kinematics",
+          "lessons": [
+            "GYM05",
+            "GYM16"
+          ]
+        },
+        {
+          "title": "Forces and momentum",
+          "lessons": [
+            "GYM04",
+            "GYM11",
+            "GYM17"
+          ]
+        },
+        {
+          "title": "Static balance and loading",
+          "lessons": [
+            "GYM01",
+            "GYM02",
+            "GYM10"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motor control and learning",
+      "children": [
+        {
+          "title": "Rhythmic coordination",
+          "lessons": [
+            "GYM08",
+            "GYM18",
+            "GYM19"
+          ]
+        },
+        {
+          "title": "Feedback and error",
+          "lessons": [
+            "GYM07",
+            "GYM13",
+            "GYM20"
+          ]
+        },
+        {
+          "title": "Retention, transfer, and adaptation",
+          "lessons": [
+            "GYM06",
+            "GYM12",
+            "GYM21"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Exercise physiology",
+      "children": [
+        {
+          "title": "Mechanical work, power, and energy expenditure",
+          "lessons": [
+            "GYM22",
+            "GYM23",
+            "GYM27"
+          ]
+        },
+        {
+          "title": "Fatigability and perceived effort",
+          "lessons": [
+            "GYM26",
+            "GYM31"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Movement measurement",
+      "children": [
+        {
+          "title": "Video calibration and projection",
+          "lessons": [
+            "GYM24"
+          ]
+        },
+        {
+          "title": "Agreement and instrument checks",
+          "lessons": [
+            "GYM25"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Physical education and embodied ethics",
+      "children": [
+        {
+          "title": "Formation and shared practice rules",
+          "lessons": [
+            "GYM09",
+            "GYM28"
+          ]
+        },
+        {
+          "title": "Access, participation, and evidence",
+          "lessons": [
+            "GYM29",
+            "GYM30"
+          ]
+        }
+      ]
+    }
+  ],
+  "NUM": [
+    {
+      "title": "Number systems and arithmetic",
+      "children": [
+        {
+          "title": "Ratios, units, and relative change",
+          "lessons": [
+            "NUM01",
+            "NUM02",
+            "NUM06"
+          ]
+        },
+        {
+          "title": "Exact fractions, decimal representations, and irrational numbers",
+          "lessons": [
+            "NUM13",
+            "NUM15"
+          ]
+        },
+        {
+          "title": "Divisibility, common multiples, and congruences",
+          "lessons": [
+            "NUM04",
+            "NUM14",
+            "NUM16"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Discrete mathematics",
+      "children": [
+        {
+          "title": "Invariants, permutations, and combinations",
+          "lessons": [
+            "NUM08",
+            "NUM17"
+          ]
+        },
+        {
+          "title": "Overlapping sets and inclusion-exclusion",
+          "lessons": [
+            "NUM18"
+          ]
+        },
+        {
+          "title": "Recurrences and proof by induction",
+          "lessons": [
+            "NUM19"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Algebra and functions",
+      "children": [
+        {
+          "title": "Linear models and systems of equations",
+          "lessons": [
+            "NUM03",
+            "NUM20"
+          ]
+        },
+        {
+          "title": "Arithmetic and geometric sequences",
+          "lessons": [
+            "NUM21"
+          ]
+        },
+        {
+          "title": "Piecewise functions and constrained optimization",
+          "lessons": [
+            "NUM22",
+            "NUM23"
+          ]
+        },
+        {
+          "title": "Exponential models and logarithmic inverses",
+          "lessons": [
+            "NUM24"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Probability and statistics",
+      "children": [
+        {
+          "title": "Conditional probability, Bayesian evidence, and dependence",
+          "lessons": [
+            "NUM09",
+            "NUM10",
+            "NUM26"
+          ]
+        },
+        {
+          "title": "Random variables, expected values, and variance",
+          "lessons": [
+            "NUM25"
+          ]
+        },
+        {
+          "title": "Descriptive statistics and robust summaries",
+          "lessons": [
+            "NUM05",
+            "NUM27"
+          ]
+        },
+        {
+          "title": "Stratification, standardization, and sampling uncertainty",
+          "lessons": [
+            "NUM11",
+            "NUM12",
+            "NUM28"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Measurement and numerical reasoning",
+      "children": [
+        {
+          "title": "Measurement bounds and finite-precision computation",
+          "lessons": [
+            "NUM07",
+            "NUM29"
+          ]
+        },
+        {
+          "title": "Bracketing roots and certifying approximation error",
+          "lessons": [
+            "NUM30"
+          ]
+        }
+      ]
+    }
+  ],
+  "PLN": [
+    {
+      "title": "Euclidean foundations and proof",
+      "children": [
+        {
+          "title": "Lines, angles and parallelism",
+          "lessons": [
+            "PLN13"
+          ]
+        },
+        {
+          "title": "Triangle closure and congruence",
+          "lessons": [
+            "PLN04",
+            "PLN08",
+            "PLN14"
+          ]
+        },
+        {
+          "title": "Similarity and indirect measurement",
+          "lessons": [
+            "PLN01",
+            "PLN06"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Metric geometry and curves",
+      "children": [
+        {
+          "title": "Distance, norms and orthogonal projection",
+          "lessons": [
+            "PLN03",
+            "PLN17"
+          ]
+        },
+        {
+          "title": "Enclosures and polygon measurements",
+          "lessons": [
+            "PLN02",
+            "PLN20"
+          ]
+        },
+        {
+          "title": "Circular angles, arcs, tangents and secants",
+          "lessons": [
+            "PLN07",
+            "PLN15",
+            "PLN16"
+          ]
+        },
+        {
+          "title": "Conics and focal definitions",
+          "lessons": [
+            "PLN19"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Coordinate methods and transformations",
+      "children": [
+        {
+          "title": "Loci and range constraints",
+          "lessons": [
+            "PLN09",
+            "PLN10"
+          ]
+        },
+        {
+          "title": "Euclidean isometries and reflection composition",
+          "lessons": [
+            "PLN05",
+            "PLN11",
+            "PLN12"
+          ]
+        },
+        {
+          "title": "Affine mappings and area determinants",
+          "lessons": [
+            "PLN18"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Discrete and computational geometry",
+      "children": [
+        {
+          "title": "Convex hulls and support lines",
+          "lessons": [
+            "PLN21"
+          ]
+        },
+        {
+          "title": "Plane tilings and vertex configurations",
+          "lessons": [
+            "PLN22"
+          ]
+        }
+      ]
+    }
+  ],
+  "SOL": [
+    {
+      "title": "Solid measurement and material properties",
+      "children": [
+        {
+          "title": "Similarity and scale in three dimensions",
+          "lessons": [
+            "SOL01",
+            "SOL17"
+          ]
+        },
+        {
+          "title": "Surface area, nets and exposed interfaces",
+          "lessons": [
+            "SOL02",
+            "SOL03"
+          ]
+        },
+        {
+          "title": "Cross-sections, slicing and pyramidal solids",
+          "lessons": [
+            "SOL04",
+            "SOL08",
+            "SOL09",
+            "SOL10"
+          ]
+        },
+        {
+          "title": "Volume, clearance and density",
+          "lessons": [
+            "SOL05",
+            "SOL07"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Spatial coordinates and transformation",
+      "children": [
+        {
+          "title": "Lines, planes and signed distances",
+          "lessons": [
+            "SOL13"
+          ]
+        },
+        {
+          "title": "Spatial rotations and handedness",
+          "lessons": [
+            "SOL14"
+          ]
+        },
+        {
+          "title": "Quadric surfaces and forms of sections",
+          "lessons": [
+            "SOL18"
+          ]
+        },
+        {
+          "title": "Tetrahedral orientation and volume",
+          "lessons": [
+            "SOL19"
+          ]
+        },
+        {
+          "title": "Projection, depth and triangulated reconstruction",
+          "lessons": [
+            "SOL06",
+            "SOL22"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Surface geometry and topology",
+      "children": [
+        {
+          "title": "Surface paths on folded polyhedra",
+          "lessons": [
+            "SOL15"
+          ]
+        },
+        {
+          "title": "Metric geometry on the sphere",
+          "lessons": [
+            "SOL16"
+          ]
+        },
+        {
+          "title": "Polyhedral counts and incidences",
+          "lessons": [
+            "SOL11",
+            "SOL12"
+          ]
+        },
+        {
+          "title": "Polyhedral duality",
+          "lessons": [
+            "SOL20"
+          ]
+        },
+        {
+          "title": "Genus and glued boundaries",
+          "lessons": [
+            "SOL21"
+          ]
+        }
+      ]
+    }
+  ],
+  "AST": [
+    {
+      "title": "Positional astronomy and timekeeping",
+      "children": [
+        {
+          "title": "Celestial coordinates and the local horizon",
+          "lessons": [
+            "AST15",
+            "AST16"
+          ]
+        },
+        {
+          "title": "Sidereal and solar time",
+          "lessons": [
+            "AST03",
+            "AST17"
+          ]
+        },
+        {
+          "title": "The Sun’s seasonal path",
+          "lessons": [
+            "AST02"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Solar system and planetary science",
+      "children": [
+        {
+          "title": "Lunar phases and eclipses",
+          "lessons": [
+            "AST01",
+            "AST18"
+          ]
+        },
+        {
+          "title": "Orbital geometry and periods",
+          "lessons": [
+            "AST04",
+            "AST05"
+          ]
+        },
+        {
+          "title": "Planetary energy budgets",
+          "lessons": [
+            "AST20"
+          ]
+        },
+        {
+          "title": "Exoplanet detection and characterization",
+          "lessons": [
+            "AST19"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stellar astronomy",
+      "children": [
+        {
+          "title": "Flux, magnitudes and luminosity",
+          "lessons": [
+            "AST13",
+            "AST14"
+          ]
+        },
+        {
+          "title": "Temperature and stellar structure",
+          "lessons": [
+            "AST21"
+          ]
+        },
+        {
+          "title": "Star clusters, evolution and remnants",
+          "lessons": [
+            "AST22",
+            "AST23"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Galaxies and cosmology",
+      "children": [
+        {
+          "title": "Galactic dynamics and mass",
+          "lessons": [
+            "AST24"
+          ]
+        },
+        {
+          "title": "Cosmic expansion and distance",
+          "lessons": [
+            "AST25"
+          ]
+        },
+        {
+          "title": "The cosmic microwave background",
+          "lessons": [
+            "AST30"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Observational methods and instruments",
+      "children": [
+        {
+          "title": "Astrometry and distance",
+          "lessons": [
+            "AST06"
+          ]
+        },
+        {
+          "title": "Time-series observations",
+          "lessons": [
+            "AST07"
+          ]
+        },
+        {
+          "title": "Spectroscopy and radial velocity",
+          "lessons": [
+            "AST11",
+            "AST12"
+          ]
+        },
+        {
+          "title": "Telescopes, imaging and detector calibration",
+          "lessons": [
+            "AST26",
+            "AST27"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "History of astronomy and astrology",
+      "children": [
+        {
+          "title": "Observing instruments and material culture",
+          "lessons": [
+            "AST28"
+          ]
+        },
+        {
+          "title": "Historical records and evidence",
+          "lessons": [
+            "AST08",
+            "AST29"
+          ]
+        },
+        {
+          "title": "Zodiac and aspect conventions",
+          "lessons": [
+            "AST09",
+            "AST10"
+          ]
+        }
+      ]
+    }
+  ],
+  "HAR": [
+    {
+      "title": "Vibration and sound sources",
+      "children": [
+        {
+          "title": "Period, wave addition and coherent interference",
+          "lessons": [
+            "HAR01",
+            "HAR04",
+            "HAR22"
+          ]
+        },
+        {
+          "title": "String vibration, tension and normal modes",
+          "lessons": [
+            "HAR05",
+            "HAR17"
+          ]
+        },
+        {
+          "title": "Air-column boundaries and resonance tests",
+          "lessons": [
+            "HAR09",
+            "HAR10"
+          ]
+        },
+        {
+          "title": "Harmonic spectra and timbre",
+          "lessons": [
+            "HAR07"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Intervals, tuning and temperament",
+      "children": [
+        {
+          "title": "Octaves, fifths and frequency ratios",
+          "lessons": [
+            "HAR02",
+            "HAR03"
+          ]
+        },
+        {
+          "title": "Equal division, cents and tempering compromises",
+          "lessons": [
+            "HAR06",
+            "HAR08",
+            "HAR24"
+          ]
+        },
+        {
+          "title": "Coinciding partials and tuning by beats",
+          "lessons": [
+            "HAR23"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sound propagation, rooms and hearing",
+      "children": [
+        {
+          "title": "Sound intensity and geometric spreading",
+          "lessons": [
+            "HAR13",
+            "HAR14"
+          ]
+        },
+        {
+          "title": "Room resonances, absorption and decay",
+          "lessons": [
+            "HAR18",
+            "HAR19"
+          ]
+        },
+        {
+          "title": "Pitch perception and sound localization",
+          "lessons": [
+            "HAR15",
+            "HAR16"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Measurement and digital spectral analysis",
+      "children": [
+        {
+          "title": "Acquired duration and plotted frequency grids",
+          "lessons": [
+            "HAR11",
+            "HAR12"
+          ]
+        },
+        {
+          "title": "Sampling ambiguity and spectral window design",
+          "lessons": [
+            "HAR20",
+            "HAR21"
+          ]
+        }
+      ]
+    }
+  ],
+  "LAN": [
+    {
+      "title": "Speech sounds and signed language",
+      "children": [
+        {
+          "title": "Speech-sound contrasts and acoustic phonetics",
+          "lessons": [
+            "LAN13",
+            "LAN14"
+          ]
+        },
+        {
+          "title": "Signed-language phonology",
+          "lessons": [
+            "LAN15"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Word and sentence structure",
+      "children": [
+        {
+          "title": "Inflection, derivation and productivity",
+          "lessons": [
+            "LAN11",
+            "LAN12",
+            "LAN16"
+          ]
+        },
+        {
+          "title": "Composition, attachment and constituents",
+          "lessons": [
+            "LAN01",
+            "LAN03",
+            "LAN17"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Meaning and communication",
+      "children": [
+        {
+          "title": "Lexical meaning, quantification and entailment",
+          "lessons": [
+            "LAN02",
+            "LAN04",
+            "LAN18"
+          ]
+        },
+        {
+          "title": "Inference, reference and speech acts",
+          "lessons": [
+            "LAN05",
+            "LAN06",
+            "LAN07",
+            "LAN19"
+          ]
+        },
+        {
+          "title": "Presupposition and question repair",
+          "lessons": [
+            "LAN09",
+            "LAN10"
+          ]
+        },
+        {
+          "title": "Rhetoric, explanation and persuasion",
+          "lessons": [
+            "LAN08",
+            "LAN22"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Variation, history and records",
+      "children": [
+        {
+          "title": "Register and language variation",
+          "lessons": [
+            "LAN20"
+          ]
+        },
+        {
+          "title": "Historical comparison and sound change",
+          "lessons": [
+            "LAN21"
+          ]
+        },
+        {
+          "title": "Writing systems and sound representation",
+          "lessons": [
+            "LAN23"
+          ]
+        },
+        {
+          "title": "Corpus methods and text sampling",
+          "lessons": [
+            "LAN24"
+          ]
+        }
+      ]
+    }
+  ],
+  "DIA": [
+    {
+      "title": "Deduction and criticism",
+      "children": [
+        {
+          "title": "Connectives, conditions and valid inference",
+          "lessons": [
+            "DIA02",
+            "DIA03",
+            "DIA14"
+          ]
+        },
+        {
+          "title": "Proof, falsification and analogy",
+          "lessons": [
+            "DIA04",
+            "DIA15",
+            "DIA16"
+          ]
+        },
+        {
+          "title": "Argument reconstruction and objections",
+          "lessons": [
+            "DIA01",
+            "DIA17"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Evidence and causal inference",
+      "children": [
+        {
+          "title": "Rival explanations and experimental design",
+          "lessons": [
+            "DIA05",
+            "DIA10",
+            "DIA11"
+          ]
+        },
+        {
+          "title": "Sampling, testimony and selection",
+          "lessons": [
+            "DIA18",
+            "DIA19",
+            "DIA20"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Classical ethics and philosophical dialogue",
+      "children": [
+        {
+          "title": "The cave, education and public responsibility",
+          "lessons": [
+            "DIA06",
+            "DIA08",
+            "DIA09"
+          ]
+        },
+        {
+          "title": "Socratic questioning and the purposes of a practice",
+          "lessons": [
+            "DIA07",
+            "DIA21"
+          ]
+        },
+        {
+          "title": "Duties, consequences and moral reasons",
+          "lessons": [
+            "DIA23"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Institutions and public judgment",
+      "children": [
+        {
+          "title": "Distribution and review",
+          "lessons": [
+            "DIA12",
+            "DIA13"
+          ]
+        },
+        {
+          "title": "Voting authority and collective choice",
+          "lessons": [
+            "DIA22",
+            "DIA24"
+          ]
+        },
+        {
+          "title": "Shared resources and collective action",
+          "lessons": [
+            "DIA25"
+          ]
+        }
+      ]
+    }
+  ]
+}
