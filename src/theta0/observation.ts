@@ -152,7 +152,7 @@ function fit(points: Point[], geometry: Geometry) {
   };
 }
 
-export function completeObservation(input: unknown, options: {serial?: boolean; euclideanOnly?: boolean} = {}) {
+export function completeObservation(input: unknown, options: {serial?: boolean; adaptive?: boolean} = {}) {
   const {columns,row,history} = readObservation(input);
   const visible = row.flatMap((v,i) => v === null ? [] : [i]);
   const query = visible.map(i=>row[i] as number);
@@ -163,7 +163,7 @@ export function completeObservation(input: unknown, options: {serial?: boolean; 
     const points = history.map(r=>({id:r.id,x:visible.map(j=>r.values[j] as number),y:r.values[i]}));
     const training = points.filter((_,j)=>j%5!==0), feedback = points.filter((_,j)=>j%5===0);
     let geometry: Geometry = 'euclidean';
-    if (!options.euclideanOnly && training.length>=5) {
+    if (options.adaptive && training.length>=5) {
       const candidates: Geometry[] = ['euclidean','bundles'];
       if (typeof points[0].y==='number') candidates.push('linear');
       let lowest = Infinity;
@@ -185,7 +185,7 @@ export function completeObservation(input: unknown, options: {serial?: boolean; 
     workers += result.workers; managers += result.managers;
     predictions.push({column:columns[i], value:result.value, probabilities:result.probabilities, geometry,
       fittedScalars:result.fittedScalars, evidence:result.evidence,
-      feedbackCases:options.euclideanOnly || training.length<5 ? 0 : feedback.length});
+      feedbackCases:!options.adaptive || training.length<5 ? 0 : feedback.length});
   }
   return {predictions, historyRows:history.length, workers, managers};
 }

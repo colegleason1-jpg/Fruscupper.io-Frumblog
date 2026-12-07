@@ -7,9 +7,10 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {completeObservation} from '../../src/theta0/observation.ts';
 
-const [name, file, product] = process.argv.slice(2);
+const [name, file, product, mode = 'default'] = process.argv.slice(2);
 const config = {
   iris: ['0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc','sepal length,sepal width,petal length,petal width'],
+  seeds: ['1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f','area,perimeter,compactness,length,width,asymmetry,groove length'],
   wine: ['6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659','alcohol,malic acid,ash,alcalinity,magnesium,total phenols,flavanoids,nonflavanoid phenols,proanthocyanins,color intensity,hue,OD280/OD315,proline']
 };
 const [digest, features] = config[name];
@@ -21,7 +22,7 @@ const load = path => import(pathToFileURL(resolve(product,path)).href);
 const {runWorkbenchTurn} = await load('src/curriculum/workbenchTurn.ts');
 const {TAXONOMY_PRESETS} = await load('src/theta0/taxonomy.ts');
 const rows = [...new Set(raw.toString().trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean))].map(line=>{
-  const parts = line.split(',');
+  const parts = name==='seeds' ? line.split(/\s+/) : line.split(',');
   const label = name==='wine' ? parts.shift() : parts.pop();
   return {id:hash(line),values:[...parts.map(Number),label]};
 });
@@ -34,7 +35,7 @@ const scales = means.map((m,i)=>Math.sqrt(avg(history.map(h=>(h.values[i]-m)**2)
 const labels = [...new Set(history.map(h=>h.values[d]))].sort();
 const priors = labels.map(l=>avg(history.map(h=>Number(h.values[d]===l))));
 const candidateSha = execFileSync('git',['-C',product,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const report = {name,product:candidateSha,digest,history:history.length,test:testRows.length,arms:{},serialMismatches:0,geometries:{},cases:[]};
+const report = {name,mode,product:candidateSha,digest,history:history.length,test:testRows.length,arms:{},serialMismatches:0,geometries:{},cases:[]};
 function score(arm, output, actual, hidden) {
   const s = report.arms[arm] ??= {returned:0,correct:0,brierSum:0,errorSum:0,numericCells:0};
   if (!output) return;
@@ -51,7 +52,7 @@ for (const {id,values:actual} of testRows) {
   const cut = Math.ceil(d/2), visible = order.slice(0,cut), hidden = order.slice(cut);
   const row = actual.map((v,i)=>visible.includes(i) ? v : null);
   const table = {columns,row,history};
-  const answer = await runWorkbenchTurn('Complete row '+JSON.stringify(table),[],TAXONOMY_PRESETS['frumscupper-ai'],[]);
+  const answer = await runWorkbenchTurn((mode==='adaptive' ? 'Fit row ' : 'Complete row ')+JSON.stringify(table),[],TAXONOMY_PRESETS['frumscupper-ai'],[]);
   const output = answer.response.completion?.predictions;
   score('workbench',output,actual,hidden);
   // Independently compute both controls without using the candidate's fitting or ranking code.
@@ -65,7 +66,7 @@ for (const {id,values:actual} of testRows) {
     score(arm,predictions,actual,hidden);
   }
   if (output) {
-    const serial = completeObservation(table,{serial:true}).predictions;
+    const serial = completeObservation(table,{serial:true,adaptive:mode==='adaptive'}).predictions;
     report.serialMismatches += Number(JSON.stringify(output)!==JSON.stringify(serial));
     for (const p of output) report.geometries[p.geometry] = (report.geometries[p.geometry]??0)+1;
   }

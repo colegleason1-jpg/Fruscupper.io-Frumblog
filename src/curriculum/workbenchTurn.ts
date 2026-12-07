@@ -41,7 +41,7 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
   if(last && (last.response.taxonomyUsed!==taxonomy.name || reset.test(last.query??'')))last=undefined;
   const clarify=(message:string):DialogueTurn=>({label:'Conversation',alternatives:[],trace:[],response:{
     intent:'clarify',reply:message,sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}});
-  const command = /^(complete row|observe row)(?:\s+([\s\S]+))?$/i.exec(input.trim());
+  const command = /^(complete row|fit row|observe row)(?:\s+([\s\S]+))?$/i.exec(input.trim());
   if (command) {
     const earlier = activeTurns(history,taxonomy.name).find(t => t.focus?.kind==='observation');
     const previous = earlier?.focus?.kind==='observation' ? earlier.focus.table : undefined;
@@ -68,7 +68,7 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
       }
       if (Array.isArray(payload) && !previous) return clarify('Supply the complete table history before using a row alone.');
       const table = readObservation(Array.isArray(payload) ? {...previous,row:payload} : payload);
-      const completion = completeObservation(table);
+      const completion = completeObservation(table,{adaptive:command[1].toLowerCase()==='fit row'});
       const reply = completion.predictions.map(p => p.column+' = '+p.value).join('\n');
       return {name:last?.name, label:'Completed row', focus:{kind:'observation',table}, alternatives:[], response:{
         intent:'math', reply, completion, sources:[], actions:[], corrections:[], matches:[], taxonomyUsed:taxonomy.name},
