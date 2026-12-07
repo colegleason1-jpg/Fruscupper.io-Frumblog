@@ -1,0 +1,2959 @@
+{
+  "baseline": {
+    "product": "c95ce34907c9f3a97e9465d198aff0465c94fb0e",
+    "totals": {
+      "option/archived Jev 1.13": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 39
+      },
+      "option/THETA prose": {
+        "trials": 48,
+        "choices": 0,
+        "correct": 0
+      },
+      "option/THETA json": {
+        "trials": 48,
+        "choices": 0,
+        "correct": 0
+      },
+      "state/archived Jev 1.13": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      },
+      "state/THETA prose": {
+        "trials": 48,
+        "choices": 0,
+        "correct": 0
+      },
+      "state/THETA json": {
+        "trials": 48,
+        "choices": 0,
+        "correct": 0
+      }
+    },
+    "rows": [
+      {
+        "index": 0,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 1,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 2,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 3,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 4,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 5,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 6,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 7,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 8,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 9,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 10,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 11,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 12,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 13,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 14,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 15,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 16,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 17,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 18,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 19,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 20,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 21,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 22,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 23,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 24,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 25,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 26,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 27,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 28,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 29,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 30,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 31,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 32,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 33,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 34,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 35,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 36,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 37,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 38,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 39,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 40,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 41,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 42,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 43,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 44,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 45,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 46,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 47,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 48,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 49,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 50,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 51,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "alpha",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 52,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 53,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 54,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 55,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 56,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 57,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 58,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "alpha",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 59,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 60,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 61,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 62,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 63,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 64,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 65,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 66,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 67,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 68,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 69,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 70,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 71,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 72,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 73,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 74,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 75,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 76,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 77,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 78,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 79,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 80,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 81,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 82,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 83,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 84,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 85,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 86,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 87,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 88,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 89,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 90,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 91,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 92,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 93,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 94,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      },
+      {
+        "index": 95,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "clarify",
+          "choice": null
+        },
+        "json": {
+          "intent": "clarify",
+          "choice": null
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "product": "035ecf263c7ba7c20401f590dd3dce8fe76d44eb",
+    "totals": {
+      "option/archived Jev 1.13": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 39
+      },
+      "option/THETA prose": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      },
+      "option/THETA json": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      },
+      "state/archived Jev 1.13": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      },
+      "state/THETA prose": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      },
+      "state/THETA json": {
+        "trials": 48,
+        "choices": 48,
+        "correct": 48
+      }
+    },
+    "rows": [
+      {
+        "index": 0,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 1,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 2,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 3,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 4,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 5,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 6,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 7,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 8,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 9,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 10,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 11,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 12,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 13,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 14,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 15,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 16,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 17,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 18,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 19,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 20,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 21,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 22,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 23,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 24,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 25,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 26,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 27,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 28,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 29,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 30,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 31,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 32,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 33,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 34,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 35,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 36,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 37,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 38,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 39,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 40,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 41,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 42,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 43,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 44,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 45,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 46,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 47,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 48,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 49,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 50,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 51,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "alpha",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 52,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 53,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 54,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 55,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 56,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 57,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 58,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "alpha",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 59,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 60,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 61,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 62,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 63,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 64,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 65,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 66,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 67,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 68,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 69,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 70,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 71,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 72,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 73,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 74,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 75,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 76,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 77,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 78,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 79,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 80,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 81,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 82,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 83,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 84,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 85,
+        "task": "delivery",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 86,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 87,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 88,
+        "task": "signal",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 89,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 90,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 91,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 92,
+        "task": "signal",
+        "placement": "option",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 93,
+        "task": "signal",
+        "placement": "state",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      },
+      {
+        "index": 94,
+        "task": "delivery",
+        "placement": "state",
+        "expected": "gamma",
+        "jev": "gamma",
+        "prose": {
+          "intent": "explain",
+          "choice": "gamma"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "gamma"
+        }
+      },
+      {
+        "index": 95,
+        "task": "signal",
+        "placement": "option",
+        "expected": "beta",
+        "jev": "beta",
+        "prose": {
+          "intent": "explain",
+          "choice": "beta"
+        },
+        "json": {
+          "intent": "explain",
+          "choice": "beta"
+        }
+      }
+    ]
+  },
+  "source_sha256": "e60dadf8411d5d7a5e245256138ef281140f000f66a4dd7c7dfe4957c7b38045",
+  "evaluator": "e93b65224e0b75b9fc84fb6d9086ff6504e18739:analysis/2026-12-06-theta-and-jev/reference-card.mjs",
+  "identity_note": "The pinned evaluator hardcodes the original product SHA in its output. Product identifiers here are the Git heads of the two checkouts actually supplied. Counts and rows are copied directly."
+}

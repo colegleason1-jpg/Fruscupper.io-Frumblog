@@ -1,0 +1,168 @@
+{
+  "baseline": "c95ce34907c9f3a97e9465d198aff0465c94fb0e",
+  "candidate": "035ecf263c7ba7c20401f590dd3dce8fe76d44eb",
+  "adaptive_first_transfer": "0eaf0bd8fa4cea047e0c9f45c35c13b9494ca23d",
+  "datasets": {
+    "iris": {
+      "source_sha256": "0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc",
+      "history": 114,
+      "test": 35,
+      "previous": {
+        "returned": 0,
+        "correct": 0,
+        "numericCells": 0,
+        "brier": null,
+        "normalizedMAE": null
+      },
+      "prior": {
+        "returned": 35,
+        "correct": 11,
+        "numericCells": 70,
+        "brier": 0.6706371191135736,
+        "normalizedMAE": 0.8950431505925303
+      },
+      "five_neighbors": {
+        "returned": 35,
+        "correct": 33,
+        "numericCells": 70,
+        "brier": 0.13901310293277042,
+        "normalizedMAE": 0.359314993873012
+      },
+      "default": {
+        "returned": 35,
+        "correct": 33,
+        "numericCells": 70,
+        "brier": 0.13901310293277053,
+        "normalizedMAE": 0.35931499387301197
+      },
+      "adaptive": {
+        "returned": 35,
+        "correct": 33,
+        "numericCells": 70,
+        "brier": 0.12309831596535198,
+        "normalizedMAE": 0.3735621389010124
+      },
+      "feedback": {
+        "returned": 35,
+        "correct": 32,
+        "numericCells": 70,
+        "brier": 0.13607154966696036,
+        "normalizedMAE": 0.34231852369413307
+      },
+      "adaptive_before_transfer_decision": {
+        "returned": 35,
+        "correct": 33,
+        "numericCells": 70,
+        "brier": 0.12309831596535198,
+        "normalizedMAE": 0.37013727705472443
+      }
+    },
+    "wine": {
+      "source_sha256": "6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659",
+      "history": 129,
+      "test": 49,
+      "previous": {
+        "returned": 0,
+        "correct": 0,
+        "numericCells": 0,
+        "brier": null,
+        "normalizedMAE": null
+      },
+      "prior": {
+        "returned": 49,
+        "correct": 18,
+        "numericCells": 294,
+        "brier": 0.6803039946824228,
+        "normalizedMAE": 0.87507588644192
+      },
+      "five_neighbors": {
+        "returned": 49,
+        "correct": 45,
+        "numericCells": 294,
+        "brier": 0.11100652828485125,
+        "normalizedMAE": 0.5769801710746247
+      },
+      "default": {
+        "returned": 49,
+        "correct": 45,
+        "numericCells": 294,
+        "brier": 0.11100652828485119,
+        "normalizedMAE": 0.5769801710746251
+      },
+      "adaptive": {
+        "returned": 49,
+        "correct": 44,
+        "numericCells": 294,
+        "brier": 0.12752993351257538,
+        "normalizedMAE": 0.5865792627734356
+      },
+      "feedback": {
+        "returned": 49,
+        "correct": 45,
+        "numericCells": 294,
+        "brier": 0.10834134666937012,
+        "normalizedMAE": 0.5765964400176098
+      },
+      "adaptive_before_transfer_decision": {
+        "returned": 49,
+        "correct": 44,
+        "numericCells": 294,
+        "brier": 0.12752993351257538,
+        "normalizedMAE": 0.5865792627734356
+      }
+    },
+    "seeds": {
+      "source_sha256": "1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f",
+      "history": 154,
+      "test": 56,
+      "previous": {
+        "returned": 0,
+        "correct": 0,
+        "numericCells": 0,
+        "brier": null,
+        "normalizedMAE": null
+      },
+      "prior": {
+        "returned": 56,
+        "correct": 14,
+        "numericCells": 168,
+        "brier": 0.6761679878562995,
+        "normalizedMAE": 0.8734820437945992
+      },
+      "five_neighbors": {
+        "returned": 56,
+        "correct": 51,
+        "numericCells": 168,
+        "brier": 0.12816710706321097,
+        "normalizedMAE": 0.328260381186086
+      },
+      "default": {
+        "returned": 56,
+        "correct": 51,
+        "numericCells": 168,
+        "brier": 0.12816710706321086,
+        "normalizedMAE": 0.32826038118608586
+      },
+      "adaptive": {
+        "returned": 56,
+        "correct": 51,
+        "numericCells": 168,
+        "brier": 0.12816710706321086,
+        "normalizedMAE": 0.28618000289664836
+      },
+      "feedback": {
+        "returned": 56,
+        "correct": 50,
+        "numericCells": 168,
+        "brier": 0.1301034198809027,
+        "normalizedMAE": 0.32901252769651157
+      }
+    }
+  },
+  "known_conversation_matrix": {
+    "manifest_sha256": "35918d9105bf32f7ca953511bc5ae2056666227069c49ff0d19e9d49f7b06634",
+    "matrix_episodes": 972,
+    "matrix_turns": 12636,
+    "completed": 972
+  }
+}

@@ -1,0 +1,984 @@
+{
+  "name": "iris",
+  "mode": "adaptive",
+  "product": "035ecf263c7ba7c20401f590dd3dce8fe76d44eb",
+  "digest": "0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc",
+  "history": 114,
+  "test": 35,
+  "arms": {
+    "workbench": {
+      "returned": 35,
+      "correct": 33,
+      "numericCells": 70,
+      "brier": 0.12309831596535198,
+      "normalizedMAE": 0.3735621389010124
+    },
+    "history": {
+      "returned": 35,
+      "correct": 11,
+      "numericCells": 70,
+      "brier": 0.6706371191135734,
+      "normalizedMAE": 0.8950431505925305
+    },
+    "fiveNeighbors": {
+      "returned": 35,
+      "correct": 33,
+      "numericCells": 70,
+      "brier": 0.13901310293277053,
+      "normalizedMAE": 0.35931499387301197
+    }
+  },
+  "serialMismatches": 0,
+  "geometries": {
+    "euclidean": 43,
+    "bundles": 57,
+    "linear": 5
+  },
+  "cases": [
+    {
+      "id": "0e2f782bd98c05bb7615d6da7ac100369f3d9ecc5ebf58c9d601e1677cac903d",
+      "visible": [
+        0,
+        3
+      ],
+      "actual": [
+        3.5,
+        1.4,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "sepal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        3.4599999999999995,
+        1.4200000000000002,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "0b28f0e00e1300eb1eb58bd4712cebabd15c060120f02f7f13c365913219a708",
+      "visible": [
+        1,
+        2
+      ],
+      "actual": [
+        0.2,
+        4.9,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal width",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        0.2,
+        4.7813484062850256,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "2e576d1d8a5ce1d86350fb53d6329b64df596dc01e5151b5111a6735863060fb",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        1.5,
+        5,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        1.6200000000000003,
+        4.94,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "17e45b8312f235fae3f8e66e7d4336174353463b80d4fba0cbbca85f52148b32",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        4.4,
+        2.9,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        5.12,
+        3.56,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "1c660fe363a23818b8df11716429dc94d868db1e4f1c27cffb74b7bdb906c7e3",
+      "visible": [
+        1,
+        2
+      ],
+      "actual": [
+        4.9,
+        0.1,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "sepal length",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        4.876526355637769,
+        0.2,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "24191d77e0219639f6551f3a2d84562efddb80b36dd31e21415292f22784b770",
+      "visible": [
+        0,
+        2
+      ],
+      "actual": [
+        3,
+        0.1,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "sepal width",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        3.0999999999999996,
+        0.24,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "2c47ae41f32c6d07e31e514d4d147a650ed66cbc17f866014eb1d8c15c6f52eb",
+      "visible": [
+        0,
+        3
+      ],
+      "actual": [
+        3.8,
+        1.7,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "sepal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        3.9,
+        1.42,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "18e7cf51c657aed833752e89a35c01fed8cb41dca16790a7467e7f21ed059c60",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        1.7,
+        5.1,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        1.4600000000000002,
+        4.86,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "36e7019cf34805a60cabcf8337607cbeaca0080dbeaa9f3aa46a5be4c7ca0d2a",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        1.6,
+        0.4,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal length",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        1.4400000000000002,
+        0.3,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "1c9f2407387dac7db0283de2ec5f71a95896010e83abca545eb5116088feb337",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        0.2,
+        1.4,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        0.26,
+        1.52,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "3f711736fe26dee414528be0af250b47f6c591c478d7102cecb81f99a55366e8",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        1.3,
+        4.4,
+        "Iris-setosa"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        1.3800000000000001,
+        4.8,
+        "Iris-setosa"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.8903508771929824,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "1aa99384f7188e04d3943157dc437951085ad9fc0efd985d7ce641133359f2f5",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        5.5,
+        2.3,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        5.659999999999999,
+        2.7800000000000002,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "0b6f9bc01aef65efa1b5bf79f2616769321c2b0744c1b25bf2d2d523969b87ff",
+      "visible": [
+        1,
+        2
+      ],
+      "actual": [
+        1.5,
+        6.5,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal width",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        1.4,
+        6.067240285787555,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.7192982456140351,
+        "Iris-virginica": 0.2236842105263158
+      }
+    },
+    {
+      "id": "14d5d07d0de55df14d73dfbfc92aeb1979b0a046d94dccbbb21bd8adfaa2ff7c",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        1.4,
+        4.4,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        1.8799999999999997,
+        5.040000000000001,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.5526315789473685,
+        "Iris-virginica": 0.39035087719298245
+      }
+    },
+    {
+      "id": "3e3406413df8f643b5346a2fcc18fb09ee445fc0d98243296cfbc623b4e3109d",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        4.1,
+        5.8,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        3.8,
+        5.359999999999999,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "314bb22d2a6ed6a23660f95fb2c7fe0ca3229cf6a4dfe1a9593deff1e2d4805a",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        4.9,
+        6.3,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        4.82,
+        5.9,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.5526315789473685,
+        "Iris-virginica": 0.39035087719298245
+      }
+    },
+    {
+      "id": "32ef2d6aeffc5b0a1ac06e967f23b0ee517b29641bd3a7c04bffd09085b394d8",
+      "visible": [
+        1,
+        2
+      ],
+      "actual": [
+        6.4,
+        1.3,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal length",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        5.988742025939356,
+        1.3800000000000001,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "3df7e1a4ca10f02074a2e1520e066a0982879822d31e64a09391f49c99e98e1e",
+      "visible": [
+        0,
+        3
+      ],
+      "actual": [
+        3.7,
+        2.4,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        3.9199999999999995,
+        2.6399999999999997,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "29cd0d7780164c34526063dca72a8295c89b0cfce3aa25e15467df3eaec62989",
+      "visible": [
+        0,
+        2
+      ],
+      "actual": [
+        3.4,
+        1.6,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal width",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        2.7600000000000002,
+        1.4,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "19c2a718b1795b3362341dba0b91c79252ca9ee397341eac0d6a3509f0c3a9ec",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        5.6,
+        3,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        5.76,
+        2.8400000000000003,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "1db9a2f1233ac6ab6c7df7f5851c4ca734867ca99e0260e293c59480ce3515b1",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        5.5,
+        2.5,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        5.659999999999999,
+        2.7800000000000002,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "3d5a8e83436d195134e85cd13da228708ec9f8502f614e767267b9d689f42c53",
+      "visible": [
+        0,
+        2
+      ],
+      "actual": [
+        1.2,
+        2.6,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal width",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        1.38,
+        2.88,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "1e736361409e59f84fd06e93d7918cf30289ca64989a64df762403702ac5781d",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        4,
+        5.8,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        3.94,
+        5.640000000000001,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "162de7628a877504414d414e2453a470e9d68f8bb0f21627ae322ce48bc0ec1b",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        2.3,
+        5,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal width",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        2.38,
+        5.24,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "173c18f0a2788466104fe27a8f17406f7d4d8ac35b14461da381f7ead888a554",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        6.2,
+        2.9,
+        "Iris-versicolor"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        5.8,
+        2.7,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "03d7595c75b3fcac8441a13b8191bf31b71c92194914eb144342717a2187fc09",
+      "visible": [
+        0,
+        2
+      ],
+      "actual": [
+        3.3,
+        2.5,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "sepal width",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        2.98,
+        2.1399999999999997,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.8903508771929824
+      }
+    },
+    {
+      "id": "00ff02c7549bf2869312aabbb27461c381c8061af79974ade81e396a1f99b225",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        7.6,
+        3,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "sepal length",
+        "sepal width",
+        "class"
+      ],
+      "predicted": [
+        7.68,
+        3.2399999999999998,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.8903508771929824
+      }
+    },
+    {
+      "id": "228b4a2bc1301bc99a715eeb75f84f7e4e41aca25fc1696862de5f6e55a501a9",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        1.8,
+        5.8,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "petal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        1.7200000000000002,
+        4.88,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.3859649122807018,
+        "Iris-virginica": 0.5570175438596491
+      }
+    },
+    {
+      "id": "11fe9bed3f3014d67dd7eb241f952f5308aba77d7583bc35ee40471890faab30",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        1.9,
+        5.3,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "petal width",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        1.8199999999999998,
+        5.180000000000001,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.2192982456140351,
+        "Iris-virginica": 0.7236842105263158
+      }
+    },
+    {
+      "id": "36e0430421c9adf027012439ec297b8152c894310e8153f71fac0e3a0f17650f",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        6.9,
+        7.7,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        5.26,
+        6.119999999999999,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.8903508771929824
+      }
+    },
+    {
+      "id": "069c9a119d67dd5baaa416baf315f0316ec9a81a0c5f4b09eabfbfb174eb061e",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        7.2,
+        5.8,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "sepal length",
+        "petal length",
+        "class"
+      ],
+      "predicted": [
+        5.92,
+        4.54,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.8859649122807017,
+        "Iris-virginica": 0.05701754385964913
+      }
+    },
+    {
+      "id": "14606c6ccc680c560b7072d37672c0df8d36f04e885f639a8df602fe47b06a8a",
+      "visible": [
+        1,
+        2
+      ],
+      "actual": [
+        6.3,
+        1.5,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "sepal length",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        6.284335547288735,
+        1.9400000000000002,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.2192982456140351,
+        "Iris-virginica": 0.7236842105263158
+      }
+    },
+    {
+      "id": "231caa2ae3b11f33832226ad50bf42068ccc007d64658b07df5f387bfcc2b3ac",
+      "visible": [
+        0,
+        1
+      ],
+      "actual": [
+        4.8,
+        1.8,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "petal length",
+        "petal width",
+        "class"
+      ],
+      "predicted": [
+        4.66,
+        1.5999999999999999,
+        "Iris-versicolor"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.5526315789473685,
+        "Iris-virginica": 0.39035087719298245
+      }
+    },
+    {
+      "id": "192a9351f52422c72ab9d40131bfc9b8108cc43034fbd38b55b85bfb1f11501e",
+      "visible": [
+        2,
+        3
+      ],
+      "actual": [
+        3,
+        6.7,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "sepal width",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        3.06,
+        6.340000000000001,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.8903508771929824
+      }
+    },
+    {
+      "id": "2ed31183b63047396d8242cfe30bda538278422634073cfb93a0a9651c380150",
+      "visible": [
+        1,
+        3
+      ],
+      "actual": [
+        5.2,
+        6.5,
+        "Iris-virginica"
+      ],
+      "fields": [
+        "petal length",
+        "sepal length",
+        "class"
+      ],
+      "predicted": [
+        5.4799999999999995,
+        7.18,
+        "Iris-virginica"
+      ],
+      "classProbabilities": {
+        "Iris-setosa": 0.05701754385964913,
+        "Iris-versicolor": 0.05263157894736842,
+        "Iris-virginica": 0.8903508771929824
+      }
+    }
+  ]
+}

@@ -1,0 +1,797 @@
+{
+  "productCommit": "035ecf263c7ba7c20401f590dd3dce8fe76d44eb",
+  "baselineCommit": "c95ce34907c9f3a97e9465d198aff0465c94fb0e",
+  "verifiedAt": "2026-12-07T01:53:17.494Z",
+  "node": "v24.22.3",
+  "postgres": "postgres (PostgreSQL) 17.12",
+  "dialogueRanking": {
+    "fixture": "theta-dialogue-ranking-v1",
+    "corpus": "five seed dispatches",
+    "development": {
+      "lexical": {
+        "supported": 15,
+        "firstCorrect": 15,
+        "inFirstFour": 15,
+        "unsupported": 4,
+        "correctAbstentions": 4,
+        "wrongFirstAnswers": 0,
+        "p50WarmMs": 0.051,
+        "p90WarmMs": 0.173,
+        "rows": [
+          {
+            "query": "Who handles incoming tickets?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain agent routing",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "Which specialist handles a request?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Which reliability investments fit our budget?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Tell me about response curves",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "How can we prioritize an intervention?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain residual risk under shocks",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "the-price-of-a-risk-point",
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 0
+          },
+          {
+            "query": "What does the simulated median measure?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "Compare queue load and P90",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 0
+          },
+          {
+            "query": "How can we audit a signed transaction?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "Explain the Merkle root",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Show me a receipt for a completed run",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge",
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 0
+          },
+          {
+            "query": "Where does the cache live?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "What happens after an origin restart?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Compare cold and warm delivery",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain Cloudflare DNS",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Which payroll processor pays my staff?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What is the weather forecast for Detroit?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 0,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Can the ledger file my tax return?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 3,
+            "passagesRead": 0,
+            "draws": 0
+          }
+        ]
+      },
+      "p90-p50": {
+        "supported": 15,
+        "firstCorrect": 15,
+        "inFirstFour": 15,
+        "unsupported": 4,
+        "correctAbstentions": 4,
+        "wrongFirstAnswers": 0,
+        "p50WarmMs": 0.051,
+        "p90WarmMs": 0.219,
+        "rows": [
+          {
+            "query": "Who handles incoming tickets?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain agent routing",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "Which specialist handles a request?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Which reliability investments fit our budget?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Tell me about response curves",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "How can we prioritize an intervention?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain residual risk under shocks",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "the-price-of-a-risk-point",
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 100
+          },
+          {
+            "query": "What does the simulated median measure?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "Compare queue load and P90",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [
+              "theta-0-ssm-pinn-and-tail-risk",
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 100
+          },
+          {
+            "query": "How can we audit a signed transaction?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "Explain the Merkle root",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Show me a receipt for a completed run",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge",
+              "andrew-1-choosing-the-specialist"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 100
+          },
+          {
+            "query": "Where does the cache live?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "What happens after an origin restart?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Compare cold and warm delivery",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Explain Cloudflare DNS",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Which payroll processor pays my staff?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What is the weather forecast for Detroit?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 0,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Can the ledger file my tax return?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 3,
+            "passagesRead": 0,
+            "draws": 0
+          }
+        ]
+      }
+    },
+    "heldOut": {
+      "lexical": {
+        "supported": 10,
+        "firstCorrect": 7,
+        "inFirstFour": 7,
+        "unsupported": 2,
+        "correctAbstentions": 2,
+        "wrongFirstAnswers": 0,
+        "p50WarmMs": 0.07,
+        "p90WarmMs": 0.116,
+        "rows": [
+          {
+            "query": "Does Andrew-1 choose an agent for each request?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point",
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 0
+          },
+          {
+            "query": "What did the GGUF evaluation count?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "reading-a-frum-receipt",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 0
+          },
+          {
+            "query": "How does a concave intervention earn its benefit?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What price is assigned to a risk point?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "How would I reproduce a tail simulation?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [],
+            "eligible": 2,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What does the queue load represent?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [],
+            "eligible": 3,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What does a 25-credit redemption burn?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Where can I verify my block history?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "What should survive a service restart?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "How would I measure cold delivery for an article?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "How much money did the public server earn last month?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 5,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Who is on call at the Ohio data center?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          }
+        ]
+      },
+      "p90-p50": {
+        "supported": 10,
+        "firstCorrect": 7,
+        "inFirstFour": 7,
+        "unsupported": 2,
+        "correctAbstentions": 2,
+        "wrongFirstAnswers": 0,
+        "p50WarmMs": 0.051,
+        "p90WarmMs": 0.205,
+        "rows": [
+          {
+            "query": "Does Andrew-1 choose an agent for each request?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "the-price-of-a-risk-point",
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 100
+          },
+          {
+            "query": "What did the GGUF evaluation count?",
+            "expected": "andrew-1-choosing-the-specialist",
+            "ranked": [
+              "andrew-1-choosing-the-specialist",
+              "reading-a-frum-receipt",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 3,
+            "passagesRead": 3,
+            "draws": 100
+          },
+          {
+            "query": "How does a concave intervention earn its benefit?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What price is assigned to a risk point?",
+            "expected": "the-price-of-a-risk-point",
+            "ranked": [
+              "the-price-of-a-risk-point",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "How would I reproduce a tail simulation?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [],
+            "eligible": 2,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What does the queue load represent?",
+            "expected": "theta-0-ssm-pinn-and-tail-risk",
+            "ranked": [],
+            "eligible": 3,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "What does a 25-credit redemption burn?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt"
+            ],
+            "eligible": 1,
+            "passagesRead": 1,
+            "draws": 0
+          },
+          {
+            "query": "Where can I verify my block history?",
+            "expected": "reading-a-frum-receipt",
+            "ranked": [
+              "reading-a-frum-receipt",
+              "cloudflare-at-the-edge"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 0
+          },
+          {
+            "query": "What should survive a service restart?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge",
+              "the-price-of-a-risk-point"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "How would I measure cold delivery for an article?",
+            "expected": "cloudflare-at-the-edge",
+            "ranked": [
+              "cloudflare-at-the-edge",
+              "theta-0-ssm-pinn-and-tail-risk"
+            ],
+            "eligible": 2,
+            "passagesRead": 2,
+            "draws": 100
+          },
+          {
+            "query": "How much money did the public server earn last month?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 5,
+            "passagesRead": 0,
+            "draws": 0
+          },
+          {
+            "query": "Who is on call at the Ohio data center?",
+            "expected": null,
+            "ranked": [],
+            "eligible": 1,
+            "passagesRead": 0,
+            "draws": 0
+          }
+        ]
+      }
+    }
+  },
+  "suites": [
+    "candidate product tests",
+    "candidate release checks",
+    "previous contracts",
+    "Postgres wallet and report restart"
+  ],
+  "theta0": {
+    "specification": "THETA0-BENCH-v2.0",
+    "checksum": "fnv1a-82d3c4de",
+    "passed": 20,
+    "total": 20,
+    "cases": [
+      {
+        "id": "FR-01",
+        "passed": true,
+        "detail": "Matched 1 dispatches with Damerau distance 1."
+      },
+      {
+        "id": "FR-02",
+        "passed": true,
+        "detail": "Frumscupper taxonomy expanded kv-cache across 2 dispatches."
+      },
+      {
+        "id": "FR-03",
+        "passed": true,
+        "detail": "Evaluated deterministically to 15000."
+      },
+      {
+        "id": "FR-04",
+        "passed": true,
+        "detail": "Transactional CAS lock blocked stale snapshot overwrite."
+      },
+      {
+        "id": "SP-01",
+        "passed": true,
+        "detail": "ρ(A)=0.82, K=0.6974, Q=0.1111, L=13.19ms."
+      },
+      {
+        "id": "SP-02",
+        "passed": true,
+        "detail": "Boundary residual |y_hat(0)| = 0."
+      },
+      {
+        "id": "SP-03",
+        "passed": true,
+        "detail": "Total 0.003499→0.000369; ODE residual=0.000616."
+      },
+      {
+        "id": "SP-04",
+        "passed": true,
+        "detail": "Mono 100%, Concav 100%, RMSE 0.0129."
+      },
+      {
+        "id": "LN-01",
+        "passed": true,
+        "detail": "Linear=10, ParamPower=2, Concave=8, domain check=true."
+      },
+      {
+        "id": "LN-02",
+        "passed": true,
+        "detail": "7-tangent outer envelope min slack = -4.73e-8."
+      },
+      {
+        "id": "LN-03",
+        "passed": true,
+        "detail": "Day/yr Δ=0.00e+0, MILP bundle discount=$18,000."
+      },
+      {
+        "id": "LN-04",
+        "passed": true,
+        "detail": "Declined [Downstream Customer Fulfillment]; optimal NPV=$661,569."
+      },
+      {
+        "id": "CR-01",
+        "passed": true,
+        "detail": "λ_min -0.940603 → 0.000016, max diag dev 0."
+      },
+      {
+        "id": "CR-02",
+        "passed": true,
+        "detail": "Trace(R) = Σλ_i = 4.000000."
+      },
+      {
+        "id": "CR-03",
+        "passed": true,
+        "detail": "MLE volatility σ_hat = 0.1807 across 36 telemetry periods."
+      },
+      {
+        "id": "CR-04",
+        "passed": true,
+        "detail": "Elasticity β=0.1147, 95% block CI [0.0516, 0.1709]."
+      },
+      {
+        "id": "QM-01",
+        "passed": true,
+        "detail": "E[m]=0.9999, QMC P90 SE=±0.15 vs PRNG ±0.398 (2.66× reduction)."
+      },
+      {
+        "id": "QM-02",
+        "passed": true,
+        "detail": "P10=5.39 <= P50=14.82 <= P90=23.67 <= P95=26.07 <= CVaR95=28.28."
+      },
+      {
+        "id": "QM-03",
+        "passed": true,
+        "detail": "Student-t(ν=4) E[m]=1, CVaR95=28.44 vs Lognormal 28.28."
+      },
+      {
+        "id": "QM-04",
+        "passed": true,
+        "detail": "Bit-identical QMC + P50/P90/P95 replay under fixed seed 9001."
+      }
+    ]
+  }
+}

@@ -4,6 +4,8 @@
 
 The [THETA-0 capability and metrics review](analysis/2026-12-06-theta-and-jev/README.md) covers the numeric model, curriculum editions, independent conversation results, Jev comparison and current engineering assignments.
 
+The [masked-observation engineering handoff](mail/2026-12-06-codex-masked-observation.md) records the research candidate, three real-data tests, sequential feedback, resident replay and the repaired reference-card task.
+
 **Where should the next engineer start?**
 The [December 5 predictability results and independent case assignment](curriculum/predictability-v1/README.md) include the pre-test lock, 768 changing-evidence cases, three population sizes, an independently reproduced text baseline, and the scope for blind cross-domain conversations.
 
