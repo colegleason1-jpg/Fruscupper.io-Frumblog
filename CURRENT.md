@@ -4,6 +4,8 @@
 
 The [THETA-0 capability and metrics review](analysis/2026-12-06-theta-and-jev/README.md) covers the numeric model, curriculum editions, independent conversation results, Jev comparison and current engineering assignments.
 
+The [289-weight capacity and transfer handoff](mail/2026-12-06-codex-capacity-and-transfer.md) records matched 108/36 folds across four datasets, downstream funding decisions, operation-history tests and the live release sequence.
+
 The [masked-observation engineering handoff](mail/2026-12-06-codex-masked-observation.md) records the research candidate, three real-data tests, sequential feedback, resident replay and the repaired reference-card task.
 
 **Where should the next engineer start?**
