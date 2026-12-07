@@ -249,6 +249,21 @@ test('BROWSER: dispatch links, sixty poses, wallet settlement and a cold restore
     await latest.getByText(/unique local model evaluations/).waitFor();
     await fitsScreen();
     t.diagnostic('Mobile chat, three alternatives, follow-up source, common-shock budget replay, 128-level adaptive PINN sweep and sprite yaw passed.');
+    const samples = ['near','near','far','far','far'].map((label,i)=>({id:'r'+i,values:[i,label]}));
+    await askTheta('Complete row '+JSON.stringify({columns:['x','state'],row:[0,null],history:samples}));
+    await latest.getByText('state = far',{exact:true}).waitFor();
+    await askTheta('Observe row {"id":"new","values":[0,"near"]}');
+    await latest.getByText(/predicted far, observed near, Brier loss/).first().waitFor();
+    await askTheta('Complete row [0,null]');
+    await latest.getByText('state = near',{exact:true}).waitFor();
+    const card = ['Reference card: gate = closed.','Select the one option whose condition is satisfied.',
+      'wait — Select this option if the gate is closed.','go — Select this option if the gate is open.',
+      'Answer with the selected option key.'].join('\n');
+    const prompt = page.getByLabel('Ask Theta-0 Engine');
+    await prompt.fill(card);
+    await prompt.press('Enter');
+    await latest.getByText('wait',{exact:true}).waitFor();
+    await fitsScreen();
     await page.getByRole('tab', { name: /Solvers/i }).click();
     await page.getByLabel('MILP Capital Budget').selectOption('76000');
     await page.getByRole('tab', { name: /QMC/i }).click();

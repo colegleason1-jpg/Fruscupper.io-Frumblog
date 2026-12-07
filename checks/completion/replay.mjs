@@ -53,6 +53,7 @@ if (stream) testRows.sort((a,b)=>a.id.localeCompare(b.id));
 for (const {id,values:actual} of testRows) {
   const order = means.map((_,i)=>i).sort((a,b)=>hash(id+'/'+a).localeCompare(hash(id+'/'+b)));
   const cut = Math.ceil(d/2), visible = order.slice(0,cut), hidden = order.slice(cut);
+  visible.sort((a,b)=>a-b);
   const row = actual.map((v,i)=>visible.includes(i) ? v : null);
   const table = {columns,row,history};
   const query = (mode==='adaptive' ? 'Fit row ' : 'Complete row ')+JSON.stringify(stream && past.length ? row : table);
@@ -67,6 +68,13 @@ for (const {id,values:actual} of testRows) {
     const p = labels.map((label,i)=>arm==='history' ? priors[i] : (near.filter(h=>h.values[d]===label).length+priors[i])/6);
     const predictions = hidden.map(i=>({column:columns[i],value:arm==='history' ? means[i] : avg(near.map(h=>h.values[i]))}));
     predictions.push({column:'class',value:labels[p.indexOf(Math.max(...p))],probabilities:Object.fromEntries(labels.map((l,i)=>[l,p[i]]))});
+    if (mode==='default' && output && arm==='fiveNeighbors') {
+      for (const reference of predictions) {
+        const decision = output.find(p=>p.column===reference.column);
+        assert.equal(decision.value,reference.value);
+        if (reference.probabilities) assert.deepEqual(decision.probabilities,reference.probabilities);
+      }
+    }
     score(arm,predictions,actual,hidden);
   }
   if (output) {

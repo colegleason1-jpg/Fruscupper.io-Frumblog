@@ -105,7 +105,7 @@ function fit(points: Point[], geometry: Geometry) {
   const d = points[0].x.length;
   const axes = Array.from({length:d}, (_,j) => moments(points.map(p => p.x[j])));
   const project = (x: number[]) => coordinates(x.map((v,j) => axes[j].scale ? (v-axes[j].center)/axes[j].scale : 0), geometry==='bundles');
-  const mapped = points.map(p => ({...p, x:project(p.x)}));
+  const mapped = geometry==='euclidean' ? points : points.map(p => ({...p, x:project(p.x)}));
   const y = points.map(p => p.y);
   const linear = geometry==='linear' ? ridge(mapped.map(p=>p.x),y as number[]) : undefined;
   const labels = typeof y[0]==='string' ? [...new Set(y as string[])].sort(compare) : [];
@@ -116,15 +116,18 @@ function fit(points: Point[], geometry: Geometry) {
     const variance = moments(axis).scale**2;
     return variance ? (0.02 + relevance(axis,y)) / variance : 0;
   });
-  const fittedScalars = 2*d + (linear ? 1+d : labels.length + (geometry==='bundles' ? weights.length : 0));
+  const fittedScalars = (geometry==='euclidean' ? d : 2*d) + (linear ? 1+d : labels.length + (geometry==='bundles' ? weights.length : 0));
   return (input: number[], leafSize: number) => {
-    const q = project(input);
+    const q = geometry==='euclidean' ? input : project(input);
     if (linear) return {
       value:linear.slopes.reduce((s,w,j) => s+w*q[j],linear.average), probabilities:undefined,
       evidence:points.map(p=>p.id), receipt:undefined, fittedScalars
     };
+    const distance = geometry==='euclidean'
+      ? (x:number[]) => x.reduce((sum,v,j) => sum + (axes[j].scale ? ((v-q[j])/axes[j].scale)**2 : 0),0)
+      : (x:number[]) => weights.reduce((sum,w,j) => sum + w*(x[j]-q[j])**2,0);
     const {evidence:neighbors,receipt} = scanEvidence(mapped,p => ({
-      id:p.id, value:p.y, distance:weights.reduce((sum,w,j) => sum+w*(p.x[j]-q[j])**2,0)
+      id:p.id, value:p.y, distance:distance(p.x)
     }),leafSize);
     const evidence = neighbors.map(p=>p.id);
     if (!labels.length) return {value:mean(neighbors.map(p=>p.value as number)), probabilities:undefined, evidence, receipt, fittedScalars};
