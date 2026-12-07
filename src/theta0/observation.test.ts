@@ -90,3 +90,17 @@ test('funding trace reconstructs the fitted response for legacy and expanded wei
     assert.equal(0.5*Math.log1p(Math.exp(raw)),predictScenarioCurve(model.weights,model.ssm,0.5));
   }
 });
+
+test('public Seeds example scores its own held-out row once',async()=>{
+  assert.equal((await turn('Reveal the Seeds row')).response.intent,'clarify');
+  const predicted=await turn('Test a masked Seeds row');
+  assert.equal(predicted.response.completion?.historyRows,108);
+  assert.equal(predicted.response.completion?.predictions.length,3);
+  const scored=await turn('Reveal the Seeds row',[predicted]);
+  assert.equal(scored.response.outcome?.length,3);
+  assert.equal(scored.focus?.kind==='observation' && scored.focus.table.history.length,109);
+  const again=await turn('Reveal the Seeds row',[predicted,scored]);
+  assert.deepEqual(again.response,scored.response);
+  const unrelated=await turn('Complete row '+JSON.stringify(table),[predicted]);
+  assert.equal((await turn('Reveal the Seeds row',[predicted,unrelated])).response.intent,'clarify');
+});
