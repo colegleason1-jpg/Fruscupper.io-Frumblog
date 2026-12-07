@@ -1,0 +1,18 @@
+{
+  "stage": "preflight-offline-install",
+  "result": "red",
+  "expected": "035ecf263c7ba7c20401f590dd3dce8fe76d44eb",
+  "observed": "c95ce34907c9f3a97e9465d198aff0465c94fb0e",
+  "baseline": "c95ce34907c9f3a97e9465d198aff0465c94fb0e",
+  "checkedAt": "2026-12-07T02:07:26.497299+00:00",
+  "qa": [
+    {
+      "question": "Why did verification stop?",
+      "answer": "The frozen install reused an existing dependency directory. The release runner found web-vitals and debug missing from its offline cache and exited before regression testing."
+    },
+    {
+      "question": "What should the operator do next?",
+      "answer": "Warm the cache from a clean detached checkout with the frozen lockfile and rerun the complete preflight. The release ref already pointed to the candidate at intake."
+    }
+  ]
+}
