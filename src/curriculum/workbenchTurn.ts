@@ -41,6 +41,44 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
   if(last && (last.response.taxonomyUsed!==taxonomy.name || reset.test(last.query??'')))last=undefined;
   const clarify=(message:string):DialogueTurn=>({label:'Conversation',alternatives:[],trace:[],response:{
     intent:'clarify',reply:message,sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}});
+  const command = /^(complete row|observe row)(?:\s+([\s\S]+))?$/i.exec(input.trim());
+  if (command) {
+    const earlier = activeTurns(history,taxonomy.name).find(t => t.focus?.kind==='observation');
+    const previous = earlier?.focus?.kind==='observation' ? earlier.focus.table : undefined;
+    try {
+      const {completeObservation,readObservation} = await import('../theta0/observation');
+      const payload = JSON.parse(command[2] ?? '');
+      if (command[1].toLowerCase()==='observe row') {
+        if (!previous) return clarify('Complete a partial row first so I can compare its predictions with the outcome.');
+        const table = readObservation({...previous,history:[...previous.history,payload]});
+        if (previous.row.some((v,i) => v!==null && v!==payload.values[i]))
+          return clarify('The outcome differs from the visible coordinates of the earlier query. Supply its matching observation.');
+        const predictions = earlier?.response.completion?.predictions;
+        if (!predictions) {
+          if (earlier?.focus?.kind==='observation' && earlier.focus.outcomeId===payload.id) return {...earlier!,name:last?.name};
+          return clarify('Complete the next partial row before recording another outcome.');
+        }
+        const trace = predictions.map(p => {
+          const actual = payload.values[table.columns.indexOf(p.column)];
+          return p.column+': predicted '+p.value+', observed '+actual;
+        });
+        return {name:last?.name, label:'Observed outcome', focus:{kind:'observation',table,outcomeId:payload.id}, alternatives:[], trace,
+          response:{intent:'math',reply:trace.join('\n')+'\nHistory now contains '+table.history.length+' distinct rows.',
+            sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}};
+      }
+      if (Array.isArray(payload) && !previous) return clarify('Supply the complete table history before using a row alone.');
+      const table = readObservation(Array.isArray(payload) ? {...previous,row:payload} : payload);
+      const completion = completeObservation(table);
+      const reply = completion.predictions.map(p => p.column+' = '+p.value).join('\n');
+      return {name:last?.name, label:'Completed row', focus:{kind:'observation',table}, alternatives:[], response:{
+        intent:'math', reply, completion, sources:[], actions:[], corrections:[], matches:[], taxonomyUsed:taxonomy.name},
+        trace:completion.predictions.map(p => p.column+' used '+p.geometry+' with '+completion.historyRows+' historical rows. Evidence: '+
+          (p.geometry==='linear' ? 'all history rows' : p.evidence.join(', ')))};
+    } catch (error) {
+      return clarify(error instanceof SyntaxError ? 'Supply valid JSON after the row command.' :
+        error instanceof Error ? error.message : 'The row could not be completed.');
+    }
+  }
   const resume=restore.exec(query);
   if(resume) {
     const thread=resume[1].toLowerCase();

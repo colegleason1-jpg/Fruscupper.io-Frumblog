@@ -31,6 +31,7 @@ export interface SearchMatch {
 }
 
 export interface Theta0Response {
+  completion?: ReturnType<typeof import('./observation').completeObservation>;
   intent:
     | 'chat'
     | 'explain'
