@@ -10,6 +10,7 @@ import {pathToFileURL} from 'node:url';
 const [name, file, product, mode = 'default', foldArg] = process.argv.slice(2);
 const config = {
   iris: ['0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc','sepal length,sepal width,petal length,petal width'],
+  glass: ['dd67373f4baf2807345df02cbfef2093d342e61ad0d82a4fb79af43ef8ce449d','refractive index,sodium,magnesium,aluminum,silicon,potassium,calcium,barium,iron'],
   seeds: ['1f3f83c0d8485ae9148061389d19628607e3f5660e3d6f40ec9102fb398bb12f','area,perimeter,compactness,length,width,asymmetry,groove length'],
   wine: ['6be6b1203f3d51df0b553a70e57b8a723cd405683958204f96d23d7cd6aea659','alcohol,malic acid,ash,alcalinity,magnesium,total phenols,flavanoids,nonflavanoid phenols,proanthocyanins,color intensity,hue,OD280/OD315,proline']
 };
@@ -21,7 +22,9 @@ const columns = [...features.split(','),'class'];
 const load = path => import(pathToFileURL(resolve(product,path)).href);
 const {runWorkbenchTurn} = await load('src/curriculum/workbenchTurn.ts');
 const {TAXONOMY_PRESETS} = await load('src/theta0/taxonomy.ts');
-const rows = [...new Set(raw.toString().trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean))].map(line=>{
+const lines = raw.toString().trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+const observations = name==='glass' ? lines.map(s=>s.slice(s.indexOf(',')+1)) : lines;
+const rows = [...new Set(observations)].map(line=>{
   const parts = name==='seeds' ? line.split(/\s+/) : line.split(',');
   const label = name==='wine' ? parts.shift() : parts.pop();
   return {id:hash(line),values:[...parts.map(Number),label]};

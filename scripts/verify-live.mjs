@@ -133,6 +133,8 @@ try {
   await ask('Complete row '+JSON.stringify(sample),/state = far/);
   await ask('Observe row {"id":"new","values":[0,"near"]}',/predicted far, observed near, Brier loss/);
   await ask('Complete row [0,null]',/state = near/);
+  await ask('Test a masked Seeds row', /UCI Seeds.*108 historical rows/);
+  await ask('Reveal the Seeds row', /observed.*absolute error/s);
   const finalHealth = await read('/api/health');
   assert.equal(finalHealth.ok, true);
   assert.equal(finalHealth.revision, sha, 'The live commit changed during its gauge.');

@@ -71,7 +71,7 @@ model-index:
 ## Core Architecture
 
 1. **Frumscupper AI-Scale Discrete SSM ($\\rho(A) = ${pinn.ssm.spectralRadius} < 1$)**: Couples knowledge/distillation entropy $K(t)$, cluster queue load $Q(t)$, edge latency attenuation $L(t)$, and 5-year unit-invariant operational NPV $V(t)$ across 12 discrete evolution steps.
-2. **5-Input Hard-Boundary Distilled PINN**: Enforces $\\Delta R(0) = 0$ identically via $\\hat{y}(x) = x \\cdot \\operatorname{softplus}(\\operatorname{MLP}(x, K, Q, \\beta, d))$ and trains with explicit multi-term loss functions:
+2. **Hard-Boundary Distilled PINN** (${pinn.weights.w1[0].length} input coordinates, ${pinn.weights.w1.length} hidden units). Enforces $\\Delta R(0) = 0$ identically via $\\hat{y}(x) = x \\cdot \\operatorname{softplus}(\\operatorname{MLP}(x, K, Q, \\beta, d))$ and trains with explicit multi-term loss functions:
    $$\\mathcal{L} = \\mathcal{L}_{\\text{data}} + \\lambda_{\\text{ode}}\\mathcal{L}_{\\text{ODE}} + \\lambda_{\\text{concav}}(\\mathcal{L}_{\\text{concavity}} + \\mathcal{L}_{\\text{mono}}) + \\lambda_{\\text{npv}}\\mathcal{L}_{\\text{NPV}}$$
 3. **Four-node allocation model**: Exact discrete mixed-integer optimization with prerequisite cascade capping, bundle synergy discounts, and marginal negative-NPV node rejection.
 4. **Empirical Calibration & Higham PSD Spectral Repair**: Jacobi eigensolver + negative eigenvalue clipping with unit diagonal renormalization so marginal variances remain undisturbed.

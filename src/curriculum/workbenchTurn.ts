@@ -1,5 +1,6 @@
 import type { BlogPost } from '../types/blog';
 import type { DialogueTurn } from '../theta0/conversation';
+import { traceFunding } from '../theta0/pinn';
 import { runTheta0Turn } from '../theta0/engine';
 import type { DialogueScenario } from '../theta0/scenarioDialogue';
 import type { DomainTaxonomy } from '../theta0/types';
@@ -45,7 +46,6 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
   if (fundingTrace) {
     const percent=Number(fundingTrace[1]);
     if (!scenario || percent>100) return clarify('Supply a funding percentage from 0 to 100 in the scenario workbench.');
-    const {traceFunding}=await import('../theta0/pinn');
     const result=traceFunding(scenario.model,percent);
     const reply=result.parameters+' learned parameters. At '+percent+'% funding the predicted response is '+
       (100*result.response).toFixed(3)+' response points. The trace shows every hidden unit’s contribution.';
@@ -55,6 +55,30 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
       'Funding × softplus('+result.raw+') = '+result.response];
     return {name:last?.name,label:'Funding model trace',alternatives:[],trace,
       response:{intent:'pinn',reply,sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}};
+  }
+  const seedsExample = /^test a masked seeds row[.!?]?$/i.test(query);
+  const revealSeeds = /^reveal the seeds row[.!?]?$/i.test(query);
+  if (seedsExample || revealSeeds) {
+    const {observationTurn}=await import('./observationTurn');
+    if (seedsExample) {
+      const {default:sample}=await import('./fixtures/seeds-example.json');
+      const result=observationTurn('fit row',JSON.stringify(sample),undefined,undefined,taxonomy.name,last?.name);
+      if (result.focus?.kind==='observation') {
+        result.focus.example='seeds';
+        result.response.reply='UCI Seeds · 108 historical rows. Predictions:\n'+result.response.reply+
+          '\nEnter “Reveal the Seeds row” to score the hidden measurements and label.';
+        result.trace.unshift('Source: UCI Seeds (Charytanowicz et al., CC BY 4.0), doi:10.24432/S5H30K. First held-out row from matched fold 1.',
+          'Visible measurements: '+sample.columns.flatMap((c,i)=>sample.row[i]===null ? [] : [c+' = '+sample.row[i]]).join(', '));
+      }
+      return result;
+    }
+    const earlier=activeTurns(history,taxonomy.name).find(t=>t.focus?.kind==='observation');
+    if (earlier?.focus?.kind!=='observation' || earlier.focus.example!=='seeds')
+      return clarify('Run “Test a masked Seeds row” first so the outcome can be scored against its prediction.');
+    const {default:outcome}=await import('./fixtures/seeds-outcome.json');
+    const result=observationTurn('observe row',JSON.stringify(outcome),earlier,earlier.focus.table,taxonomy.name,last?.name);
+    if (result.focus?.kind==='observation') result.focus.example='seeds';
+    return result;
   }
   const command = /^(complete row|fit row|observe row)(?:\s+([\s\S]+))?$/i.exec(input.trim());
   if (command) {

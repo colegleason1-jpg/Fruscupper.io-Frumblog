@@ -9,7 +9,7 @@ import { siteAnswer, siteQuestion, type PublicSiteStatus, type SiteQuestion } fr
 import { addGoalDetail, goalFor, goalReply, type Goal } from './goalDialogue';
 import { nextPassage, startReading, type Reading } from './reading';
 
-type Focus = { kind:'observation'; outcomeId?:string; table:import('./observation').Observation } | Goal | Calculation | Reading | { kind: 'source'; item: EvidenceAnswer } |
+type Focus = { kind:'observation'; example?:'seeds'; outcomeId?:string; table:import('./observation').Observation } | Goal | Calculation | Reading | { kind: 'source'; item: EvidenceAnswer } |
   { kind: 'policy'; id: string; metric: RiskMetric; highest: boolean; detail: string } |
   { kind: 'funding'; target: number; levels?: number; detail: string } |
   { kind: 'budget' | 'pose'; detail: string } | { kind: 'pendingFunding'; levels: number } | { kind: 'overview' } |

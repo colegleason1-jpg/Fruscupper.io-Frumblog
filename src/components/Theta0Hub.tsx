@@ -94,6 +94,8 @@ const STARTER_PROMPTS = [
   'Compare 128 funding levels for 75% of the full response',
   'Summarize hugging face',
   'Study how two rhythms share a pulse',
+  'Test a masked Seeds row',
+  'Reveal the Seeds row',
   '15% of 100000',
 ];
 
