@@ -47,8 +47,8 @@ export function observationTurn(command: string, text: string | undefined, earli
     const reply = completion.predictions.map(p => p.column+' = '+p.value).join('\n');
     return {name,label:'Completed row',focus:{kind:'observation',table},alternatives:[],
       response:{...base,intent:'math',reply,completion},
-      trace:completion.predictions.map(p => p.column+' used '+p.geometry+' with '+completion.historyRows+' historical rows. Evidence: '+
-        (p.geometry==='linear' ? 'all history rows' : p.evidence.join(', ')))};
+      trace:completion.predictions.map(p => p.column+' used '+p.geometry+' ('+p.fittedScalars+' fitted scalars) with '+completion.historyRows+' historical rows. Evidence: '+
+        ((p.geometry==='linear' || p.geometry==='discriminant') ? 'all history rows' : p.evidence.join(', ')))};
   } catch (error) {
     return clarify(error instanceof SyntaxError ? 'Supply valid JSON after the row command.' :
       error instanceof Error ? error.message : 'The row could not be completed.');

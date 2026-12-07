@@ -2,7 +2,7 @@
 import {scanEvidence} from './evidenceResident';
 export type Cell = string | number;
 type Row = { id: string; values: Cell[] };
-export type Geometry = 'euclidean' | 'bundles' | 'linear';
+export type Geometry = 'euclidean' | 'bundles' | 'linear' | 'discriminant' | 'local-linear';
 export interface Observation {
   columns: string[];
   history: Row[];
@@ -45,7 +45,7 @@ export function readObservation(input: unknown): Observation {
           (types[i] && types[i] !== typeof v)) throw Error('Keep one type per column and use finite measurements up to 1e12 in magnitude.');
       types[i] = typeof v;
     });
-    const prior = unique.get(r.id);
+  const prior = unique.get(r.id);
     if (prior && prior.values.some((v, i) => v !== r.values[i])) throw Error('Resolve conflicting observations for source '+r.id+'.');
     unique.set(r.id, r);
   }
@@ -90,15 +90,45 @@ function ridge(x: number[][], y: number[]) {
     ...Array.from({length:d}, (_,k) => mean(x.map(r => r[j]*r[k])) + (j===k ? 0.05 : 0)),
     mean(x.map((r,i) => r[j]*(y[i]-average)))
   ]);
+  eliminate(a);
+  return {average, slopes:a.map(r => r[d])};
+}
+
+// Reduce the covariance block once, applying the same operations to every target column.
+function eliminate(a: number[][]) {
+  const d=a.length, width=a[0].length;
   for (let j=0; j<d; j++) {
-    const pivot = a[j][j];
-    for (let k=j; k<=d; k++) a[j][k] /= pivot;
+    const pivot=a[j][j];
+    for (let k=j; k<width; k++) a[j][k]/=pivot;
     for (let i=0; i<d; i++) if (i!==j) {
-      const factor = a[i][j];
-      for (let k=j; k<=d; k++) a[i][k] -= factor*a[j][k];
+      const factor=a[i][j];
+      for (let k=j; k<width; k++) a[i][k]-=factor*a[j][k];
     }
   }
-  return {average, slopes:a.map(r => r[d])};
+}
+
+function fitDiscriminant(points: Point[], labels: string[]) {
+  const d=points[0].x.length;
+  const groups=labels.map(label=>points.filter(p=>p.y===label));
+  const centers=groups.map(g=>Array.from({length:d},(_,j)=>mean(g.map(p=>p.x[j]))));
+  const deviations=groups.flatMap((g,c)=>g.map(p=>p.x.map((v,j)=>v-centers[c][j])));
+  const matrix=Array.from({length:d},(_,j)=>[
+    ...Array.from({length:d},(_,k)=>mean(deviations.map(x=>x[j]*x[k])) + (j===k ? 0.2 : 0)),
+    ...centers.map(v=>v[j])
+  ]);
+  eliminate(matrix);
+  const classes=labels.map((label,c)=>{
+    const slopes=matrix.map(r=>r[d+c]);
+    const intercept=Math.log(groups[c].length/points.length) -
+      0.5*slopes.reduce((sum,w,j)=>sum+w*centers[c][j],0);
+    return {label,slopes,intercept};
+  });
+  return (x:number[])=>{
+    const logits=classes.map(c=>c.slopes.reduce((s,w,j)=>s+w*x[j],c.intercept));
+    const max=Math.max(...logits), scores=logits.map(z=>Math.exp(z-max));
+    const mass=scores.reduce((a,b)=>a+b,0);
+    return {value:labels[logits.indexOf(max)],probabilities:Object.fromEntries(labels.map((l,i)=>[l,scores[i]/mass]))};
+  };
 }
 
 function fit(points: Point[], geometry: Geometry) {
@@ -107,8 +137,9 @@ function fit(points: Point[], geometry: Geometry) {
   const project = (x: number[]) => coordinates(x.map((v,j) => axes[j].scale ? (v-axes[j].center)/axes[j].scale : 0), geometry==='bundles');
   const mapped = geometry==='euclidean' ? points : points.map(p => ({...p, x:project(p.x)}));
   const y = points.map(p => p.y);
-  const linear = geometry==='linear' ? ridge(mapped.map(p=>p.x),y as number[]) : undefined;
+  const linear = (geometry==='linear' || geometry==='local-linear') ? ridge(mapped.map(p=>p.x),y as number[]) : undefined;
   const labels = typeof y[0]==='string' ? [...new Set(y as string[])].sort(compare) : [];
+  const classifier = geometry==='discriminant' ? fitDiscriminant(mapped,labels) : undefined;
   const prior = new Map(labels.map(label => [label,y.filter(v=>v===label).length/y.length]));
   const weights = mapped[0].x.map((_,j) => {
     if (geometry!=='bundles') return 1;
@@ -119,7 +150,9 @@ function fit(points: Point[], geometry: Geometry) {
   const fittedScalars = (geometry==='euclidean' ? d : 2*d) + (linear ? 1+d : labels.length + (geometry==='bundles' ? weights.length : 0));
   return (input: number[], leafSize: number) => {
     const q = geometry==='euclidean' ? input : project(input);
-    if (linear) return {
+    if (classifier) return {...classifier(q),evidence:points.map(p=>p.id),receipt:undefined,
+      fittedScalars:2*d+labels.length*(d+1)};
+    if (linear && geometry==='linear') return {
       value:linear.slopes.reduce((s,w,j) => s+w*q[j],linear.average), probabilities:undefined,
       evidence:points.map(p=>p.id), receipt:undefined, fittedScalars
     };
@@ -130,6 +163,11 @@ function fit(points: Point[], geometry: Geometry) {
       id:p.id, value:p.y, distance:distance(p.x)
     }),leafSize);
     const evidence = neighbors.map(p=>p.id);
+    if (linear) {
+      const byId=new Map(mapped.map(p=>[p.id,p.x]));
+      const value=mean(neighbors.map(n=>linear.slopes.reduce((sum,w,j)=>sum+w*(q[j]-byId.get(n.id)![j]),Number(n.value))));
+      return {value,probabilities:undefined,evidence,receipt,fittedScalars};
+    }
     if (!labels.length) return {value:mean(neighbors.map(p=>p.value as number)), probabilities:undefined, evidence, receipt, fittedScalars};
     const probabilities = Object.fromEntries(labels.map(label => [label,
       (neighbors.filter(p=>p.value===label).length + prior.get(label)!)/(neighbors.length+1)]));
@@ -151,7 +189,8 @@ export function completeObservation(input: unknown, options: {serial?: boolean; 
     let geometry: Geometry = 'euclidean';
     if (options.adaptive && training.length>=5) {
       const candidates: Geometry[] = ['euclidean','bundles'];
-      if (typeof points[0].y==='number') candidates.push('linear');
+      if (typeof points[0].y==='number') candidates.push('linear','local-linear');
+      else if (new Set(training.map(p=>p.y)).size<=32) candidates.push('discriminant');
       let lowest = Infinity;
       for (const candidate of candidates) {
         const predict = fit(training,candidate);
