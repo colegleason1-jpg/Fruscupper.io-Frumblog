@@ -453,7 +453,7 @@ function runWorkbenchQuery(
   if (/\b(pinn|ssm|monte carlo|qmc|halton|copula|milp|pulp|calibrat|p50|p90|cascad|resilience|shock)\b/.test(lower)) {
     return {
       intent: 'pinn',
-      reply: `Theta-0 couples a 4-state discrete Frumscupper SSM [K, Q, L, V], a 5-input hard-boundary PINN (data + analytical ODE slope + concavity + NPV annuity conservation losses), exact discrete MILP bundle optimization, PSD-repaired MLE covariance calibration, and Halton QMC + Student-t (ν=4) P50/P90 cascades.`,
+      reply: `Theta-0 couples a 4-state discrete Frumscupper SSM [K, Q, L, V], a hard-boundary PINN with five measurements and two interaction features (data + analytical ODE slope + concavity + NPV annuity conservation losses), exact discrete MILP bundle optimization, PSD-repaired MLE covariance calibration, and Halton QMC + Student-t (ν=4) P50/P90 cascades.`,
       matches: fuzzySearchPosts(posts, 'pinn theta-0 frumscupper', 'All', taxonomy),
       corrections: [],
       taxonomyUsed: taxonomy.name,

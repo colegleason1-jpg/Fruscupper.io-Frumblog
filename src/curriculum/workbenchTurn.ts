@@ -41,6 +41,21 @@ export async function runWorkbenchTurn(input:string, posts:BlogPost[], taxonomy:
   if(last && (last.response.taxonomyUsed!==taxonomy.name || reset.test(last.query??'')))last=undefined;
   const clarify=(message:string):DialogueTurn=>({label:'Conversation',alternatives:[],trace:[],response:{
     intent:'clarify',reply:message,sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}});
+  const fundingTrace = /^trace funding at (\d+(?:\.\d+)?)\s*%[.!?]?$/i.exec(query);
+  if (fundingTrace) {
+    const percent=Number(fundingTrace[1]);
+    if (!scenario || percent>100) return clarify('Supply a funding percentage from 0 to 100 in the scenario workbench.');
+    const {traceFunding}=await import('../theta0/pinn');
+    const result=traceFunding(scenario.model,percent);
+    const reply=result.parameters+' learned parameters. At '+percent+'% funding the predicted response is '+
+      (100*result.response).toFixed(3)+' response points. The trace shows every hidden unit’s contribution.';
+    const trace=[...result.inputs.map(i=>i.name+' = '+i.value),
+      ...result.units.map(u=>'Unit '+u.unit+': activation '+u.activation+' × output weight '+u.outputWeight+' = '+u.contribution),
+      'Contributions plus output bias '+result.bias+' = '+result.raw,
+      'Funding × softplus('+result.raw+') = '+result.response];
+    return {name:last?.name,label:'Funding model trace',alternatives:[],trace,
+      response:{intent:'pinn',reply,sources:[],actions:[],corrections:[],matches:[],taxonomyUsed:taxonomy.name}};
+  }
   const command = /^(complete row|fit row|observe row)(?:\s+([\s\S]+))?$/i.exec(input.trim());
   if (command) {
     const earlier = activeTurns(history,taxonomy.name).find(t => t.focus?.kind==='observation');

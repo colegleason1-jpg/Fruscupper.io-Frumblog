@@ -77,3 +77,16 @@ test('a verified outcome can turn a wrong label into the right label on the next
   const after = await turn('Complete row [0,null]',[before,outcome]);
   assert.equal(after.response.completion?.predictions[0].value,'a');
 });
+
+test('funding trace reconstructs the fitted response for legacy and expanded weights',async()=>{
+  const {trainTheta0PINN,traceFunding,predictScenarioCurve}=await import('./pinn');
+  for (const [hiddenUnits,interactionInputs,count] of [[12,false,85],[32,true,289]] as const) {
+    const model=trainTheta0PINN({hiddenUnits,interactionInputs,epochs:10});
+    const trace=traceFunding(model,50);
+    assert.equal(trace.units.length,hiddenUnits);
+    assert.equal(trace.parameters,count);
+    const raw=trace.units.reduce((s,u)=>s+u.contribution,trace.bias);
+    assert.equal(raw,trace.raw);
+    assert.equal(0.5*Math.log1p(Math.exp(raw)),predictScenarioCurve(model.weights,model.ssm,0.5));
+  }
+});

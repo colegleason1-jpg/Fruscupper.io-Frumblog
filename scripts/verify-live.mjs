@@ -127,6 +127,12 @@ try {
   await ask('Back to the draft', /would you try theta-0/i);
   assert.ok(receipt.turns.at(-1).reply.includes(fact));
   await ask('Back to the calculation. Cut the budget by that percentage and compare P90', /15%.*at P50.*at P90/);
+  await ask('Trace funding at 50%', /289 learned parameters.*50% funding.*response points/);
+  const sample = {columns:['distance','state'],row:[0,null],
+    history:['near','near','far','far','far'].map((label,i)=>({id:'r'+i,values:[i,label]}))};
+  await ask('Complete row '+JSON.stringify(sample),/state = far/);
+  await ask('Observe row {"id":"new","values":[0,"near"]}',/predicted far, observed near, Brier loss/);
+  await ask('Complete row [0,null]',/state = near/);
   const finalHealth = await read('/api/health');
   assert.equal(finalHealth.ok, true);
   assert.equal(finalHealth.revision, sha, 'The live commit changed during its gauge.');

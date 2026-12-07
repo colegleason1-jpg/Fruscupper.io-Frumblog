@@ -45,7 +45,7 @@ export function readObservation(input: unknown): Observation {
           (types[i] && types[i] !== typeof v)) throw Error('Keep one type per column and use finite measurements up to 1e12 in magnitude.');
       types[i] = typeof v;
     });
-  const prior = unique.get(r.id);
+    const prior = unique.get(r.id);
     if (prior && prior.values.some((v, i) => v !== r.values[i])) throw Error('Resolve conflicting observations for source '+r.id+'.');
     unique.set(r.id, r);
   }

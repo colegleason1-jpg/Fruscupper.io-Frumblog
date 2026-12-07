@@ -90,7 +90,7 @@ const STARTER_PROMPTS = [
   'What’s the current state of Frumscupper.io?',
   'How can Frumscupper help a software team?',
   'Which policy has the lowest P90?',
-  'filter Architecture',
+  'Trace funding at 50%',
   'Compare 128 funding levels for 75% of the full response',
   'Summarize hugging face',
   'Study how two rhythms share a pulse',

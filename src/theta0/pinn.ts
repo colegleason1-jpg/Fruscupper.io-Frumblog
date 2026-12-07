@@ -222,6 +222,19 @@ export function predictScenarioCurve(weights: PINNWeights, ssm: SSMStateSnapshot
   return predictPINN(weights, scale, curveKnowledge(ssm), curveQueue(ssm), 0.85, 0.35).y;
 }
 
+export function traceFunding(model: PINNModelArtifact, percent: number) {
+  const {weights,ssm}=model, scale=percent/100;
+  const k=curveKnowledge(ssm), q=curveQueue(ssm);
+  const prediction=predictPINN(weights,scale,k,q,0.85,0.35);
+  const inputs=coordinates(scale,k,q,0.85,0.35,weights.w1[0].length);
+  const names=['funding','knowledge','queue','exponent','cascade depth','exponent × log funding','depth × unfunded fraction'];
+  const units=prediction.hAct.map((activation,i)=>({
+    unit:i+1,activation,outputWeight:weights.w2[i],contribution:activation*weights.w2[i]
+  }));
+  return {inputs:inputs.map((value,i)=>({name:names[i],value})),units,bias:weights.b2,
+    raw:prediction.rawOut,response:prediction.y,parameters:model.metrics.parameterCount};
+}
+
 /**
  * Hard-boundary 5-input PINN trial ansatz:
  *   y_hat(x, K, Q, beta, depth) = x * softplus(MLP([x, K, Q, beta, depth]))
