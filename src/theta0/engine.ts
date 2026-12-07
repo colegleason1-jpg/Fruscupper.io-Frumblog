@@ -31,6 +31,8 @@ export interface SearchMatch {
 }
 
 export interface Theta0Response {
+  outcome?: import('../curriculum/observationTurn').OutcomeScore[];
+  selection?: import('./referenceChoice').Selection;
   completion?: ReturnType<typeof import('./observation').completeObservation>;
   intent:
     | 'chat'

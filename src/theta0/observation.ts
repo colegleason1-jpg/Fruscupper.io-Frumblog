@@ -1,4 +1,5 @@
 // Complete masked fields using only the historical rows and the query's visible coordinates.
+import {scanEvidence} from './evidenceResident';
 export type Cell = string | number;
 type Row = { id: string; values: Cell[] };
 export type Geometry = 'euclidean' | 'bundles' | 'linear';
@@ -8,7 +9,6 @@ export interface Observation {
   row: (Cell | null)[];
 }
 interface Point { id: string; x: number[]; y: Cell }
-interface Neighbor { id: string; distance: number; value: Cell }
 export interface FieldPrediction {
   column: string;
   value: Cell;
@@ -101,25 +101,6 @@ function ridge(x: number[][], y: number[]) {
   return {average, slopes:a.map(r => r[d])};
 }
 
-function nearest(points: Point[], query: number[], weights: number[], leafSize: number) {
-  let workers = 0, managers = 0;
-  const best = (items: Neighbor[]) => items.sort((a,b) => a.distance-b.distance || compare(a.id,b.id)).slice(0,5);
-  // Workers see disjoint evidence. Each manager verifies its children's best five under the same total order.
-  function scan(start: number, end: number): Neighbor[] {
-    if (end-start > leafSize) {
-      managers++;
-      const mid = start + Math.floor((end-start)/2);
-      return best([...scan(start, mid), ...scan(mid, end)]);
-    }
-    workers++;
-    return best(points.slice(start,end).map(p => ({
-      id:p.id, value:p.y, distance:weights.reduce((s,w,j) => s+w*(p.x[j]-query[j])**2,0)
-    })));
-  }
-  const evidence = scan(0,points.length);
-  return {evidence, workers, managers};
-}
-
 function fit(points: Point[], geometry: Geometry) {
   const d = points[0].x.length;
   const axes = Array.from({length:d}, (_,j) => moments(points.map(p => p.x[j])));
@@ -140,15 +121,17 @@ function fit(points: Point[], geometry: Geometry) {
     const q = project(input);
     if (linear) return {
       value:linear.slopes.reduce((s,w,j) => s+w*q[j],linear.average), probabilities:undefined,
-      evidence:points.map(p=>p.id), workers:0, managers:0, fittedScalars
+      evidence:points.map(p=>p.id), receipt:undefined, fittedScalars
     };
-    const {evidence:neighbors,workers,managers} = nearest(mapped,q,weights,leafSize);
+    const {evidence:neighbors,receipt} = scanEvidence(mapped,p => ({
+      id:p.id, value:p.y, distance:weights.reduce((sum,w,j) => sum+w*(p.x[j]-q[j])**2,0)
+    }),leafSize);
     const evidence = neighbors.map(p=>p.id);
-    if (!labels.length) return {value:mean(neighbors.map(p=>p.value as number)), probabilities:undefined, evidence, workers, managers, fittedScalars};
+    if (!labels.length) return {value:mean(neighbors.map(p=>p.value as number)), probabilities:undefined, evidence, receipt, fittedScalars};
     const probabilities = Object.fromEntries(labels.map(label => [label,
       (neighbors.filter(p=>p.value===label).length + prior.get(label)!)/(neighbors.length+1)]));
     const value = labels.reduce((best,label) => probabilities[label]>probabilities[best] ? label : best);
-    return {value, probabilities, evidence, workers, managers, fittedScalars};
+    return {value, probabilities, evidence, receipt, fittedScalars};
   };
 }
 
@@ -157,7 +140,7 @@ export function completeObservation(input: unknown, options: {serial?: boolean; 
   const visible = row.flatMap((v,i) => v === null ? [] : [i]);
   const query = visible.map(i=>row[i] as number);
   const predictions: FieldPrediction[] = [];
-  let workers = 0, managers = 0;
+  const population = {workers:0,managers:0,created:0,retired:0,peak:1,remaining:1};
   for (const [i,cell] of row.entries()) {
     if (cell!==null) continue;
     const points = history.map(r=>({id:r.id,x:visible.map(j=>r.values[j] as number),y:r.values[i]}));
@@ -182,10 +165,14 @@ export function completeObservation(input: unknown, options: {serial?: boolean; 
       }
     }
     const result = fit(points,geometry)(query,options.serial ? 512 : 32);
-    workers += result.workers; managers += result.managers;
+    if (result.receipt) {
+      for (const key of ['workers','managers','created','retired'] as const) population[key] += result.receipt[key];
+      population.peak = Math.max(population.peak,result.receipt.peak);
+      population.remaining = result.receipt.remaining;
+    }
     predictions.push({column:columns[i], value:result.value, probabilities:result.probabilities, geometry,
       fittedScalars:result.fittedScalars, evidence:result.evidence,
       feedbackCases:!options.adaptive || training.length<5 ? 0 : feedback.length});
   }
-  return {predictions, historyRows:history.length, workers, managers};
+  return {predictions, historyRows:history.length, population};
 }

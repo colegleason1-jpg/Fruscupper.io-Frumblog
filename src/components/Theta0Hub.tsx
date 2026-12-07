@@ -576,10 +576,16 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                 <label htmlFor="theta0-input" className="sr-only">
                   Ask Theta-0 Engine
                 </label>
-                <input
+                <textarea
                   id="theta0-input"
                   aria-describedby={catalogStatus === 'ready' ? undefined : 'theta-catalog-status'}
-                  type="text"
+                  rows={1}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                      event.preventDefault();
+                      event.currentTarget.form?.requestSubmit();
+                    }
+                  }}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask Theta-0 a question"
@@ -595,7 +601,7 @@ export const Theta0Hub: React.FC<Theta0HubProps> = ({
                 <CornerDownLeft className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
-            <p className="mt-2 text-xs text-zinc-600">Study a topic or compare two curriculum records. After an inquiry, ask “What changed?” or “Show connections.”</p>
+            <p className="mt-2 text-xs text-zinc-600">Study a topic or compare two curriculum records. After an inquiry, ask “What changed?” or “Show connections.” Enter “Complete row” for a table prediction example.</p>
 
             {catalogStatus !== 'ready' && (
               <p id="theta-catalog-status" role="status" className="mt-2 text-sm text-zinc-600">
